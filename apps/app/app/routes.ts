@@ -365,6 +365,7 @@ export default [
     // Resource route: server-proxied LCC food-name lookup for the client-side
     // photo flow (M117/02), see app/routes/api.food-matches.ts.
     route('/api/food-matches', 'routes/api.food-matches.ts'),
+    route('/api/scan-deepseek', 'routes/api.scan-deepseek.ts'),
     // Resource route: server-proxied LCC nutrient/reference-intake read for
     // `/nutrients` (M135/06), see app/routes/api.nutrients.ts.
     route('/api/nutrients', 'routes/api.nutrients.ts'),
