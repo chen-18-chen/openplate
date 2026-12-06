@@ -24,7 +24,7 @@ import {
   supportsOauthPkce,
 } from '../../app/services/vision/registry';
 
-const ADAPTERS = new Set(['openai-compatible', 'anthropic']);
+const ADAPTERS = new Set(['openai-compatible', 'anthropic', 'deepseek-server']);
 const PLACEMENTS = new Set(['primary', 'advanced', 'derived']);
 const AUTH_METHODS = new Set(['manual', 'oauth-pkce']);
 
@@ -171,7 +171,7 @@ describe('getProvidersByPlacement', () => {
     }
     assert.deepStrictEqual(
       getProvidersByPlacement('derived').map((definition) => definition.id),
-      ['managed'],
+      ['managed', 'deepseek-server'],
     );
   });
 

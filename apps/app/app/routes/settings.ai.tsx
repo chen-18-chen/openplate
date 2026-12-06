@@ -154,6 +154,7 @@ const ADVANCED_OPTION_KEYS = {
   // total over `AiProviderType`, and a total map is what stops a new provider
   // shipping with a silently missing label.
   managed: undefined,
+  'deepseek-server': undefined,
 } satisfies Record<AiProviderType, string | undefined>;
 
 /**
@@ -173,6 +174,7 @@ const PROVIDER_BLURB_KEYS = {
   'openai-compatible': undefined,
   anthropic: undefined,
   managed: undefined,
+  'deepseek-server': undefined,
 } satisfies Record<AiProviderType, string | undefined>;
 
 /** Only meaningful where the model is free text — a provider with a curated picker never shows it. */
@@ -187,7 +189,10 @@ const MODEL_PLACEHOLDER = {
   // total over `AiProviderType`, and a total map is what stops a new provider
   // shipping with a silently missing label.
   managed: undefined,
+  'deepseek-server': undefined,
 } satisfies Record<AiProviderType, string | undefined>;
+
+/** Provider-aware label + placeholder for the API-key field. */
 
 /**
  * Rough per-scan cost, in cents a person can picture — never a $/1M-token
@@ -236,6 +241,7 @@ const API_KEY_LABEL_KEYS = {
   anthropic: 'settingsAi.apiKey.label.anthropic',
   // Never rendered — `managed` has no key field. See `ADVANCED_OPTION_KEYS`.
   managed: 'settingsAi.apiKey.label.openaiCompatible',
+  'deepseek-server': 'settingsAi.apiKey.label.openaiCompatible',
 } satisfies Record<AiProviderType, string>;
 
 /**
@@ -251,6 +257,7 @@ const API_KEY_PLACEHOLDERS = {
   'openai-compatible': 'sk-...',
   anthropic: 'sk-ant-...',
   managed: '',
+  'deepseek-server': '',
 } satisfies Record<AiProviderType, string>;
 
 /** Placeholder base URL — a local Ollama-style endpoint, which the CSP's localhost carve-out always allows. */

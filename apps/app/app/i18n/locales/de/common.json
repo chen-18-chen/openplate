@@ -2619,7 +2619,8 @@
       "mistral": "Mistral",
       "openaiCompatible": "Selbst gehostet / lokaler Endpunkt",
       "openrouter": "OpenRouter",
-      "managed": "Diese Instanz"
+      "managed": "Diese Instanz",
+      "deepseekServer": "DeepSeek (Server dieser App)"
     },
     "providerBlurb": {
       "mistral": "Mistral ist ein französisches Unternehmen und lässt seine Modelle auf Servern in der EU laufen. Für den kostenlosen Tarif brauchst du eine Telefonnummer, aber keine Kreditkarte.",

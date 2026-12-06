@@ -3,6 +3,7 @@ import type { VisionProvider } from './types';
 import { VisionProviderError } from './types';
 import { createOpenAiCompatibleProvider, type OpenAiCompatibleCredential } from './openai-compatible';
 import { createAnthropicProvider } from './anthropic';
+import { createDeepseekServerProvider } from './deepseek-server';
 import { getProviderDefinition } from './registry';
 import type { ProviderDefinition } from './registry';
 import { findCatalogModel } from './catalog';
@@ -80,6 +81,13 @@ export function createVisionProvider(options: CreateVisionProviderOptions): Visi
     throw new VisionProviderError(
       'This version of openplate does not recognise the AI provider saved on this device — open AI settings and reconnect.',
     );
+  }
+
+  // The server-key provider talks to the app's own origin, so there is
+  // no base URL to resolve and no credential to check. It is dispatched
+  // here, before `resolveBaseUrl`, which only knows BYOK providers.
+  if (definition.adapter === 'deepseek-server') {
+    return createDeepseekServerProvider();
   }
 
   const baseUrl = resolveBaseUrl({ definition, requestedBaseUrl: options.baseUrl });

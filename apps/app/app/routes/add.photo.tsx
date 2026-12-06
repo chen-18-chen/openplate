@@ -899,7 +899,11 @@ async function handleClientIdentify(formData: FormData): Promise<IdentifyResult>
     return { intent: 'identify', error: translate('scan.errors.managedNoModel') };
   }
   const settings = managed === null ? await getLocalAiSettings() : null;
-  if (managed === null && !settings) {
+  // FORK: no provider of their own + a photo = the fork server's DeepSeek
+  // key, via the same-origin proxy. Text intake has no server path, so it
+  // still asks the user to connect a provider.
+  const serverDeepseek = managed === null && !settings && intakeKind === 'photo';
+  if (managed === null && !settings && !serverDeepseek) {
     return {
       intent: 'identify',
       error: translate('scan.errors.connectProvider'),
@@ -919,10 +923,12 @@ async function handleClientIdentify(formData: FormData): Promise<IdentifyResult>
 
   // The two shapes collapse into one triple here, so everything below reads
   // the same three values whichever kind of instance this is.
-  const provider: AiProviderType = managed?.provider ?? settings?.provider ?? 'openrouter';
-  const model = managed?.model ?? settings?.model ?? '';
+  const provider: AiProviderType = serverDeepseek
+    ? 'deepseek-server'
+    : (managed?.provider ?? settings?.provider ?? 'openrouter');
+  const model = serverDeepseek ? 'deepseek-flash' : (managed?.model ?? settings?.model ?? '');
   const baseUrl = managed?.baseUrl ?? settings?.baseUrl ?? null;
-  if (model === '') {
+  if (model === '' && !serverDeepseek) {
     // A device row saved with no model. The managed case (an instance that
     // names none) returned above with its own sentence.
     return { intent: 'identify', error: translate('scan.errors.connectProvider') };
@@ -3872,10 +3878,25 @@ export default function ScanPlate({ loaderData, actionData }: Route.ComponentPro
   // BYOK row on an open one, `null` when there is neither.
   const effective = useEffectiveAiSettings(loaderData.settings);
   const managedAi = effective?.source === 'managed' ? effective : null;
+  // Whether the AI would come from the instance, from the same policy the
+  // resolver above reads (`useEffectiveAiSettings` calls this very hook), so
+  // this screen and the rule can never disagree about which kind of instance
+  // this is.
+  const { aiComesFromTheInstance } = useInstancePolicy();
 
   // Keyless-friendly: a person with no AI at all gets a warm connect card
   // instead of the old hard redirect to /settings/ai.
-  if (effective === null) {
+  //
+  // FORK: on an OPEN instance that card would refuse a scan the action would
+  // happily run. `effective` is null there exactly when the device holds no
+  // BYOK row, and `handleClientIdentify` answers that case for a photograph
+  // with the fork server's own DeepSeek key (the `deepseek-server`
+  // provider), so the flow below is reachable with no key at all. The card
+  // stays for a MANAGED instance, where null is a fact about the account
+  // (signed out, nothing switched on, an allowance that ended), the card's
+  // variants are the only honest phrasing of it, and the action has no
+  // server fallback there: it would refuse the scan anyway.
+  if (effective === null && aiComesFromTheInstance) {
     return (
       <>
         {offlineNote}

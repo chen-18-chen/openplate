@@ -11,6 +11,14 @@ renames that heading to `## [x.y.z] - YYYY-MM-DD`, appends the commit links, and
 
 ## [Unreleased]
 
+### Added
+
+- **Photos scan without a personal AI key.** When no provider is connected, a meal photo is read by the fork server's DeepSeek key through the same-origin proxy, and the review screen names DeepSeek as the provider.
+
+### Fixed
+
+- **The keyless photo scan now opens the scanner.** A device with no AI provider connected was shown the connect card and never reached the photo picker, even though the scan itself would have run on the fork server's DeepSeek key. On an open instance the scan screen now opens directly; on a managed instance the connect card still shows, because there the missing connection is a fact about the account.
+
 ## [0.72.2] - 2026-11-18
 
 ### Fixed

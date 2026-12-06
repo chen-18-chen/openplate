@@ -36,6 +36,7 @@
  *   - Each food: { name, nameZh, estimatedGrams, proteinLow, proteinHigh,
  *     caloriesLow, caloriesHigh, confidence, notes }
  */
+import { z } from 'zod';
 
 const DEEPSEEK_URL = 'https://api.deepseek.com/chat/completions';
 const DEEPSEEK_MODEL = 'deepseek-flash';
@@ -74,24 +75,102 @@ const PROTEIN_PROMPT = `你是一位营养助手，把一张餐食照片转成�
   "possibleHiddenItems": ["煎蛋 1 个，约 6 克蛋白，可能被海苔遮挡"]
 }`;
 
-type ScanRequestBody = {
-  image?: unknown;
-};
+/**
+ * Any JSON value, exactly as `request.json()` hands it over — the raw input
+ * this route validates. Named so the parse boundary states what it accepts
+ * instead of shrugging with `unknown`. (The same definition
+ * `api.food-matches.ts` uses.)
+ */
+type JsonValue = string | number | boolean | null | JsonValue[] | { [key: string]: JsonValue };
 
-type ScanFood = {
-  name?: string;
-  nameZh?: string;
-  estimatedGrams?: number;
-  proteinLow?: number;
-  proteinHigh?: number;
-  caloriesLow?: number;
-  caloriesHigh?: number;
-  confidence?: string;
-  notes?: string;
-};
+/**
+ * The request body this route accepts: one meal photo as an image data URL.
+ * Anything else — no image, a non-string image, a URL that is not an image
+ * data URL — fails the parse and is answered `missing_image` below.
+ */
+const scanRequestBodySchema = z.object({ image: z.string().startsWith('data:image/') });
 
-function isDataUrl(value: unknown): value is string {
-  return typeof value === 'string' && value.startsWith('data:image/');
+/**
+ * The chat-completions envelope, parsed rather than asserted — it is a raw
+ * HTTP body from a third party, so `as` would only be a wish.
+ * `.catch(undefined)` on the choices member keeps a malformed envelope from
+ * discarding the answer, which is what the old defensive optional chaining
+ * did by hand.
+ */
+const chatCompletionsResponseSchema = z.object({
+  choices: z
+    .array(z.object({ message: z.object({ content: z.string().nullish() }).optional() }))
+    .optional()
+    .catch(undefined),
+});
+
+type ChatCompletionsResponse = z.infer<typeof chatCompletionsResponseSchema>;
+
+/**
+ * Parses the upstream envelope. An envelope that isn't even an object
+ * degrades to an empty one, whose missing content the caller reads as an
+ * empty reply — the same outcome the previous unchecked cast reached by
+ * falling through every `?.` below it.
+ */
+async function readDeepSeekEnvelope(response: Response): Promise<ChatCompletionsResponse> {
+  const parsed = chatCompletionsResponseSchema.safeParse(await response.json());
+  return parsed.success ? parsed.data : {};
+}
+
+/**
+ * One food in DeepSeek's JSON answer. `.optional().catch(undefined)` on each
+ * member keeps one malformed field (a grams figure sent as text) from
+ * discarding the rest of the item.
+ */
+const scanFoodSchema = z.object({
+  name: z.string().optional().catch(undefined),
+  nameZh: z.string().optional().catch(undefined),
+  estimatedGrams: z.number().optional().catch(undefined),
+  proteinLow: z.number().optional().catch(undefined),
+  proteinHigh: z.number().optional().catch(undefined),
+  caloriesLow: z.number().optional().catch(undefined),
+  caloriesHigh: z.number().optional().catch(undefined),
+  confidence: z.string().optional().catch(undefined),
+  notes: z.string().optional().catch(undefined),
+});
+
+type ScanFood = z.infer<typeof scanFoodSchema>;
+
+/**
+ * DeepSeek's whole JSON answer: the foods, the totals, and the items it
+ * thinks may be hidden under other food. A food item that is not even an
+ * object degrades to an empty one via the array member's `.catch({})`,
+ * rather than discarding the whole list.
+ */
+const scanPayloadSchema = z.object({
+  foods: z.array(scanFoodSchema.catch({})).optional().catch(undefined),
+  totalProteinLow: z.number().optional().catch(undefined),
+  totalProteinHigh: z.number().optional().catch(undefined),
+  totalCaloriesLow: z.number().optional().catch(undefined),
+  totalCaloriesHigh: z.number().optional().catch(undefined),
+  possibleHiddenItems: z.array(z.string()).optional().catch(undefined),
+});
+
+type ScanPayload = z.infer<typeof scanPayloadSchema>;
+
+/**
+ * Pulls DeepSeek's JSON payload out of its reply text; if it added extra
+ * words around the JSON, the first {...} block is what counts. Returns null
+ * when the reply carries no parseable payload, which the caller answers
+ * with an empty food list and the raw text, so nothing is lost.
+ */
+function parseScanPayload(text: string): ScanPayload | null {
+  const start = text.indexOf('{');
+  const end = text.lastIndexOf('}');
+  if (start < 0 || end <= start) return null;
+  let json: JsonValue;
+  try {
+    json = JSON.parse(text.slice(start, end + 1));
+  } catch {
+    return null;
+  }
+  const parsed = scanPayloadSchema.safeParse(json);
+  return parsed.success ? parsed.data : null;
 }
 
 export async function action({ request }: { request: Request }): Promise<Response> {
@@ -107,14 +186,15 @@ export async function action({ request }: { request: Request }): Promise<Respons
     );
   }
 
-  let body: ScanRequestBody;
+  let body: JsonValue;
   try {
-    body = (await request.json()) as ScanRequestBody;
+    body = await request.json();
   } catch {
     return Response.json({ error: 'bad_json' }, { status: 400 });
   }
 
-  if (!isDataUrl(body.image)) {
+  const parsedBody = scanRequestBodySchema.safeParse(body);
+  if (!parsedBody.success) {
     return Response.json(
       { error: 'missing_image', message: 'Send {"image": "data:image/jpeg;base64,..."}' },
       { status: 400 },
@@ -143,7 +223,7 @@ export async function action({ request }: { request: Request }): Promise<Respons
             role: 'user',
             content: [
               { type: 'text', text: PROTEIN_PROMPT },
-              { type: 'image_url', image_url: { url: body.image } },
+              { type: 'image_url', image_url: { url: parsedBody.data.image } },
             ],
           },
         ],
@@ -164,11 +244,7 @@ export async function action({ request }: { request: Request }): Promise<Respons
     );
   }
 
-  const data = (await upstream.json()) as {
-    choices?: Array<{
-      message?: { content?: string | null; reasoning_content?: string | null };
-    }>;
-  };
+  const data = await readDeepSeekEnvelope(upstream);
   const message = data.choices?.[0]?.message;
   // Thinking is disabled above, so the answer is in content. Do NOT fall
   // back to reasoning_content: that field is the model's private thinking
@@ -176,20 +252,16 @@ export async function action({ request }: { request: Request }): Promise<Respons
   // with analysis instead of food items.
   const text = message?.content ?? '';
 
-  // Try to parse the JSON DeepSeek returned; if it added extra words,
-  // pull out the first {...} block instead of failing the whole scan.
-  let foods: ScanFood[] = [];
-  let parsed: Record<string, unknown> = {};
-  try {
-    const start = text.indexOf('{');
-    const end = text.lastIndexOf('}');
-    if (start >= 0 && end > start) {
-      parsed = JSON.parse(text.slice(start, end + 1)) as Record<string, unknown>;
-      if (Array.isArray(parsed.foods)) foods = parsed.foods as ScanFood[];
-    }
-  } catch {
-    foods = [];
-  }
+  const payload = parseScanPayload(text);
+  const foods: ScanFood[] = payload?.foods ?? [];
 
-  return Response.json({ text, foods, ...parsed });
+  return Response.json({
+    text,
+    foods,
+    totalProteinLow: payload?.totalProteinLow,
+    totalProteinHigh: payload?.totalProteinHigh,
+    totalCaloriesLow: payload?.totalCaloriesLow,
+    totalCaloriesHigh: payload?.totalCaloriesHigh,
+    possibleHiddenItems: payload?.possibleHiddenItems,
+  });
 }

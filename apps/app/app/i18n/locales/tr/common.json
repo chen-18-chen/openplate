@@ -2619,7 +2619,8 @@
       "mistral": "Mistral",
       "openaiCompatible": "Kendi sunucunda barındırılan / yerel uç nokta",
       "openrouter": "OpenRouter",
-      "managed": "Bu kurulum"
+      "managed": "Bu kurulum",
+      "deepseekServer": "DeepSeek (bu uygulamanın sunucusu)"
     },
     "providerBlurb": {
       "mistral": "Mistral bir Fransız şirketidir ve modellerini AB içindeki sunucularda çalıştırır. Ücretsiz katmanı telefon numarası ister, ancak kredi kartı istemez.",

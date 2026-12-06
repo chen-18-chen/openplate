@@ -50,7 +50,7 @@ export type AuthMethod = 'manual' | 'oauth-pkce';
 export type ProviderPlacement = 'primary' | 'advanced' | 'derived';
 
 /** Which wire adapter runs the scan — a tag, not a factory (see `./index`). */
-export type VisionAdapterTag = 'openai-compatible' | 'anthropic';
+export type VisionAdapterTag = 'openai-compatible' | 'anthropic' | 'deepseek-server';
 
 /**
  * How to build the live "is this key valid" request. A union rather than a
@@ -222,6 +222,24 @@ export const PROVIDER_REGISTRY: ProviderRegistry = {
     sendsAppLanguage: false,
     publishesCapabilities: false,
   },
+  'deepseek-server': {
+    id: 'deepseek-server',
+    labelKey: 'settingsAi.provider.deepseekServer',
+    // No key is ever handed over: the DeepSeek key lives in the fork
+    // server's .env and the browser only talks to the same-origin proxy.
+    authMethods: [],
+    // null for the same reason as `managed`: the endpoint is the app's own
+    // origin, not a vendor address, so there is nothing to record here.
+    baseUrl: null,
+    // INERT, as for `managed`: there is no pasted key to verify, and this
+    // provider is never offered on the settings page (placement `derived`).
+    verification: { kind: 'base-url-path', path: '/models' },
+    adapter: 'deepseek-server',
+    placement: 'derived',
+    keyConsoleUrl: null,
+    sendsAppLanguage: false,
+    publishesCapabilities: false,
+  },
   anthropic: {
     id: 'anthropic',
     labelKey: 'settingsAi.provider.anthropic',
@@ -253,7 +271,7 @@ export const PROVIDER_REGISTRY: ProviderRegistry = {
 // const`, and the `satisfies` constraint are a single guarantee, and the
 // milestone's verification greps for them together.
 // prettier-ignore
-export const PROVIDER_IDS = ['openrouter', 'mistral', 'openai-compatible', 'anthropic', 'managed'] as const satisfies readonly AiProviderType[];
+export const PROVIDER_IDS = ['openrouter', 'mistral', 'openai-compatible', 'anthropic', 'managed', 'deepseek-server'] as const satisfies readonly AiProviderType[];
 
 /** Compiles only for `never` — the assertion vehicle for the check below. */
 type AssertNever<T extends never> = T;

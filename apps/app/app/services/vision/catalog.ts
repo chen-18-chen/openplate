@@ -196,6 +196,12 @@ export const MODEL_CATALOG: ModelCatalog = {
   // Empty on purpose — see the doc comment above.
   'openai-compatible': [],
   managed: [],
+  // `deepseek-server` is EMPTY for the same reason as `managed`: there is
+  // no picker (placement `derived`), and what a scan costs is the fork
+  // operator's DeepSeek bill, not the user's — so a per-million rate beside
+  // a scan somebody is not paying for would be worse than showing nothing.
+  // Cost then resolves to `undefined` and the usage row records null.
+  'deepseek-server': [],
   // Bare ids, because that is what Anthropic's own API takes. Claude is no
   // longer offered via OpenRouter (cheaper models won that list), but these
   // stay: a user whose BYOK key is an Anthropic key can only call Claude, so

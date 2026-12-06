@@ -2456,6 +2456,13 @@
     "at": "2026-09-22",
     "it": "I tuoi pasti abituali ora si distinguono dall'elenco degli alimenti registrati di recente."
   },
+  "19720e13953d9559": {
+    "en": "DeepSeek (this app's server)",
+    "path": "common:settingsAi.provider.deepseekServer",
+    "model": "hand-written",
+    "at": "2026-12-06",
+    "it": "DeepSeek (server di questa app)"
+  },
   "19732a9a3b080a1f": {
     "en": "Weight logged.",
     "path": "common:goals.toast.weightLogged",
