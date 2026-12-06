@@ -26,6 +26,7 @@ import esCommon from '#app/i18n/locales/es/common.json';
 import frCommon from '#app/i18n/locales/fr/common.json';
 import itCommon from '#app/i18n/locales/it/common.json';
 import trCommon from '#app/i18n/locales/tr/common.json';
+import zhCommon from '#app/i18n/locales/zh/common.json';
 import { pickAcceptedLanguage } from '#app/i18n/accept-language';
 import { parseLanguageCookie, type LanguageCode } from '#app/i18n/language-prefs';
 
@@ -53,6 +54,7 @@ const MOVED_CATALOGS = {
   it: itCommon.moved,
   es: esCommon.moved,
   tr: trCommon.moved,
+  zh: zhCommon.moved,
 } satisfies Record<LanguageCode, MovedCopy>;
 
 /** The placeholder the catalogs write where the new address's host goes. */

@@ -36,6 +36,7 @@ import frCommon from './locales/fr/common.json';
 import itCommon from './locales/it/common.json';
 import esCommon from './locales/es/common.json';
 import trCommon from './locales/tr/common.json';
+import zhCommon from './locales/zh/common.json';
 
 /** A translation catalog: nested objects bottoming out in strings. */
 type Catalog = { readonly [key: string]: string | Catalog };
@@ -51,6 +52,7 @@ const CATALOGS = {
   it: itCommon,
   es: esCommon,
   tr: trCommon,
+  zh: zhCommon,
 } satisfies Record<LanguageCode, Catalog>;
 
 /** The root route's id, as registered by React Router for `app/root.tsx`. */

@@ -14,6 +14,7 @@ renames that heading to `## [x.y.z] - YYYY-MM-DD`, appends the commit links, and
 ### Added
 
 - **Photos scan without a personal AI key.** When no provider is connected, a meal photo is read by the fork server's DeepSeek key through the same-origin proxy, and the review screen names DeepSeek as the provider.
+- **The main screens are available in Simplified Chinese.** Pick the new language under Display language in Preferences. The diary, scanning, adding food, goals and settings are translated; the remaining screens still show English for now.
 
 ### Fixed
 

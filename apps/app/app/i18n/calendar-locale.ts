@@ -16,7 +16,7 @@
  * language is a typecheck failure here until it has a picker locale.
  */
 import { labelDayButton as englishDayButtonLabel, type DayPickerLocale } from 'react-day-picker';
-import { de, enGB, es, fr, it, tr } from 'react-day-picker/locale';
+import { de, enGB, es, fr, it, tr, zhCN } from 'react-day-picker/locale';
 
 import { DEFAULT_LANGUAGE, isLanguageCode, type LanguageCode } from './language-prefs';
 
@@ -27,6 +27,7 @@ const CALENDAR_LOCALES = {
   it,
   es,
   tr,
+  zh: zhCN,
 } satisfies Record<LanguageCode, DayPickerLocale>;
 
 /**

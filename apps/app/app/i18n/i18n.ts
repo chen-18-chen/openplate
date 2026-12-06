@@ -35,12 +35,14 @@ import frCommon from './locales/fr/common.json';
 import itCommon from './locales/it/common.json';
 import esCommon from './locales/es/common.json';
 import trCommon from './locales/tr/common.json';
+import zhCommon from './locales/zh/common.json';
 import enReleases from './locales/en/releases.json';
 import deReleases from './locales/de/releases.json';
 import frReleases from './locales/fr/releases.json';
 import itReleases from './locales/it/releases.json';
 import esReleases from './locales/es/releases.json';
 import trReleases from './locales/tr/releases.json';
+import zhReleases from './locales/zh/releases.json';
 
 /** A translation catalog: nested objects bottoming out in strings. */
 interface Catalog {
@@ -59,6 +61,7 @@ const RESOURCES = {
   it: { common: itCommon, releases: itReleases },
   es: { common: esCommon, releases: esReleases },
   tr: { common: trCommon, releases: trReleases },
+  zh: { common: zhCommon, releases: zhReleases },
 } satisfies Record<LanguageCode, { common: Catalog; releases: Catalog }>;
 
 void i18next

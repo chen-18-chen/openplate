@@ -4,7 +4,7 @@
  * Victor Mono is a code font, and Turkish, German, French, Italian and Spanish are shipped
  * locales. A character the face lacks is not an error anywhere: the browser hands it to the next
  * face in the stack, and the line is drawn in two faces, which reads as a bug and passes every other
- * test. This file reads every non-ASCII character out of the six locale bundles and checks it
+ * test. This file reads every non-ASCII character out of the seven locale bundles and checks it
  * against the `unicode-range` declarations `@fontsource-variable/victor-mono` ships, and it needs no
  * browser, so it fails in a second, before a build.
  *
@@ -23,9 +23,21 @@
  * `brand-colors.test.ts`: a NEW uncovered character in a bundle fails the audit, and an entry that a
  * range now covers fails it too, because a gap that closed is a record that went stale.
  *
+ * CHINESE IS A SET OF RANGES, NOT A LIST OF CHARACTERS. `KNOWN_GAP_RANGES` names whole Unicode
+ * blocks beside the frozen set, because a logographic script cannot be frozen character by
+ * character: the zh bundle alone uses 724 distinct ideographs, and every new translated string
+ * would add more, each one the same single fact restated. That fact is that Victor Mono ships no
+ * CJK subset at all (its six subsets are cyrillic, cyrillic-ext, greek, latin, latin-ext and
+ * vietnamese), so a Chinese line is drawn by the device's own face from its first character to
+ * its last, by design and not by accident. Only the blocks a bundle actually draws from are
+ * named, and a range fails stale the same way a character does, on the day a subset covers its
+ * block whole.
+ *
  * TURKISH IS A SECOND FILE. The record at the bottom lists which subset files each locale needs.
  * Only Turkish needs `latin-ext`, which is why `tests/e2e/lcc-lineage-turkish-first-paint.spec.ts`
  * looks at a Turkish first paint. A locale that starts needing a second file fails the record.
+ * Chinese needs no second file either, for the opposite reason: no subset carries its script at
+ * all, so there is no file to need.
  *
  * ── EVERY CHECK HAS A CONTROL ──
  * A character outside every range and outside the allowlist must fail, or an audit that passed
@@ -42,8 +54,8 @@ const ROOT = fileURLToPath(new URL('../..', import.meta.url));
 const LOCALES_DIRECTORY = join(ROOT, 'app/i18n/locales');
 const FONT_CSS = join(ROOT, 'node_modules/@fontsource-variable/victor-mono/index.css');
 
-/** How many languages ship. A seventh must be added to the audit on purpose. */
-const LOCALE_COUNT = 6;
+/** How many languages ship. An eighth must be added to the audit on purpose. */
+const LOCALE_COUNT = 7;
 
 /** A code point range, both ends included. */
 type CodePointRange = readonly [low: number, high: number];
@@ -68,11 +80,11 @@ interface KnownGap {
 const KNOWN_GAPS: readonly KnownGap[] = [
   {
     character: '←',
-    why: 'the back link on the AI settings page ("← Use ... instead") in all six languages; U+2190 is in no Victor Mono or Inter subset',
+    why: 'the back link on the AI settings page ("← Use ... instead") in all seven languages; U+2190 is in no Victor Mono or Inter subset',
   },
   {
     character: '→',
-    why: 'the weight summary in the weekly recap ("Weight 82 → 80 kg") in all six languages; U+2192 is in no Victor Mono or Inter subset',
+    why: 'the weight summary in the weekly recap ("Weight 82 → 80 kg") in all seven languages; U+2192 is in no Victor Mono or Inter subset',
   },
   {
     character: '≥',
@@ -89,6 +101,38 @@ const KNOWN_GAPS: readonly KnownGap[] = [
   {
     character: '✓',
     why: 'named in the adherence grid comment (`adherence-grid.tsx`), none in a bundle; a dingbat, in no Victor Mono or Inter subset',
+  },
+];
+
+/** A whole block no subset covers, both ends included, and why it is allowed to stay that way. */
+interface KnownGapRange {
+  from: number;
+  to: number;
+  why: string;
+}
+
+/**
+ * The blocks that no subset covers and that the app is allowed to draw anyway: the script of the
+ * zh locale, named by block because the characters cannot be named one by one (see the header).
+ * A block is listed only when a bundle draws from it, and these three are the blocks the zh
+ * bundles draw from. No subset declares any code point in any of them, so the stale check for a
+ * range is that a subset one day covers its block whole.
+ */
+const KNOWN_GAP_RANGES: readonly KnownGapRange[] = [
+  {
+    from: 0x3000,
+    to: 0x303f,
+    why: 'CJK symbols and punctuation, the zh bundle\u2019s \u3001 and \u3002; no Victor Mono subset declares a CJK block, so the device face draws them with the rest of the Chinese line',
+  },
+  {
+    from: 0x4e00,
+    to: 0x9fff,
+    why: 'the CJK unified ideographs, the Chinese characters themselves, 724 distinct ones in the zh bundles today; the font ships no CJK subset, so a Chinese line is device-drawn by design',
+  },
+  {
+    from: 0xff00,
+    to: 0xffef,
+    why: 'the halfwidth and fullwidth forms, the zh bundle\u2019s \uff0c \uff1a \uff1b \uff1f \uff01 and fullwidth brackets; no subset covers the block, so the device face draws them with the rest of the Chinese line',
   },
 ];
 
@@ -243,6 +287,26 @@ function nonAsciiCharacters(bundles: readonly Bundle[]): Occurrence[] {
 }
 
 /**
+ * Whether the allowlist names a character, by the single-character list or by a gap range.
+ *
+ * @param options - the character and the two halves of the allowlist.
+ * @returns true when the character is a named gap.
+ */
+function isGapCharacter({
+  character,
+  gaps,
+  gapRanges,
+}: {
+  character: string;
+  gaps: readonly KnownGap[];
+  gapRanges: readonly KnownGapRange[];
+}): boolean {
+  if (gaps.some((gap) => gap.character === character)) return true;
+  const codePoint = character.codePointAt(0) ?? 0;
+  return gapRanges.some((range) => codePoint >= range.from && codePoint <= range.to);
+}
+
+/**
  * The characters no subset covers and no known gap explains.
  *
  * @param options - the characters found, the subsets, and the allowlist.
@@ -252,15 +316,16 @@ function findUncovered({
   found,
   subsets,
   gaps,
+  gapRanges,
 }: {
   found: readonly Occurrence[];
   subsets: readonly Subset[];
   gaps: readonly KnownGap[];
+  gapRanges: readonly KnownGapRange[];
 }): Occurrence[] {
-  const allowed = new Set(gaps.map((gap) => gap.character));
   return found.filter(
     (occurrence) =>
-      !allowed.has(occurrence.character) &&
+      !isGapCharacter({ character: occurrence.character, gaps, gapRanges }) &&
       subsetsCovering({ subsets, codePoint: occurrence.character.codePointAt(0) ?? 0 }).length === 0,
   );
 }
@@ -276,6 +341,35 @@ function findStaleGaps({ gaps, subsets }: { gaps: readonly KnownGap[]; subsets: 
 }
 
 /**
+ * The gap ranges the subsets now cover whole, which are stale records.
+ *
+ * A range is stale only when every code point in it is covered: a subset that covered half a
+ * block would leave the other half device-drawn, and the entry would still be the truth.
+ *
+ * @param options - the gap ranges and the subsets.
+ * @returns the entries whose block the subsets cover end to end.
+ */
+function findStaleGapRanges({
+  gapRanges,
+  subsets,
+}: {
+  gapRanges: readonly KnownGapRange[];
+  subsets: readonly Subset[];
+}): KnownGapRange[] {
+  const ranges = subsets.flatMap((subset) => subset.ranges).toSorted((a, b) => a[0] - b[0]);
+  return gapRanges.filter((gap) => {
+    let next = gap.from;
+    for (const [low, high] of ranges) {
+      if (high < next) continue;
+      if (low > next) break;
+      next = Math.max(next, high + 1);
+      if (next > gap.to) return true;
+    }
+    return next > gap.to;
+  });
+}
+
+/**
  * The subset files a locale's text needs, counting `latin` as the base every page loads.
  *
  * A character `latin` covers needs no other file, so a code point in both `latin` and another
@@ -288,15 +382,16 @@ function subsetsNeededBy({
   bundles,
   subsets,
   gaps,
+  gapRanges,
 }: {
   bundles: readonly Bundle[];
   subsets: readonly Subset[];
   gaps: readonly KnownGap[];
+  gapRanges: readonly KnownGapRange[];
 }): string[] {
-  const allowed = new Set(gaps.map((gap) => gap.character));
   const needed = new Set<string>();
   for (const occurrence of nonAsciiCharacters(bundles)) {
-    if (allowed.has(occurrence.character)) continue;
+    if (isGapCharacter({ character: occurrence.character, gaps, gapRanges })) continue;
     const covering = subsetsCovering({ subsets, codePoint: occurrence.character.codePointAt(0) ?? 0 });
     needed.add(covering.includes('latin') ? 'latin' : (covering[0] ?? 'none'));
   }
@@ -322,7 +417,7 @@ describe('the font glyph audit reads the real font and the real bundles', () => 
     }
   });
 
-  it('reads all six locales', () => {
+  it('reads all seven locales', () => {
     assert.equal(new Set(BUNDLES.map((bundle) => bundle.locale)).size, LOCALE_COUNT);
     assert.ok(BUNDLES.length >= LOCALE_COUNT * 2, 'each locale has at least a common and a releases bundle');
   });
@@ -336,14 +431,14 @@ describe('the font glyph audit reads the real font and the real bundles', () => 
   });
 
   it('covers every non-ASCII character in the bundles, or names it as a known gap', () => {
-    const uncovered = findUncovered({ found: FOUND, subsets: SUBSETS, gaps: KNOWN_GAPS });
+    const uncovered = findUncovered({ found: FOUND, subsets: SUBSETS, gaps: KNOWN_GAPS, gapRanges: KNOWN_GAP_RANGES });
     assert.deepEqual(
       uncovered.map(
         (occurrence) =>
           `U+${(occurrence.character.codePointAt(0) ?? 0).toString(16).toUpperCase().padStart(4, '0')} ${occurrence.character} in ${occurrence.locale}/${occurrence.file}`,
       ),
       [],
-      'a character no Victor Mono subset covers will be drawn mid-line by another face; cover it or add it to KNOWN_GAPS with a reason',
+      'a character no Victor Mono subset covers will be drawn mid-line by another face; cover it or add it to KNOWN_GAPS or KNOWN_GAP_RANGES with a reason',
     );
   });
 
@@ -353,6 +448,11 @@ describe('the font glyph audit reads the real font and the real bundles', () => 
       [],
       'a subset now covers this character, so its KNOWN_GAPS entry is stale',
     );
+    assert.deepEqual(
+      findStaleGapRanges({ gapRanges: KNOWN_GAP_RANGES, subsets: SUBSETS }),
+      [],
+      'a subset now covers this whole block, so its KNOWN_GAP_RANGES entry is stale',
+    );
   });
 
   it('gives every known gap a reason', () => {
@@ -360,6 +460,21 @@ describe('the font glyph audit reads the real font and the real bundles', () => 
       assert.ok(gap.why.length > 20, `${gap.character} needs a reason that says where it is used and why it is allowed`);
     }
     assert.equal(new Set(KNOWN_GAPS.map((gap) => gap.character)).size, KNOWN_GAPS.length, 'no duplicate entries');
+    for (const range of KNOWN_GAP_RANGES) {
+      const label = `U+${range.from.toString(16).toUpperCase()}-U+${range.to.toString(16).toUpperCase()}`;
+      assert.ok(range.why.length > 20, `${label} needs a reason that says where it is used and why it is allowed`);
+      assert.ok(range.from <= range.to, `${label} runs from its low end to its high end`);
+      for (const gap of KNOWN_GAPS) {
+        assert.ok(
+          !isGapCharacter({ character: gap.character, gaps: [], gapRanges: [range] }),
+          `${gap.character} is named both as a character and inside the range ${label}`,
+        );
+      }
+    }
+    const byLowEnd = [...KNOWN_GAP_RANGES].toSorted((a, b) => a.from - b.from);
+    for (let index = 1; index < byLowEnd.length; index += 1) {
+      assert.ok(byLowEnd[index].from > byLowEnd[index - 1].to, 'no two gap ranges overlap');
+    }
   });
 
   it('covers the Turkish and German letters the brief lists, in the latin or latin-ext subset', () => {
@@ -376,32 +491,58 @@ describe('the font glyph audit reads the real font and the real bundles', () => 
 describe('the audit can fail', () => {
   it('reports a character outside every range and outside the allowlist', () => {
     const snowman: Occurrence = { character: '☃', locale: 'control', file: 'control.json' };
-    const uncovered = findUncovered({ found: [snowman], subsets: SUBSETS, gaps: KNOWN_GAPS });
+    const uncovered = findUncovered({ found: [snowman], subsets: SUBSETS, gaps: KNOWN_GAPS, gapRanges: KNOWN_GAP_RANGES });
     assert.deepEqual(uncovered, [snowman], 'a snowman is in no Victor Mono range and no allowlist, so it must fail');
   });
 
   it('reports a known gap once the allowlist no longer names it', () => {
     const arrow: Occurrence = { character: '→', locale: 'control', file: 'control.json' };
-    assert.deepEqual(findUncovered({ found: [arrow], subsets: SUBSETS, gaps: KNOWN_GAPS }), [], 'allowlisted');
-    assert.deepEqual(findUncovered({ found: [arrow], subsets: SUBSETS, gaps: [] }), [arrow], 'not allowlisted');
+    assert.deepEqual(findUncovered({ found: [arrow], subsets: SUBSETS, gaps: KNOWN_GAPS, gapRanges: KNOWN_GAP_RANGES }), [], 'allowlisted');
+    assert.deepEqual(findUncovered({ found: [arrow], subsets: SUBSETS, gaps: [], gapRanges: [] }), [arrow], 'not allowlisted');
   });
 
-  it('would fail on the real bundles without the allowlist, on exactly the two arrows they use', () => {
-    // The real scan, the real ranges, and no allowlist: the audit must have something to say.
+  it('reports a Chinese character once the gap ranges no longer name it', () => {
+    const hanzi: Occurrence = { character: '蛋', locale: 'control', file: 'control.json' };
     assert.deepEqual(
-      findUncovered({ found: FOUND, subsets: SUBSETS, gaps: [] }).map((occurrence) => occurrence.character),
-      ['←', '→'],
+      findUncovered({ found: [hanzi], subsets: SUBSETS, gaps: KNOWN_GAPS, gapRanges: KNOWN_GAP_RANGES }),
+      [],
+      'named by a gap range',
     );
+    assert.deepEqual(
+      findUncovered({ found: [hanzi], subsets: SUBSETS, gaps: KNOWN_GAPS, gapRanges: [] }),
+      [hanzi],
+      'not named without the ranges',
+    );
+  });
+
+  it('would fail on the real bundles without the allowlist, on exactly the characters the allowlist names', () => {
+    // The real scan, the real ranges, and no allowlist: the audit must have something to say,
+    // and everything it says must be a character the allowlist names on purpose. When the
+    // bundles were six Latin-script ones, the named characters in them were exactly the two
+    // arrows; the zh bundle adds its whole script, named by the gap ranges.
+    const named = FOUND.filter((occurrence) =>
+      isGapCharacter({ character: occurrence.character, gaps: KNOWN_GAPS, gapRanges: KNOWN_GAP_RANGES }),
+    ).map((occurrence) => occurrence.character);
+    const without = findUncovered({ found: FOUND, subsets: SUBSETS, gaps: [], gapRanges: [] }).map(
+      (occurrence) => occurrence.character,
+    );
+    assert.deepEqual(without, named);
+    assert.ok(without.includes('←') && without.includes('→'), 'the two arrows are among the named characters');
   });
 
   it('does not report a covered character', () => {
     const covered: Occurrence = { character: 'ı', locale: 'control', file: 'control.json' };
-    assert.deepEqual(findUncovered({ found: [covered], subsets: SUBSETS, gaps: [] }), []);
+    assert.deepEqual(findUncovered({ found: [covered], subsets: SUBSETS, gaps: [], gapRanges: [] }), []);
   });
 
   it('reports an allowlist entry that a range covers as stale', () => {
     const stale: KnownGap = { character: 'ı', why: 'a control entry that a range covers, so it is stale' };
     assert.deepEqual(findStaleGaps({ gaps: [stale], subsets: SUBSETS }), [stale]);
+  });
+
+  it('reports a gap range that the subsets cover whole as stale', () => {
+    const stale: KnownGapRange = { from: 0xe0, to: 0xff, why: 'a control range inside the latin block, so it is stale' };
+    assert.deepEqual(findStaleGapRanges({ gapRanges: [stale], subsets: SUBSETS }), [stale]);
   });
 
   it('parses a single code point, a range and a wildcard', () => {
@@ -415,7 +556,11 @@ describe('the audit can fail', () => {
 });
 
 describe('which subset files each locale needs', () => {
-  /** The record. Only Turkish needs the second file, and that is why it has a first paint check. */
+  /**
+   * The record. Only Turkish needs the second file, and that is why it has a first paint check.
+   * Chinese needs only `latin` because the rest of what it draws is its script, which no subset
+   * file carries: those characters are the gap ranges above, not a file this record could name.
+   */
   const NEEDED = new Map<string, readonly string[]>([
     ['de', ['latin']],
     ['en', ['latin']],
@@ -423,6 +568,7 @@ describe('which subset files each locale needs', () => {
     ['fr', ['latin']],
     ['it', ['latin']],
     ['tr', ['latin', 'latin-ext']],
+    ['zh', ['latin']],
   ]);
 
   it('matches the record, so a locale that starts needing a second file is noticed', () => {
@@ -431,6 +577,7 @@ describe('which subset files each locale needs', () => {
         bundles: BUNDLES.filter((bundle) => bundle.locale === locale),
         subsets: SUBSETS,
         gaps: KNOWN_GAPS,
+        gapRanges: KNOWN_GAP_RANGES,
       });
       assert.deepEqual(
         needed,
@@ -440,14 +587,24 @@ describe('which subset files each locale needs', () => {
     }
   });
 
-  it('reads the record from all six locales', () => {
+  it('reads the record from all seven locales', () => {
     assert.equal(NEEDED.size, LOCALE_COUNT);
     assert.deepEqual([...NEEDED.keys()].toSorted(), [...new Set(BUNDLES.map((bundle) => bundle.locale))].toSorted());
   });
 
   it('can tell a locale that needs one file from one that needs two', () => {
-    const turkish = subsetsNeededBy({ bundles: BUNDLES.filter((bundle) => bundle.locale === 'tr'), subsets: SUBSETS, gaps: KNOWN_GAPS });
-    const english = subsetsNeededBy({ bundles: BUNDLES.filter((bundle) => bundle.locale === 'en'), subsets: SUBSETS, gaps: KNOWN_GAPS });
+    const turkish = subsetsNeededBy({
+      bundles: BUNDLES.filter((bundle) => bundle.locale === 'tr'),
+      subsets: SUBSETS,
+      gaps: KNOWN_GAPS,
+      gapRanges: KNOWN_GAP_RANGES,
+    });
+    const english = subsetsNeededBy({
+      bundles: BUNDLES.filter((bundle) => bundle.locale === 'en'),
+      subsets: SUBSETS,
+      gaps: KNOWN_GAPS,
+      gapRanges: KNOWN_GAP_RANGES,
+    });
     assert.notDeepEqual(turkish, english);
   });
 });

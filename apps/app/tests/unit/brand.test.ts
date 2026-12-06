@@ -114,6 +114,7 @@ describe('projectSiteUrl', () => {
       it: 'https://openplate.de/it',
       es: 'https://openplate.de/es',
       tr: 'https://openplate.de/tr',
+      zh: 'https://openplate.de/en',
     };
     for (const language of SUPPORTED_LANGUAGES) {
       assert.equal(projectSiteUrl(language, '/'), expected[language], language);

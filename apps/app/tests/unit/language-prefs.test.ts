@@ -78,12 +78,13 @@ describe('isLanguageCode', () => {
     assert.equal(isLanguageCode(42), false);
   });
 
-  it('ships six languages, each named in its own language (M230)', () => {
-    assert.deepEqual([...SUPPORTED_LANGUAGES].toSorted(), ['de', 'en', 'es', 'fr', 'it', 'tr']);
+  it('ships seven languages, each named in its own language (M230)', () => {
+    assert.deepEqual([...SUPPORTED_LANGUAGES].toSorted(), ['de', 'en', 'es', 'fr', 'it', 'tr', 'zh']);
     assert.equal(LANGUAGE_LABELS.fr, 'Français');
     assert.equal(LANGUAGE_LABELS.it, 'Italiano');
     assert.equal(LANGUAGE_LABELS.es, 'Español');
     assert.equal(LANGUAGE_LABELS.tr, 'Türkçe');
+    assert.equal(LANGUAGE_LABELS.zh, '中文');
   });
 
   it('names English as the default — the fallback catalog and the cookie default agree', () => {

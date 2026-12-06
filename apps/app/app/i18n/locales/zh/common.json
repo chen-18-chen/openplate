@@ -1,0 +1,4229 @@
+{
+  "about": {
+    "description": "openplate is open source. Here is the build you are running, and where its code lives.",
+    "licence": "Licence",
+    "licenceValue": "MIT",
+    "source": "Source code",
+    "sourceValue": "{{appName}} on GitHub",
+    "whatsNew": "What's new",
+    "whatsNewValue": "Release notes",
+    "title": "About openplate",
+    "updates": {
+      "behindTitle": "A newer release exists",
+      "behindVersions": "This server runs v{{running}}. The newest release is v{{latest}}.",
+      "behindWho": "To update, pull the new image and restart the server. There is no update button in the app.",
+      "behindWhoManaged": "Only the person who runs this server can update it, so there is nothing for you to do.",
+      "built": "Built",
+      "checkNow": "Check now",
+      "checking": "Checking",
+      "description": "What this instance is running, and what the project has published.",
+      "disabled": "Checks disabled",
+      "disabledHint": "This instance does not ask GitHub about new releases. The operator turned that off.",
+      "lastChecked": "Last checked",
+      "latest": "Latest release",
+      "never": "Not yet",
+      "releaseLink": "Release notes",
+      "reload": "Reload to update",
+      "reloadHint": "This server is serving a newer version of the app than this page is running.",
+      "running": "Running",
+      "throttled": "Checked a moment ago. The next check is allowed at {{when}}.",
+      "title": "Updates",
+      "upToDate": "Up to date"
+    }
+  },
+  "add": {
+    "custom": {
+      "caloriesSummary": "{{value}} 千卡",
+      "cancel": "取消",
+      "carbBasis": {
+        "automatic": "自动",
+        "automaticHint": "自动会根据你输入的数字判断标签风格。只有当你清楚自己的标签时才选美国或欧盟：美国标签把膳食纤维算在“总碳水化合物”里面，欧盟标签把它单独列一行。",
+        "available": "欧盟风格（碳水已不含膳食纤维）",
+        "legend": "这种食物的碳水如何计算",
+        "total": "美国风格（碳水包含膳食纤维）"
+      },
+      "carbsSummary": "{{value}} 克碳水化合物",
+      "description": "你自己添加的食物。在这里编辑数字或删除某一个。",
+      "editAria": "编辑 {{name}}",
+      "empty": "你还没有添加任何食物。用“手动添加”创建一个。它会出现在这里。",
+      "fallbackName": "食物",
+      "name": "名称",
+      "per100g": "每 100 克：{{summary}}",
+      "per100gToggle": "每 100 克",
+      "perServingToggle": "每份",
+      "remove": "删除",
+      "removeAria": "删除 {{name}}",
+      "removeDescription": "这会把它从你的食物中删除。你已经用它记录过的内容仍会留在日记里。",
+      "removeTitle": "删除 {{name}}？",
+      "removed": "已删除 {{name}}。",
+      "save": "保存",
+      "savePending": "保存中…",
+      "servingSize": "每份大小（克）",
+      "title": "你的食物",
+      "trigger": "你的食物",
+      "triggerWithCount": "你的食物（{{total}}）",
+      "updated": "已更新 {{name}}。"
+    },
+    "errors": {
+      "carbsRequired": "保存一种食物需要碳水化合物。",
+      "gramsNotANumber": "请输入有效的数字",
+      "gramsNotPositive": "克数必须大于 0",
+      "gramsRequired": "输入多少克",
+      "nameRequired": "名称必填",
+      "saveFailed": "无法保存。检查名称，然后重试。"
+    },
+    "loading": "加载中…",
+    "macros": {
+      "carbs": "碳水化合物",
+      "fat": "脂肪",
+      "fiber": "膳食纤维",
+      "kcal": "热量",
+      "polyols": "糖醇（多元醇）",
+      "protein": "蛋白质",
+      "sugars": "糖"
+    },
+    "manual": {
+      "description": "输入食物名称和它的量，按每 100 克，或完全按标签上印的每份。",
+      "grams": "克",
+      "mealOptional": "餐次（可选）",
+      "name": "名称",
+      "namePlaceholder": "烤鸡肉",
+      "nutritionHint": "加上碳水化合物，还能把它存为你的食物供下次使用。跳过这一步就只记录这一次。",
+      "nutritionToggle": "营养（可选）",
+      "per100g": "每 100 克",
+      "perServing": "每份",
+      "servingSize": "每份大小（克）",
+      "submit": "添加记录",
+      "submitPending": "添加中…",
+      "title": "手动添加"
+    },
+    "meal": {
+      "breakfast": "早餐",
+      "dinner": "晚餐",
+      "lunch": "午餐",
+      "none": "无餐次",
+      "snack": "加餐"
+    },
+    "methods": {
+      "label": "添加食物的方式",
+      "search": "搜索",
+      "describe": "描述",
+      "photo": "照片"
+    },
+    "portion": {
+      "back": "返回搜索",
+      "calories": "{{value}} 千卡",
+      "fallback": {
+        "large": "大（{{grams}} 克）",
+        "medium": "中（{{grams}} 克）",
+        "small": "小（{{grams}} 克）"
+      },
+      "fat": "脂肪 {{value}} 克",
+      "grams": "克",
+      "macrosUnknown": "营养素未知，只按名称记录。",
+      "meal": "餐次",
+      "netCarbs": "{{value}} 克净碳水",
+      "protein": "蛋白质 {{value}} 克",
+      "source": {
+        "curated": "来自我们的食物数据库",
+        "custom": "来自你的食物",
+        "recent": "来自你最近的食物"
+      },
+      "submit": "添加到日记",
+      "submitPending": "添加中…",
+      "viewDetails": "查看食物详情"
+    },
+    "results": {
+      "calories": "{{value}} 千卡",
+      "loggedTimes": "已记录 {{times}} 次",
+      "matchTier": {
+        "likely": "可能匹配",
+        "strong": "强匹配",
+        "weak": "粗略匹配"
+      },
+      "netCarbs": "{{value}} 克净碳水",
+      "per100g": "每 100 克：{{summary}}",
+      "provenance": {
+        "custom": "你的食物",
+        "recent": "最近"
+      }
+    },
+    "search": {
+      "addManually": "找不到？手动添加",
+      "empty": {
+        "firstTime": "搜索一种食物来记录，或在下面手动添加。",
+        "noMatches": "没有与“{{query}}”匹配的结果。在下面手动添加它。",
+        "startTyping": "开始输入，搜索你的食物。"
+      },
+      "label": "搜索食物",
+      "offlineBanner": "你已离线。查询新食物需要网络连接。你最近和已保存的食物仍可用。",
+      "offlinePending": "查询新食物需要网络连接，重新联网后会继续。",
+      "parts": {
+        "lead": "改为逐个部分搜索："
+      },
+      "pause": {
+        "minute": "大约一分钟后",
+        "minutes": "几分钟后",
+        "seconds": "几秒后"
+      },
+      "placeholder": "搜索食物…",
+      "sections": {
+        "curated": "搜索结果",
+        "custom": "你的食物",
+        "recent": "最近的食物"
+      },
+      "starters": {
+        "banana": "香蕉",
+        "broccoli": "西兰花",
+        "chickenBreast": "鸡胸肉",
+        "eggs": "鸡蛋",
+        "greekYogurt": "希腊酸奶",
+        "rice": "米饭"
+      },
+      "throttled": "搜索正在短暂休息。{{when}}再试。你最近和已保存的食物在下面仍可用。"
+    },
+    "title": "添加食物",
+    "aiIntake": {
+      "submit": "用 AI 记录",
+      "hint": "一次写下整餐，比如 3 个鸡蛋、2 片吐司、一杯橙汁。",
+      "needsProvider": "连接一个 AI 服务商，用一句话记录整餐。搜索不需要它。",
+      "connect": "设置 AI"
+    }
+  },
+  "allergens": {
+    "disclaimer": "openplate checks only the foods it recognised from a photo or a description. It can miss hidden ingredients. This is not a safety check.",
+    "hint": "Pick the ones that apply. When a photo or a description names a food that contains one of these, the diary shows a small note beside it.",
+    "legend": "Food allergies",
+    "name": {
+      "celery": "Celery",
+      "crustaceans": "Crustaceans",
+      "eggs": "Eggs",
+      "fish": "Fish",
+      "gluten": "Gluten",
+      "lupin": "Lupin",
+      "milk": "Milk",
+      "molluscs": "Molluscs",
+      "mustard": "Mustard",
+      "nuts": "Nuts",
+      "peanuts": "Peanuts",
+      "sesame": "Sesame",
+      "soybeans": "Soybeans",
+      "sulphites": "Sulphites"
+    }
+  },
+  "banners": {
+    "backupDismiss": "关闭备份提醒",
+    "backupExportNow": "立即导出",
+    "backupLastExport_one": "你的日记只保存在这里：一台设备，没有云端。上次备份：{{count}} 天前。",
+    "backupLastExport_other": "你的日记只保存在这里：一台设备，没有云端。上次备份：{{count}} 天前。",
+    "backupNeverExported": "你的日记只保存在这里：一台设备，没有云端。花 10 秒备份一下吧。",
+    "loggingTo": "正在记录到 <day>{{label}}</day>",
+    "offlineDefault": "你已离线。最近几天的记录可以查看；新的记录会在重新联网时同步。",
+    "reproductiveStatusPromptDismiss": "暂不",
+    "reproductiveStatusPromptDueDate": "你的预产期已经过了。仍在怀孕，还是该更新你的设置了？",
+    "reproductiveStatusPromptLactation": "母乳喂养已经超过两年了。仍在哺乳，还是该更新你的设置了？",
+    "reproductiveStatusPromptUpdate": "更新",
+    "switchToToday": "切换到今天"
+  },
+  "bodyMetrics": {
+    "birthYear": {
+      "hint": "Reference amounts are grouped into wide age ranges, so the year is all we need, never your full date of birth.",
+      "label": "Year of birth",
+      "placeholder": "e.g. 1985"
+    },
+    "card": {
+      "description": "All optional. These let us match vitamin and mineral reference amounts to you and suggest a calorie number. They stay on this device like the rest of your diary, and nothing here ever travels with a food lookup.",
+      "descriptionSynced": "All optional. These let us match vitamin and mineral reference amounts to you and suggest a calorie number. Like the rest of your diary, they are stored on this device, and your account keeps an encrypted copy on the server. Whoever runs that server keeps a backup key so you can reset a forgotten password, and that key lets them read your diary. Nothing here ever travels with a food lookup.",
+      "title": "About you"
+    },
+    "clear": {
+      "action": "Remove these details",
+      "hint": "Changed your mind? This removes every detail above from this device."
+    },
+    "errors": {
+      "birthYear": "Enter a four-digit year, like 1985",
+      "height": "Enter a height in centimetres, like 175"
+    },
+    "height": {
+      "hint": "Used together with your weight to estimate the energy you burn in a day.",
+      "label": "Height (cm)",
+      "placeholder": "e.g. 175"
+    },
+    "reproductive": {
+      "derivedMonths_one": "{{count}} month of breastfeeding.",
+      "derivedMonths_other": "{{count}} months of breastfeeding.",
+      "derivedNotSet": "No date yet. Until you add one we use the largest reference amount for this answer.",
+      "derivedTrimester": "{{trimester}}, week {{week}}.",
+      "dueDate": {
+        "hint": "The date you were given. We work the week out from it, so it stays right without you coming back to change it.",
+        "label": "Due date"
+      },
+      "errors": {
+        "dueDatePast": "That date has passed. Enter today or a later one.",
+        "dueDateRange": "Enter a due date within the next {{weeks}} weeks.",
+        "startDateFuture": "That date is in the future. Enter today or an earlier one."
+      },
+      "hint": "Both change the reference amounts for several nutrients. Pick \"Neither\" whenever you want it gone.",
+      "lactating": "Breastfeeding",
+      "legend": "Pregnant or breastfeeding?",
+      "none": "Neither",
+      "pregnant": "Pregnant",
+      "startDate": {
+        "hint": "We count the months of breastfeeding from this day, and the reference amounts change after six of them.",
+        "label": "Your baby's date of birth"
+      },
+      "trimester": {
+        "first": "First trimester",
+        "second": "Second trimester",
+        "third": "Third trimester"
+      },
+      "weeksAlong": {
+        "hint": "Type the week you are in and we fill in the due date above. Only the date is saved.",
+        "label": "Or the week you are in today"
+      }
+    },
+    "save": "Save details",
+    "sex": {
+      "female": "Female",
+      "hint": "Reference amounts for several vitamins and minerals differ between women and men.",
+      "legend": "Biological sex",
+      "male": "Male",
+      "unset": "Prefer not to say"
+    },
+    "toast": {
+      "cleared": "Details removed.",
+      "saved": "Details saved."
+    }
+  },
+  "catchUp": {
+    "title": "Your daily catch-up",
+    "loading": "Reading your last three days.",
+    "yesterdayHeading": "Yesterday in numbers",
+    "mealOne": "{{count}} meal",
+    "mealMany": "{{count}} meals",
+    "yesterdayFull": "Yesterday: {{meals}}, {{netCarbs}} g net carbs of your {{ceiling}} g ceiling, {{protein}} g protein of your {{floor}} g floor.",
+    "yesterdayCeiling": "Yesterday: {{meals}}, {{netCarbs}} g net carbs of your {{ceiling}} g ceiling, {{protein}} g protein.",
+    "yesterdayFloor": "Yesterday: {{meals}}, {{netCarbs}} g net carbs, {{protein}} g protein of your {{floor}} g floor.",
+    "yesterdayPlain": "Yesterday: {{meals}}, {{netCarbs}} g net carbs, {{protein}} g protein.",
+    "yesterdayFasting": "Yesterday was a fasting day.",
+    "yesterdayEmpty": "Yesterday had no entries. Today starts fresh.",
+    "fastActive": "Your fast has been running for {{duration}}.",
+    "fastScheduled": "Your fast starts at {{time}}.",
+    "fastRoutine": "Your usual fast starts at {{time}}.",
+    "countTwo": "two",
+    "countThree": "three",
+    "nudgeProtein": "Protein came in under your floor on {{days}} of the last three days.",
+    "nudgeFiber": "Fiber came in under the 25 g reference on {{days}} of the last three days.",
+    "nudgeFoods": "{{foods}} would close that gap.",
+    "foodsOr": "{{first}} or {{last}}",
+    "foods": {
+      "eggs": "eggs",
+      "skyr": "skyr",
+      "chickenBreast": "chicken breast",
+      "tuna": "tuna",
+      "tofu": "tofu",
+      "lentils": "lentils",
+      "chiaSeeds": "chia seeds",
+      "raspberries": "raspberries",
+      "avocado": "avocado",
+      "broccoli": "broccoli",
+      "flaxseed": "flaxseed",
+      "almonds": "almonds"
+    }
+  },
+  "cautions": {
+    "contains": {
+      "celery": "Contains celery",
+      "crustaceans": "Contains crustaceans",
+      "eggs": "Contains eggs",
+      "fish": "Contains fish",
+      "gluten": "Contains gluten",
+      "lupin": "Contains lupin",
+      "milk": "Contains milk",
+      "molluscs": "Contains molluscs",
+      "mustard": "Contains mustard",
+      "nuts": "Contains nuts",
+      "peanuts": "Contains peanuts",
+      "sesame": "Contains sesame",
+      "soybeans": "Contains soybeans",
+      "sulphites": "Contains sulphites"
+    },
+    "guidance": "The food notes in the diary follow NHS, BfR and ACOG guidance, blended into one list. They do not replace advice from your midwife or doctor.",
+    "mayContain": {
+      "celery": "May contain celery",
+      "crustaceans": "May contain crustaceans",
+      "eggs": "May contain eggs",
+      "fish": "May contain fish",
+      "gluten": "May contain gluten",
+      "lupin": "May contain lupin",
+      "milk": "May contain milk",
+      "molluscs": "May contain molluscs",
+      "mustard": "May contain mustard",
+      "nuts": "May contain nuts",
+      "peanuts": "May contain peanuts",
+      "sesame": "May contain sesame",
+      "soybeans": "May contain soybeans",
+      "sulphites": "May contain sulphites"
+    },
+    "notChecked": {
+      "all": "This scan did not check for your allergies or pregnancy. Read the labels yourself.",
+      "partial": "Allergy and pregnancy checks are partial for this scan. Read the labels yourself."
+    },
+    "pregnancy": {
+      "alcohol": "Contains alcohol, best avoided",
+      "caffeine": "Caffeine, counts toward 200 mg a day",
+      "high-mercury-fish": "High-mercury fish, best avoided",
+      "liver-retinol": "Liver or retinol, avoid in pregnancy",
+      "raw-dairy": "May be unpasteurised, avoid in pregnancy",
+      "raw-egg": "May contain raw egg, avoid in pregnancy",
+      "raw-fish": "May be raw fish or shellfish, avoid in pregnancy",
+      "raw-meat": "May be raw or undercooked meat, avoid in pregnancy",
+      "raw-sprouts": "Raw sprouts, avoid in pregnancy",
+      "smoked-fish": "Cold-smoked fish, avoid in pregnancy",
+      "soft-cheese": "Soft cheese, may be mould-ripened, avoid in pregnancy"
+    },
+    "source": "Source: NHS, BfR, ACOG"
+  },
+  "chrome": {
+    "accountMenuLabel": "{{name}}，打开菜单",
+    "back": "返回",
+    "bootFailed": "openplate 加载失败。检查你的网络连接，然后重新加载。",
+    "buildStamp": "构建 {{label}}",
+    "cancelContract": "Verträge hier kündigen",
+    "deviceMenuLabel": "本设备，打开菜单",
+    "footerTagline": "{{appName}}，由 <lcc>lowcarbcheck.org</lcc> 出品，一款只保存在你设备上的食物记录工具",
+    "footerTaglineManaged": "{{appName}}，由 <lcc>lowcarbcheck.org</lcc> 出品，一款会在你设备上加密日记的食物记录工具",
+    "imprint": "法律声明",
+    "licence": "MIT 许可证",
+    "licenceShort": "许可证",
+    "loading": "加载中…",
+    "openTracker": "打开记录工具",
+    "preferences": "偏好设置",
+    "privacy": "隐私",
+    "requestAccess": "申请访问权限",
+    "requestAccessBody": "这里的账号通过邀请链接创建。邀请由管理员发出，所以请向运行这个实例的人索取一个。",
+    "requestAccessClose": "关闭",
+    "requestAccessTitle": "此实例仅限邀请",
+    "signIn": "登录",
+    "signUp": "注册",
+    "source": "源代码",
+    "sourceShort": "源码",
+    "status": {
+      "dismiss": "关闭此消息"
+    },
+    "terms": "条款",
+    "thisDevice": "本设备",
+    "update": {
+      "badge": "更新",
+      "bundleReady": "此页面有新版本可用",
+      "dismiss": "关闭",
+      "releaseAvailable": "openplate {{version}} 已发布",
+      "reload": "重新加载",
+      "view": "查看变化"
+    },
+    "withdrawContract": "Vertrag widerrufen"
+  },
+  "clinicianLink": {
+    "copied": "Copied",
+    "copy": "Copy link",
+    "copyFailed": "Could not copy",
+    "description": "Send this to someone who wants to share their diary with you, or let them scan it off your screen.",
+    "nameHint": "Optional. It travels in the link, so treat it as something you say about yourself, not as proof.",
+    "nameLabel": "The name they will see",
+    "notSecret": "The link is not a secret: it carries your public key, which can seal data to you and nothing else. It also never reaches any server: everything after the # stays in the browser.",
+    "qrTitle": "Your connect link as a scannable code",
+    "stillReadAloud": "After they open it, read these twelve characters out to them: {{fingerprint}}. Until they type those, nothing is shared.",
+    "title": "Your connect link"
+  },
+  "confirm": {
+    "cancel": "取消",
+    "continue": "继续"
+  },
+  "connectClinician": {
+    "backToSharing": "Back to sharing",
+    "claimed": {
+      "account": "Account number {{accountId}}",
+      "named": "The link says this is {{name}}.",
+      "unnamed": "The link does not say who this is.",
+      "unverified": "Anyone who can write the link can write that name. What proves it is them is the fingerprint below."
+    },
+    "description": "Someone sent you a link so you can share your diary with them.",
+    "granted": {
+      "body": "They can read your diary from now on. You can stop that at any time on the sharing page.",
+      "cta": "Go to sharing",
+      "title": "Shared. You verified:"
+    },
+    "invalidLink": {
+      "body": "Part of it is missing or was cut off. Ask them to send it again, or to show you the code on their screen.",
+      "title": "This link does not look right"
+    },
+    "keyChanged": {
+      "body": "You verified {{pinned}} before; this link carries {{offered}}. That happens when someone makes a new key, and it also happens when someone swaps one. Do the check again with them, out loud, before you go on.",
+      "title": "Their key has changed"
+    },
+    "noSync": {
+      "body": "Sharing a diary needs sync, and whoever runs this openplate has not set it up. Nothing here can be used.",
+      "title": "This openplate has no sync"
+    },
+    "queryString": {
+      "askAgain": "Ask them to send it again, or to show you the code on their screen instead.",
+      "body": "The key came in the part of the address that gets sent to servers, so it did not stay between the two of you. That usually means an email or chat app rewrote the link on the way.",
+      "parameters": "Sent in the address: {{parameters}}.",
+      "title": "This link is not safe to use"
+    },
+    "reading": "Reading the link…",
+    "sharingOff": {
+      "body": "Your core server does not have sharing switched on. The key you checked is kept on this device, so when it is switched on you can share without doing the check again.",
+      "title": "Verified, but nothing was shared yet"
+    },
+    "signedOut": {
+      "body": "Open your sync session first. Sharing seals your diary with your key, and that key is only there once you are signed in."
+    },
+    "title": "Connect a clinician"
+  },
+  "dashboard": {
+    "insightsHint": {
+      "title": "看看你这一周过得怎么样，逐餐、逐目标地看。"
+    },
+    "loading": "正在加载你的一天…",
+    "ridge": {
+      "caption": {
+        "kcal": "目标 {{goal}} 千卡",
+        "netCarbs": "目标 {{goal}} 克",
+        "none": "未设置目标",
+        "protein": "至少 {{goal}} 克"
+      },
+      "day": {
+        "entries_one": "{{day}}，记录了 {{count}} 条",
+        "entries_other": "{{day}}，记录了 {{count}} 条",
+        "kcal": {
+          "met": "{{day}}，{{value}} / {{goal}} 千卡，在预算内",
+          "over": "{{day}}，{{value}} / {{goal}} 千卡，超出预算"
+        },
+        "logged": "{{day}}，已记录，未评级",
+        "netCarbs": {
+          "met": "{{day}}，{{value}} / {{goal}} 克净碳水，在预算内",
+          "over": "{{day}}，{{value}} / {{goal}} 克净碳水，超出预算"
+        },
+        "none": "{{day}}，没有记录",
+        "protein": {
+          "met": "{{day}}，{{value}} / {{goal}} 克蛋白质，目标达成",
+          "under": "{{day}}，{{value}} / {{goal}} 克蛋白质，未达到目标"
+        }
+      },
+      "srSummary": "过去 {{total}} 天，每天一条。你在其中 {{logged}} 天有记录。每条都会打开那一天的日记。",
+      "srSummaryReadOnly": "过去 {{total}} 天，每天一条。你在其中 {{logged}} 天有记录。点按图块查看你的进度。"
+    },
+    "title": "总览",
+    "today": {
+      "openDiary": "打开今天的日记"
+    },
+    "week": {
+      "empty": "还没有记录任何一天。今天可以是第一天。",
+      "title": "过去 7 天"
+    },
+    "weight": {
+      "link": "记录一次体重",
+      "since": "过去 7 天变化 {{delta}}"
+    }
+  },
+  "describe": {
+    "title": "描述你的餐食",
+    "lead": "写下你吃了什么。AI 从你的文字中解析食物，就像它从照片中解析一样。在保存任何内容之前，你核对每一条记录。",
+    "label": "你吃了什么？",
+    "placeholder": "2 个煎蛋、一片黄油吐司、黑咖啡",
+    "send": "发送",
+    "sendHint": "按 Enter 发送。Shift 加 Enter 换行。",
+    "dictateHint": "点按键盘上的麦克风键，口述你的餐食。",
+    "needsProvider": "描述餐食需要这台设备上有 AI 连接。",
+    "connect": "连接一个服务商",
+    "pantry": {
+      "title": "你家里有什么？",
+      "placeholder": "半棵卷心菜、六个鸡蛋、一盒菲达奶酪、500 克大米"
+    },
+    "unsupported": {
+      "meal": "这个 AI 服务器不读取打字的餐食。使用上面的搜索，它不需要 AI。",
+      "pantry": "这个 AI 服务器不读取打字的食品柜清单。",
+      "choose": "换一个服务商"
+    }
+  },
+  "diary": {
+    "actions": {
+      "photograph": "拍下食物",
+      "undo": "撤销"
+    },
+    "budget": {
+      "calories": "热量",
+      "figureOf": "/ {{target}}",
+      "figureOfGrams": "/ {{target}} 克",
+      "figureUnitCalories": "千卡",
+      "figureUnitGrams": "克",
+      "grams": "{{value}} 克",
+      "gramsLeft": "还能吃 {{value}} 克",
+      "gramsOver": "超出 {{value}} 克",
+      "lead": {
+        "caption": {
+          "netCarbs": {
+            "left": "今天还剩净碳水",
+            "spend": "今天可用的净碳水",
+            "over": "今天净碳水超出",
+            "open": "今天的净碳水"
+          },
+          "calories": {
+            "left": "今天还剩",
+            "spend": "今天可用",
+            "over": "今天超出",
+            "open": "今天"
+          },
+          "protein": {
+            "needed": "还差蛋白质",
+            "reach": "今天要达到的蛋白质",
+            "met": "蛋白质，目标已达成",
+            "open": "今天的蛋白质"
+          }
+        },
+        "entries_one": "{{count}} 条记录",
+        "entries_other": "{{count}} 条记录",
+        "limit": "上限 {{value}}",
+        "noLimit": "未设置上限",
+        "noTarget": "未设置目标",
+        "reference": "参考 {{value}}",
+        "soFar_one": "目前 {{value}}，{{count}} 条记录",
+        "soFar_other": "目前 {{value}}，{{count}} 条记录",
+        "target": "目标 {{value}}"
+      },
+      "leadNoTarget": "没有每日目标",
+      "ledger": {
+        "left": "还剩 {{value}}",
+        "needed": "还差 {{value}}",
+        "noTarget": "没有目标",
+        "over": "超出 {{value}}"
+      },
+      "left": "还能吃 {{value}}",
+      "over": "超出 {{value}}",
+      "progress": "{{target}} 中的 {{consumed}}",
+      "progressGrams": "{{target}} 克中的 {{consumed}}",
+      "referenceTarget": "该目标是参考摄入量。",
+      "srRowGrams": "{{label}}：{{target}} 克中的 {{consumed}}。{{status}}。",
+      "srRowNoTarget": "{{label}}：{{status}}。"
+    },
+    "caveat": {
+      "estimates": "包含 AI 估计值",
+      "missingData": "有些项目缺少数据"
+    },
+    "celebration": {
+      "firstLog": "这是你记录的第一种食物。不需要再设置什么，继续就好。",
+      "firstScan": "这是你的第一盘由你自己的 AI 服务商识别的食物。",
+      "streak7": "你已经连续记录七天了。",
+      "targetWeight": "你达到了目标体重。"
+    },
+    "chips": {
+      "favorites": "收藏",
+      "quickAdd": "快速添加"
+    },
+    "copy": {
+      "all": "全部（{{total}}）",
+      "cancel": "取消",
+      "chooseEntries": "选择记录…",
+      "copySelected": "复制所选（{{count}}）",
+      "copying": "复制中…",
+      "door": "跟昨天一样",
+      "doorHint": "把昨天的 {{count}} 条记录复制到今天",
+      "meal": "{{meal}}（{{n}}）",
+      "rowButton": "复制",
+      "rowHint_one": "{{day}}的 {{count}} 条记录",
+      "rowHint_other": "{{day}}的 {{count}} 条记录",
+      "title": "跟昨天一样"
+    },
+    "drilldown": {
+      "netCarbsMeaning": "净碳水 = 碳水化合物减去膳食纤维和糖醇。",
+      "fiberEnergyNote": "热量份额按每克膳食纤维 2 千卡计算。",
+      "noTarget": "未设置目标",
+      "derivedTag": "来自你的目标",
+      "referenceTag": "参考",
+      "referenceTagDateMissing": "参考，添加你的预产期",
+      "referenceTagBirthDateMissing": "参考，添加出生日期",
+      "setTargets": "设置你自己的目标",
+      "whatYouAte": "你吃的东西"
+    },
+    "empty": {
+      "firstEver": {
+        "noData": "这台设备上还没有数据。已经在别处用过 openplate？<backup>导入备份</backup>，或<sync>启用同步</sync>，从另一台设备拉取数据。",
+        "noDataBackupOnly": "这台设备上还没有数据。已经在别处用过 openplate？<backup>导入备份</backup>把它带过来。",
+        "subtitle": "把相机对准你的餐盘，或输入你吃的东西。",
+        "title": "记录你的第一种食物"
+      },
+      "ordinary": {
+        "line": "到目前为止餐盘是空的。"
+      },
+      "welcomeBack": {
+        "subtitle": "今天是新的开始。",
+        "title": "欢迎回来"
+      }
+    },
+    "entry": {
+      "aiEstimated": "AI 估计",
+      "calories": "千卡",
+      "fat": "脂肪",
+      "fromDatabase": "来自我们的食物数据库",
+      "justAdded": "刚刚添加",
+      "netCarbsUnknown": "净碳水未知",
+      "protein": "蛋白质"
+    },
+    "gap": {
+      "headroom": "还剩 {{value}} 克余量",
+      "logged": "已记录 {{value}} 克",
+      "overBy": "超出 {{value}} 克",
+      "reached": "已达成",
+      "toGo": "还差 {{value}} 克"
+    },
+    "habit": {
+      "logged": "{{date}}，已记录",
+      "met": "{{date}}，达到了你的碳水目标",
+      "none": "{{date}}，没有记录",
+      "over": "{{date}}，超过了你的碳水目标",
+      "overGoal": "超过目标",
+      "summary": "过去 {{total}} 天中记录了 {{logged}} 天",
+      "underGoal": "在目标内"
+    },
+    "hero": {
+      "absolute": "克净碳水",
+      "calories": "千卡",
+      "eyebrow": "今天到目前为止",
+      "kcalLeftOf": "还剩，目标 {{target}}",
+      "kcalOverToday": "今天超出",
+      "leftOf": "克还剩，上限 {{ceiling}}",
+      "netCarbs": "净碳水",
+      "overToday": "克今天超出",
+      "srAbsolute": "今天 {{value}} 克净碳水。",
+      "srCarbsLeft": "今天还剩 {{value}} 克，在你的 {{ceiling}} 克净碳水目标内。",
+      "srCarbsOver": "今天超出你的 {{ceiling}} 克净碳水目标 {{value}} 克。",
+      "srKcalLeft": "今天还剩 {{value}} 千卡，在你的 {{target}} 千卡目标内。",
+      "srKcalOver": "今天超出你的 {{target}} 千卡目标 {{value}} 千卡。"
+    },
+    "impact": {
+      "againstGoal": "对照你的 {{value}} 克目标",
+      "ariaLabel": "{{label}}，{{reference}}",
+      "high": "碳水影响高",
+      "kcal": {
+        "near": "接近你的热量目标",
+        "over": "超过你的热量目标",
+        "sr": "{{label}}，{{target}} 千卡中的 {{eaten}}",
+        "within": "在你的热量目标内"
+      },
+      "low": "碳水影响低",
+      "moderate": "碳水影响中等",
+      "protein": {
+        "met": "蛋白质目标已达成",
+        "sr": "{{label}}，{{floor}} 克蛋白质中的 {{eaten}}",
+        "toGo": "还差 {{value}} 克蛋白质"
+      }
+    },
+    "kcal": {
+      "absolute": "{{value}} 千卡"
+    },
+    "loading": "正在加载你的日记…",
+    "macroBasis": {
+      "group": "份额基准",
+      "grams": "克",
+      "kcal": "kcal"
+    },
+    "macroRatio": {
+      "empty": "还没有记录任何营养素",
+      "labelGrams": "按克计的营养素比例：{{ratio}}",
+      "labelKcal": "按热量计的营养素比例：{{ratio}}",
+      "segment": "{{percent}}% {{macro}}",
+      "share": "{{percent}}%"
+    },
+    "macros": {
+      "breakdownLine": "碳水化合物 {{carbs}} 克 · 膳食纤维 {{fiber}} 克 · 蛋白质 {{protein}} 克 · 脂肪 {{fat}} 克 · {{kcal}} 千卡",
+      "carbs": "碳水化合物",
+      "fat": "脂肪",
+      "fiber": "膳食纤维",
+      "netCarbs": "净碳水",
+      "protein": "蛋白质",
+      "unknown": "未知"
+    },
+    "meals": {
+      "breakfast": "早餐",
+      "dinner": "晚餐",
+      "lunch": "午餐",
+      "none": "无餐次",
+      "snack": "加餐"
+    },
+    "nav": {
+      "alreadyToday": "你已经在查看今天",
+      "jumpToToday": "跳到今天",
+      "nextDay": "下一天",
+      "openCalendar": "正在查看 {{day}}。打开日历跳到另一天。",
+      "previousDay": "上一天",
+      "today": "今天"
+    },
+    "netCarbsValue": "{{value}} 克净碳水",
+    "nutrients": {
+      "carbs": "碳水化合物",
+      "fat": "脂肪",
+      "fiber": "膳食纤维",
+      "protein": "蛋白质"
+    },
+    "saveMeal": {
+      "hint": {
+        "dismiss": "暂不",
+        "title": "把这个存为一餐？"
+      },
+      "namePlaceholder": "餐食名称",
+      "save": "保存",
+      "saving": "保存中…",
+      "toast_one": "已保存 {{name}}，{{count}} 种食物。",
+      "toast_other": "已保存 {{name}}，{{count}} 种食物。",
+      "trigger": "存为一餐"
+    },
+    "suggestions": {
+      "attribution": "营养数据来自 lowcarbcheck.org。",
+      "disclosureFiber_one": "{{count}} 种能补上膳食纤维缺口的食物",
+      "disclosureFiber_other": "{{count}} 种能补上膳食纤维缺口的食物",
+      "disclosureProtein_one": "{{count}} 种能补上蛋白质缺口的食物",
+      "disclosureProtein_other": "{{count}} 种能补上蛋白质缺口的食物",
+      "introFiber": "膳食纤维丰富、又几乎不占用你剩余碳水的食物。",
+      "introProtein": "蛋白质丰富、又几乎不占用你剩余碳水的食物。",
+      "reason": "+{{gain}} 克 {{nutrient}} · {{carbs}} 克净碳水"
+    },
+    "title": "日记",
+    "toast": {
+      "addedMany": "已添加 {{n}} 种食物",
+      "addedOne": "已添加 {{name}}",
+      "copiedMany": "已复制 {{n}} 种食物",
+      "copiedOne": "已复制 {{name}}",
+      "description": "{{where}}，{{when}}",
+      "onDay": "{{day}}有 {{carbs}} 净碳水。",
+      "restored": "{{name}} 已回到你的日记里。",
+      "soFarToday": "今天到目前为止 {{carbs}} 净碳水。",
+      "toMeal": "到{{meal}}"
+    }
+  },
+  "entry": {
+    "action": {
+      "delete": "删除",
+      "edit": "编辑",
+      "logAgain": "今天再记录一次",
+      "logAgainPending": "记录中…"
+    },
+    "edit": {
+      "cancel": "取消",
+      "date": "日期",
+      "decreaseGrams": "减少克数",
+      "fineTune": "微调每 100 克",
+      "grams": "克",
+      "increaseGrams": "增加克数",
+      "meal": "餐次（可选）",
+      "name": "名称",
+      "noMeal": "无餐次",
+      "per100gHint": "营养素以每 100 克计。如果某个字段未知，就留空。",
+      "save": "保存更改",
+      "saving": "保存中…",
+      "subtitle": "先调整份量。营养素会随之变化。",
+      "time": "时间",
+      "title": "编辑记录",
+      "when": "何时"
+    },
+    "errors": {
+      "dateInFuture": "日期不能是将来的日期",
+      "gramsPositive": "克数必须大于 0",
+      "invalidDate": "请输入有效的日期",
+      "invalidTime": "请输入有效的时间",
+      "nameRequired": "名称必填"
+    },
+    "fact": {
+      "polyols": "糖醇",
+      "portion": "份量"
+    },
+    "favorite": {
+      "add": "把 {{name}} 加入收藏",
+      "remove": "把 {{name}} 移出收藏"
+    },
+    "hero": {
+      "netCarbsPerServing": "净碳水 · 每份",
+      "per100gBadge": "{{value}} 克净碳水 / 100 克"
+    },
+    "loading": "正在加载记录…",
+    "loggedTogether": "一起记录的",
+    "macro": {
+      "carbs": "碳水化合物",
+      "fat": "脂肪",
+      "fiber": "膳食纤维",
+      "kcal": "热量",
+      "polyols": "糖醇（多元醇）",
+      "protein": "蛋白质",
+      "sugars": "糖"
+    },
+    "macrosUnknown": "营养素未知，只按名称记录。",
+    "meal": {
+      "breakfast": "早餐",
+      "dinner": "晚餐",
+      "lunch": "午餐",
+      "snack": "加餐"
+    },
+    "netCarbsFormulaAvailable": "净碳水（上）= 碳水化合物减去糖醇。这里碳水化合物已经不含膳食纤维，和欧盟标签一样。",
+    "netCarbsFormulaTotal": "净碳水（上）= 碳水化合物减去膳食纤维，再减去糖醇。",
+    "photo": {
+      "alt": "你为 {{name}} 拍的餐盘",
+      "caption": "只保存在这台设备上"
+    },
+    "portionScale": {
+      "asShown": "如图所示",
+      "bigger": "大一点",
+      "double": "双倍",
+      "smaller": "小一点"
+    },
+    "preview": {
+      "calories": "{{value}} 千卡",
+      "fat": "脂肪 {{value}} 克",
+      "netCarbsBadge": "{{value}} 克净碳水",
+      "protein": "蛋白质 {{value}} 克"
+    },
+    "provenance": {
+      "adapted": {
+        "badge": "由你编辑",
+        "note": "你改过这些数字，所以它们现在是你自己的了。它们最初来自我们的食物数据库：下面的致谢是给那份原始数据的。"
+      },
+      "ai": {
+        "badge": "AI 估计",
+        "note": "这些营养素是 AI 根据你的餐盘照片估计的，如果确切数字重要，请仔细核对。"
+      },
+      "curated": {
+        "badge": "来自我们的食物数据库",
+        "note": "营养数据来自我们精选的食物数据库。"
+      },
+      "manual": {
+        "note": "手动输入。"
+      }
+    },
+    "title": "记录",
+    "toast": {
+      "loggedAgain": "已再次记录 {{name}}。",
+      "removed": "已删除 {{name}}。",
+      "undo": "撤销",
+      "updated": "记录已更新。"
+    },
+    "report": {
+      "button": "数字看起来不对？报告这条记录",
+      "queued": "报告已排队。它会在你下次联网时发出。",
+      "failed": "报告无法排队。再试一次。",
+      "sending": "排队中…",
+      "consent": {
+        "title": "把这条记录发给运行这台服务器的人",
+        "whatIsSentWithPhoto": "你发送这盘食物的照片和这条记录上的数字。你日记里的其他任何东西都不会随之发出。这台服务器的管理员可以打开那张照片并读取那些数字。",
+        "whatIsSentFiguresOnly": "这条记录没有照片，所以不会发送照片。你发送这条记录上的数字，你日记里的其他任何东西都不会随之发出。这台服务器的管理员可以读取它们。",
+        "retentionWithPhoto": "照片和数字会保留 {{days}} 天，然后删除。",
+        "retentionFiguresOnly": "数字会保留 {{days}} 天，然后删除。",
+        "unencrypted": "你同步的其他一切在离开这台设备之前都经过加密。这一份报告不加密，所以服务器会以可读形式收到它。",
+        "agree": "我同意，发送",
+        "decline": "不，不要发送"
+      }
+    }
+  },
+  "errors": {
+    "backToDiary": "返回你的日记",
+    "backToHome": "返回首页",
+    "loadFailed": "加载此页面时出错。",
+    "notFoundDetails": "你要找的页面不存在。",
+    "notFoundTitle": "未找到",
+    "statusHeading": "错误 {{status}}",
+    "title": "错误",
+    "tryAgain": "重试",
+    "unexpectedDetails": "发生意外错误。",
+    "unexpectedHeading": "出了点问题",
+    "notANumber": "请输入有效的数字"
+  },
+  "fasting": {
+    "active": {
+      "adjustLabel": "Start time",
+      "adjustSave": "Save start time",
+      "adjustStart": "Adjust",
+      "complete": "Complete",
+      "elapsedLabel": "elapsed",
+      "end": "End fast",
+      "endBodyEarly": "You're at {{elapsed}} of {{target}}. Ending now saves those {{elapsed}} to your history.",
+      "endBodyReached": "You're at {{elapsed}}, past your {{target}} goal. Ending saves it to your history.",
+      "endTitle": "End this fast?",
+      "eyebrow": "Fasting",
+      "goalReached": "Goal reached",
+      "overtime": "{{duration}} past your {{target}} goal",
+      "remaining": "{{duration}} to go",
+      "srAnnounce": "Your fast has started.",
+      "srLabel": "Fasting for {{elapsed}}. Goal {{target}}.",
+      "startedAt": "Started {{time}}"
+    },
+    "care": {
+      "pregnancyNotice": "Fasting is not advised while pregnant or breastfeeding, the NHS says so plainly. Your diary and goals stay as they are.",
+      "stop": "Stop and eat if you faint, feel dizzy in a way that does not settle, notice a racing heart, feel confused, have chest pain or vomit more than once.",
+      "title": "Before a long fast",
+      "understood": "Understood",
+      "water": "Drink water through the day and add a little salt to it. Anything past 72 hours is outside what this app can guide.",
+      "who": "Fasting is not advised while pregnant or breastfeeding, with an eating disorder now or in the past, with type 1 diabetes or blood sugar medication, or under 18."
+    },
+    "chip": {
+      "activeLabel": "Fasting for {{duration}}, open the timer",
+      "scheduledLabel": "Fast starts in {{duration}}, open the timer",
+      "startsIn": "in {{duration}}"
+    },
+    "duration": {
+      "hoursMinutes": "{{hours}}h {{minutes}}m",
+      "hoursOnly": "{{hours}}h",
+      "minutesOnly": "{{minutes}}m"
+    },
+    "end": {
+      "confirm": "Save the fast",
+      "mood": {
+        "good": "Good",
+        "ok": "Okay",
+        "rough": "Rough"
+      },
+      "moodLabel": "How did it go?",
+      "note": "Anything to note?",
+      "title": "End this fast"
+    },
+    "errors": {
+      "alreadyRunning": "A fast is already running.",
+      "customHours": "Enter a whole number of hours between {{min}} and {{max}}.",
+      "noteTooLong": "Keep the note under {{max}} characters.",
+      "startInFuture": "Pick a time that has already passed.",
+      "startTooFarAhead": "Pick a time within the next seven days.",
+      "startTooFarBack": "Pick a time within the last two days.",
+      "startUnreadable": "Pick a date and a time."
+    },
+    "history": {
+      "achieved": "{{achieved}} of {{target}}",
+      "deleteBody": "It disappears from your history. Nothing else changes.",
+      "deleteLabel": "Remove the fast from {{when}}",
+      "deleteTitle": "Remove this fast?",
+      "empty": "No fasts yet. Your first one shows up here.",
+      "stillOpen": "Still open",
+      "stillOpenHint": "Started {{when}}, never ended.",
+      "title": "Your fasts"
+    },
+    "loading": "Loading your fast…",
+    "plan": {
+      "custom": "Custom",
+      "customHint": "Anywhere from {{min}} to {{max}} hours.",
+      "customLabel": "Hours of fasting",
+      "customPlaceholder": "e.g. 24",
+      "description": "The first number is the hours you fast, the second the hours you eat.",
+      "eyebrow": "Plan a fast",
+      "honesty": "openplate just counts the hours. It doesn't give medical advice.",
+      "plannedStartLabel": "Start time",
+      "protocol": {
+        "16:8": "16:8",
+        "18:6": "18:6",
+        "20:4": "20:4",
+        "24h": "24 h",
+        "36h": "36 h",
+        "48h": "48 h",
+        "72h": "72 h"
+      },
+      "protocolAria": "{{fastingHours}} hours fasting, {{eatingHours}} hours eating",
+      "protocolGroup": "Fasting window",
+      "saving": "Saving…",
+      "startAtRoutine": "Start at {{time}}",
+      "startLater": "Start later",
+      "startModeLabel": "When to start",
+      "startNow": "Start now",
+      "submitBackdated": "Start from that time",
+      "submitNow": "Start fasting",
+      "submitScheduled": "Schedule it",
+      "title": "Pick a window"
+    },
+    "scheduled": {
+      "adjust": "Change the start time",
+      "adjustSave": "Save start time",
+      "cancel": "Cancel this plan",
+      "cancelBody": "Nothing has started yet, so nothing goes into your history.",
+      "cancelTitle": "Cancel this plan?",
+      "detail": "{{protocol}} · {{when}}",
+      "eyebrow": "Fast scheduled",
+      "srAnnounce": "Your fast is scheduled for {{when}}.",
+      "startsIn": "Starts in {{duration}}",
+      "startsNow": "Starting now"
+    },
+    "stages": {
+      "early": {
+        "name": "Early fasting",
+        "sentence": "Insulin falls and your body starts using stored liver sugar."
+      },
+      "entered": "Entered {{name}} at {{time}}",
+      "extended": {
+        "name": "Extended fast",
+        "sentence": "Beyond what most people practise. Anything past 72 hours is outside what this app can guide."
+      },
+      "fed": {
+        "name": "Digesting",
+        "sentence": "Your body is still digesting your last meal."
+      },
+      "fromHours": "from {{hours}} h",
+      "hedge": "Averages, not a measurement of you. On low carb you move through the early stages sooner.",
+      "ketosis": {
+        "name": "Ketosis",
+        "sentence": "Many people reach measurable ketosis here and the brain runs more on ketones. Some animal studies suggest cell cleanup rises too; human evidence is limited."
+      },
+      "listTitle": "What happens when",
+      "low-stores": {
+        "name": "Low liver stores",
+        "sentence": "Stored liver sugar is mostly used up for most people and fat burning rises."
+      },
+      "next": "Next: {{name}} from {{hours}} h",
+      "rising-ketones": {
+        "name": "Rising ketones",
+        "sentence": "Blood ketones typically start climbing here, sooner if you already eat low carb."
+      }
+    },
+    "stats": {
+      "completed": "Fasts completed",
+      "longest": "Longest",
+      "streak": "Day streak",
+      "week": "Hours this week"
+    },
+    "strip": {
+      "activeLine": "{{elapsed}} in · {{remaining}} left",
+      "fasting": "Fasting",
+      "overtimeLine": "{{elapsed}} in · {{overtime}} past goal",
+      "scheduled": "Fast scheduled",
+      "scheduledLine": "Starts in {{duration}}"
+    },
+    "summary": {
+      "line": "You fasted {{achieved}}.",
+      "metTarget": "That's your {{target}} done.",
+      "scheduleNext": "Schedule the next one for {{time}}",
+      "targetWas": "Your goal was {{target}}."
+    },
+    "title": "Fasting",
+    "toast": {
+      "deleted": "Fast removed.",
+      "ended": "Fast saved, {{achieved}}.",
+      "planCancelled": "Plan cancelled.",
+      "scheduled": "Fast scheduled.",
+      "startAdjusted": "Start time updated.",
+      "started": "Fast started."
+    }
+  },
+  "goals": {
+    "carbs": {
+      "custom": "自定义",
+      "hint": "这里计算的是净碳水：膳食纤维和糖醇已经扣除，与你的日记记录的数字一致。在下面选一个常见的起点，或输入你自己的克数。",
+      "label": "每日碳水上限",
+      "placeholder": "例如 20"
+    },
+    "card": {
+      "description": "下面的每个目标都是可选的。设置对你有帮助的，其余的留空即可。清空某个字段就会移除那个目标；这里没有什么硬性规定，只是努力的方向。",
+      "title": "你的目标"
+    },
+    "errors": {
+      "positiveOrBlank": "输入一个大于 0 的数字，或清空字段以移除该目标"
+    },
+    "kcal": {
+      "approximateNote": "我们会把你朝这个目标的进度显示为约数，因为食物的热量通常是估计值，而不是精确数字。",
+      "hint": "热量衡量食物中的能量。可以把它想象成油量表。没有唯一正确的数字，它因人而异。不知道从哪开始？很多人从每天 1,600 到 2,200 之间开始，但医生或营养师能给你一个真正适合你的数字。",
+      "label": "每日热量目标",
+      "placeholder": "例如 2000",
+      "suggested": "每天使用 {{kcal}} 千卡（轻度活动）",
+      "suggestionUnavailable": "在下面添加你的身高、出生年份和性别，再记录一次体重，我们就能建议一个起始数字。"
+    },
+    "protein": {
+      "basis": {
+        "height": "你的身高和性别",
+        "weight": "你最近一次的体重记录"
+      },
+      "hint": "蛋白质帮助你有饱腹感并保持肌肉，你吃的碳水或热量越少，这一点越重要。这是一个要努力达到的量，单位是克。没达到也不是失败。",
+      "label": "每日蛋白质目标",
+      "method": "这是一个估计值，根据{{basis}}算出。如果你有自己的数字，直接输入。",
+      "placeholder": "例如 100",
+      "recommended": "使用这个估计值（{{grams}} 克）",
+      "suggestionUnavailable": "在下面添加你的身高和性别，或记录一次体重，我们就能建议一个量。"
+    },
+    "save": "保存目标",
+    "saving": "保存中…",
+    "targetWeight": {
+      "hint": "只有当你在朝着一个具体数字努力时才设置这个。",
+      "label": "目标体重（{{unit}}）",
+      "placeholderKg": "例如 70",
+      "placeholderLb": "例如 154"
+    },
+    "toast": {
+      "saved": "目标已保存。",
+      "weightLogged": "体重已记录。",
+      "weightRemoved": "体重记录已删除。"
+    },
+    "weight": {
+      "description": "记录今天的体重。每天一次，再次记录会替换今天的。",
+      "errors": {
+        "notANumber": "请输入有效的数字",
+        "outOfRange": "请输入 {{min}} 到 {{max}} 公斤之间的体重",
+        "required": "请输入你的体重"
+      },
+      "log": "记录体重",
+      "loggedToday": "今天已记录：{{weight}} {{unit}}。",
+      "placeholderKg": "例如 72.5",
+      "placeholderLb": "例如 160",
+      "recentHeading": "最近的体重记录",
+      "title": "体重",
+      "todayLabel": "今天的体重（{{unit}}）",
+      "unitToggleLabel": "体重单位",
+      "update": "更新"
+    }
+  },
+  "install": {
+    "action": "Install {{appName}}",
+    "description": "Add {{appName}} to your home screen for a full-screen app that opens instantly and keeps working offline.",
+    "iosInstructions": "Tap the <share>Share</share> button in Safari, then choose <addToHome>Add to Home Screen</addToHome>.",
+    "phoneNote": "You can install {{appName}} on a phone, where it opens like any other app instead of a browser tab.",
+    "title": "Install {{appName}}"
+  },
+  "join": {
+    "description": "Set a password and your diary is ready.",
+    "foreignServer": {
+      "body": "This invitation is for the server at {{linkOrigin}}. This openplate uses {{appServerOrigin}}. Open the invitation in the openplate that uses that server, or ask for an invitation to this one.",
+      "bodyNoServer": "This invitation is for the server at {{linkOrigin}}. This openplate has no account server set up. Open the invitation in the openplate that uses that server.",
+      "bodyUnknown": "The link points somewhere this app does not know. Open it in the app you were invited to.",
+      "title": "This link is for another openplate"
+    },
+    "invalidLink": {
+      "body": "It carries no invitation. Ask the person who invited you to send the link again.",
+      "title": "This link is incomplete"
+    },
+    "managed": {
+      "connecting": "Setting up your AI connection."
+    },
+    "title": "You have been invited",
+    "invitedAs": "You were invited as {{email}}.",
+    "inviteInvalid": {
+      "title": "This invitation is no longer valid",
+      "body": "It may have been used already, or it may have run out. Ask the person who invited you for a new one.",
+      "continue": "Carry on without an account"
+    },
+    "unreachable": {
+      "title": "We could not reach the server",
+      "retry": "Your invitation is probably fine. Try the link again in a moment."
+    },
+    "signedInElsewhere": {
+      "title": "You are signed in as somebody else",
+      "body": "This device is signed in as {{signedInAs}}, and the invitation is for {{invitedEmail}}. Sign out first to use it.",
+      "signOut": "Sign out and continue"
+    },
+    "alreadyRegistered": {
+      "title": "This address already has an account",
+      "body": "There is already an account for {{email}}. Sign in with the password you chose.",
+      "signIn": "Go to sign in"
+    },
+    "working": "Setting up your account",
+    "operatorKey": "Your diary is encrypted on this device. Whoever runs this server keeps a backup key so you can reset a forgotten password, and that key lets them read your diary."
+  },
+  "landing": {
+    "close": {
+      "body": "Nothing to sign up for, nothing to configure. Log one food and openplate has everything it needs.",
+      "bodyManaged": "Nothing to configure. Sign in, log one food, and openplate has everything it needs.",
+      "eyebrow": "Start now",
+      "star": "Or star the source on GitHub, MIT licensed",
+      "title": "Start with today's first meal"
+    },
+    "cta": {
+      "howItWorks": "See how it works",
+      "readSource": "Or read the source, MIT licensed",
+      "readSourcePlain": "Read the source, MIT licensed",
+      "tryIt": "Try it now, it's completely free",
+      "tryItFree": "Try it, free, no account",
+      "tryItFreeManaged": "Sign in"
+    },
+    "features": {
+      "byok": {
+        "body": "Connect an AI provider yourself: OpenRouter, Mistral, Anthropic, or any OpenAI-compatible endpoint. The key stays on this device and the photo goes straight from your browser to them. They bill you for it rather than us.",
+        "title": "Photos become macros with your own key"
+      },
+      "eyebrow": "What you get",
+      "install": {
+        "body": "Add openplate to your home screen and it opens like any other app, full screen and without the browser chrome. It still opens when you have no connection.",
+        "title": "It installs on your phone"
+      },
+      "local": {
+        "body": "Every food you log is written to this browser’s own storage. The server keeps no copy: it has no database at all, so there is nothing of yours on it to leak. Export the lot as a file whenever you like.",
+        "bodyManaged": "Every food you log is written to this browser’s own storage. The server also keeps a copy, encrypted before it leaves your device. The operator holds a recovery key that can open that copy. Export the lot as a file whenever you like.",
+        "title": "The diary lives on this device",
+        "titleManaged": "The diary lives on this device, and the server keeps an encrypted copy"
+      },
+      "noTracking": {
+        "body": "openplate contains no analytics, no advertising and no tracking pixel. Nothing you do in the app is counted or sent anywhere. The server only asks openplate.de for the newest version, and you can turn that off.",
+        "title": "No ads, no tracking",
+        "titleAnalytics": "No ads, and no tracking of your diary",
+        "bodyAnalytics": "openplate contains no advertising. This instance counts visits and feature use with its own cookie-free Matomo, never what you eat, weigh or log; your diary stays on this device. When you run openplate yourself, the only thing counted is that your server asked for the newest version. You can turn that off.",
+        "bodyAnalyticsManaged": "openplate contains no advertising. This instance counts visits and feature use with its own cookie-free Matomo, never what you eat, weigh or log; your diary is encrypted on this device before a copy reaches the server. When you run openplate yourself, the only thing counted is that your server asked for the newest version. You can turn that off.",
+        "bodyPageviews": "openplate contains no advertising. This instance counts page visits with its own cookie-free Matomo. It does not record which features you use. It is never told what you eat, weigh, or log. Your diary stays on this device. When you run openplate yourself, the only thing counted is that your server asked for the newest version. You can turn that off.",
+        "bodyPageviewsManaged": "openplate contains no advertising. This instance counts page visits with its own cookie-free Matomo. It does not record which features you use. It is never told what you eat, weigh, or log. Your diary is encrypted on this device before a copy reaches the server. When you run openplate yourself, the only thing counted is that your server asked for the newest version. You can turn that off.",
+        "bodyResearch": "openplate contains no advertising. This instance runs its own cookie-free Matomo at the research level. On top of visits and feature use, it counts that a fast, a weight entry, a clinician share, or a study contribution happened. It is never told what you eat, weigh, or log. Your diary stays on this device. When you run openplate yourself, the only thing counted is that your server asked for the newest version. You can turn that off.",
+        "bodyResearchManaged": "openplate contains no advertising. This instance runs its own cookie-free Matomo at the research level. On top of visits and feature use, it counts that a fast, a weight entry, a clinician share, or a study contribution happened. It is never told what you eat, weigh, or log. Your diary is encrypted on this device before a copy reaches the server. When you run openplate yourself, the only thing counted is that your server asked for the newest version. You can turn that off."
+      },
+      "selfHost": {
+        "body": "One stateless container, no database to run and no secret to configure. The compose file is in the repository, and the whole thing is a download and one command.",
+        "title": "Self-host it in one container"
+      },
+      "source": {
+        "body": "Read every line before you trust it with a day of your eating. Fork it, change it, ship it in something of your own. The licence asks for the copyright notice and nothing else.",
+        "title": "Open source, under the MIT License"
+      },
+      "subtitle": "None of these is a roadmap item. Every one of them is in the repository today.",
+      "title": "Six claims you can check in the source",
+      "byokManaged": {
+        "title": "Photos become macros, no key needed",
+        "body": "AI scanning comes with your account. You do not need to configure keys or pay a provider. Your photo is sent to the server for this instance, which forwards it to the AI service. The server does not keep a copy."
+      }
+    },
+    "goals": {
+      "body": "Choose a daily net-carb ceiling, a protein floor, a calorie target, or none at all. openplate never invents a target you didn't set.",
+      "points": {
+        "grid": "Insights keeps a 13-week record of the days you hit your goals, gaps included.",
+        "ring": "A ring on your diary shows what's left of today.",
+        "tone": "Going over a goal is a number in amber. It is never a mark against you.",
+        "weight": "Weigh in whenever you like; the chart smooths the day-to-day noise."
+      },
+      "shotAlt": "The goals screen on a phone: a daily carb limit with keto, low-carb and moderate presets, and optional protein and calorie targets under it.",
+      "title": "Set a target, then watch the record build"
+    },
+    "hero": {
+      "shotAlt": "The openplate diary on a laptop: a progress ring for the day, with breakfast, lunch and dinner listed beneath it and each meal's carbs, protein, fat and calories alongside.",
+      "shotCaption": "A sample day, not your data.",
+      "tagline": "openplate is a carb-first food diary that lives on your device: photograph your plate or search for what you ate, and see where the day stands.",
+      "taglineManaged": "openplate is a carb-first food diary that keeps an encrypted copy on the operator's server: photograph your plate or search for what you ate, and see where the day stands.",
+      "ticks": "No account · Installs like an app · Works offline · Photo scans use your own AI key",
+      "ticksManaged": "Invitation only · Installs like an app · Works offline · Photo estimates included",
+      "ticksManagedOpen": "Open sign-up · Installs like an app · Works offline · Photo estimates included"
+    },
+    "how": {
+      "eyebrow": "Every day",
+      "scan": {
+        "body": "Your own AI provider reads the photo and estimates what's on it. You check the numbers before anything is saved.",
+        "shotAlt": "The scan screen on a phone, offering a one-click connect to OpenRouter.",
+        "title": "Photograph your plate",
+        "bodyManaged": "The photo estimate is included with your account. You check the numbers before anything is saved."
+      },
+      "search": {
+        "body": "Type what you ate. Foods come from the curated lowcarbcheck.org database, and anything you log often becomes a one-tap chip.",
+        "shotAlt": "The add-food screen on a phone, listing recent foods with their net carbs.",
+        "title": "Or just search"
+      },
+      "see": {
+        "body": "Your diary leads with what's left of the day, not with a wall of numbers. Anything estimated says so.",
+        "shotAlt": "The diary on a phone: the day ring, then the meals logged under it.",
+        "title": "See where the day stands"
+      },
+      "subtitle": "This is what using openplate looks like once it is yours: the same handful of taps, every day.",
+      "title": "Log a meal in a few seconds"
+    },
+    "newsletter": {
+      "awaitingChallenge": "Waiting for the bot check to finish…",
+      "body": "A short email when a release is worth your time. Nothing else, and you can unsubscribe from any of them.",
+      "consent": "Yes, send me the openplate newsletter. I can unsubscribe at any time.",
+      "emailLabel": "Email address",
+      "emailPlaceholder": "you@example.com",
+      "pending": "Signing you up…",
+      "privacy": "What happens to your address is described in the <privacy>privacy policy</privacy>.",
+      "status": {
+        "alreadySubscribed": "You are already on the list. Nothing more to do.",
+        "challengeUnavailable": "The bot check could not load, so sign-up is unavailable right now.",
+        "checkInbox": "There is already a confirmation email waiting for you. Open the link in it to finish.",
+        "invalidEmail": "That address did not go through. Check it and try again.",
+        "invalidToken": "The check expired. Try once more.",
+        "noConsent": "Tick the box above and we can send it.",
+        "subscribed": "Almost there. Open the link in the email we just sent, and you are on the list.",
+        "tooManyAttempts": "That is a lot of attempts in a short time. Wait a minute, then try again.",
+        "unavailable": "Sign-up is not answering right now. Please try again later."
+      },
+      "submit": "Sign me up",
+      "title": "Hear when something ships"
+    },
+    "setup": {
+      "cta": "Start with step one",
+      "ctaManaged": "Sign in to start",
+      "eyebrow": "One-time setup",
+      "shotAlt": "The overview screen on a phone, with the day ring, the last seven days and the latest weigh-in.",
+      "steps": {
+        "connect": {
+          "body": "One click connects OpenRouter: you approve it there, and the key comes back to this device and stays on it. Any OpenAI-compatible endpoint works too. Reading a plate typically costs well under a cent per photo, and your provider bills you directly. Skip this and search still works: a key is only needed to read a photo.",
+          "title": "Connect a provider, or skip it"
+        },
+        "connectManaged": {
+          "body": "The AI comes with this instance, so you bring no key and pay no provider. Your administrator sets how many photos may be read for you. Searching for a food never counts against that number, because only a photo has to be read.",
+          "title": "The AI is already set up for you"
+        },
+        "open": {
+          "body": "The diary is created on this device the moment you log the first food.",
+          "title": "Open the tracker"
+        },
+        "scan": {
+          "body": "Your provider reads the photo and proposes the foods. You check the numbers, save, and the day’s total moves.",
+          "title": "Photograph your first plate",
+          "bodyManaged": "This instance’s AI reads the photo and proposes the foods. You check the numbers, save, and the day’s total moves."
+        }
+      },
+      "subtitle": "You do this once, and then never again. Three steps, and only the middle one asks anything of you.",
+      "subtitleManaged": "You do this once, and then never again. Three steps, and the middle one is already done for you.",
+      "title": "Working in about a minute"
+    },
+    "sync": {
+      "body": "Log lunch on your phone, then look at the week on your laptop. Sync is optional. Your device encrypts your diary before sending it to an openplate-core server, whether you use ours or host your own. Your password stays on your device. The server also holds a sealed recovery key. This allows password resets, and it means the server operator can open your diary.",
+      "link": "Create an account",
+      "photos": "Plate photos stay where they are. They are never part of a sync blob.",
+      "shotAlt": "The account screen on a phone, signed out, with a link to sign in.",
+      "title": "Two devices, one diary",
+      "bodyManaged": "Log lunch on your phone, then review your week on your laptop. Every account works this way by default. Your diary is encrypted on your device before it is uploaded. The operator keeps a backup key so you can get your diary back after a forgotten password, and that key lets the operator read your diary.",
+      "linkManaged": "Sign in to your account"
+    }
+  },
+  "launcher": {
+    "sheetTitle": "Add food",
+    "searchFoods": "Search foods",
+    "platePhoto": "Plate photo",
+    "speak": "Speak",
+    "type": "Type",
+    "photo": "Photo"
+  },
+  "nutrition": {
+    "title": "饮食与目标",
+    "loading": "加载中…"
+  },
+  "profile": {
+    "title": "关于你",
+    "loading": "加载中…"
+  },
+  "lifePhase": {
+    "title": "Life phase",
+    "description": "Only you see this, and it is never part of a food lookup.",
+    "loading": "Loading…",
+    "inactive": "Not active",
+    "summary": {
+      "pregnant": "Pregnant, week {{week}}",
+      "lactating_one": "Breastfeeding, {{count}} month",
+      "lactating_other": "Breastfeeding, {{count}} months"
+    }
+  },
+  "meals": {
+    "description": "你保存为组合的餐食。一键记录，或在这里删除。",
+    "emptyLead": "你还没有保存任何餐食。",
+    "howTo": "从日记中保存：把你记录的食物打包成一组，给它起个名字。",
+    "itemCount_one": "{{count}} 种食物",
+    "itemCount_other": "{{count}} 种食物",
+    "logNow": "立即记录",
+    "logging": "记录中…",
+    "removeAria": "删除 {{name}}",
+    "removeDescription": "这会删除已保存的餐食。你已经用它记录过的内容仍会留在日记里。",
+    "removeTitle": "删除 {{name}}？",
+    "toast": {
+      "deleted": "已删除 {{name}}。",
+      "logged_one": "已记录 {{name}}，{{count}} 种食物。",
+      "logged_other": "已记录 {{name}}，{{count}} 种食物。"
+    }
+  },
+  "meta": {
+    "about": "About · openplate",
+    "add": "Add food · openplate",
+    "ai": "AI settings · openplate",
+    "connectClinician": "Connect a clinician · openplate",
+    "catchUp": "Your daily catch-up · openplate",
+    "dashboard": "Overview · openplate",
+    "data": "Data & backup · openplate",
+    "describe": "Describe a meal · openplate",
+    "diary": "Diary · openplate",
+    "entry": "Edit entry · openplate",
+    "error": "Something went wrong · openplate",
+    "fasting": "Fasting · openplate",
+    "fastingSettings": "Fasting settings · openplate",
+    "foods": "Your foods · openplate",
+    "join": "Join · openplate",
+    "joinStudy": "Join a study · openplate",
+    "landing": "openplate, a food tracker that stays on your device",
+    "landingManaged": "openplate, a food tracker that encrypts your diary on your device",
+    "landingDescription": "Photograph your plate or search for what you ate. openplate shows you the carbs in seconds, and tracks them against the daily goal you set. Free, no account, and everything you log stays on your device.",
+    "lifePhase": "Life phase · openplate",
+    "nutrition": "Eating and targets · openplate",
+    "profile": "About you · openplate",
+    "meals": "Saved meals · openplate",
+    "notFound": "Page not found · openplate",
+    "nutrients": "Nutrients · openplate",
+    "offline": "You're offline · openplate",
+    "onboarding": "Welcome to openplate",
+    "preferences": "Preferences · openplate",
+    "recover": "Recover your diary · openplate",
+    "research": "Research studies · openplate",
+    "scan": "Scan your plate · openplate",
+    "settings": "Settings · openplate",
+    "shared": "Shared with you · openplate",
+    "sharing": "Sharing · openplate",
+    "signIn": "Sign in · openplate",
+    "signUp": "Sign up · openplate",
+    "study": "Study console · openplate",
+    "sync": "Account · openplate",
+    "trends": "Insights · openplate",
+    "welcome": "Welcome · openplate",
+    "forgot": "Forgot password",
+    "reset": "Set a new password",
+    "account": "Account",
+    "admin": "Administration",
+    "landingDescriptionManaged": "Photograph your plate or search for what you ate. openplate shows you the carbs in seconds, and tracks them against the daily goal you set. This instance needs an account, and your diary is encrypted on this device before a copy reaches the server.",
+    "plan": "Your plan · openplate",
+    "notifications": "Notifications · openplate",
+    "pantry": "Pantry · openplate",
+    "recipes": "Recipes · openplate",
+    "awards": "Your record · openplate",
+    "whatsNew": "What's new · openplate",
+    "healthConsent": "Your consent · openplate"
+  },
+  "nav": {
+    "add": "添加",
+    "admin": "管理",
+    "dashboard": "总览",
+    "diary": "日记",
+    "fasting": "断食",
+    "goals": "目标",
+    "groupYourDay": "你的一天",
+    "more": "更多",
+    "nutrients": "营养素",
+    "scan": "扫描",
+    "settings": "设置",
+    "trends": "洞察",
+    "pantry": "食品柜",
+    "plan": "套餐"
+  },
+  "nutrients": {
+    "amount": {
+      "ofLimit": "of a {{amount}} {{unit}} limit",
+      "ofReference": "of {{amount}} {{unit}}",
+      "perDay": "{{amount}} {{unit}} a day"
+    },
+    "band": {
+      "14-18": "14-18",
+      "19-30": "19-30",
+      "31-50": "31-50",
+      "51-70": "51-70",
+      "over_70": "71 and over"
+    },
+    "context": {
+      "betaCarotene": "Includes {{amount}} {{unit}} of beta-carotene, already counted in the vitamin A figure above."
+    },
+    "coverage": {
+      "notEnoughData": "Not enough data",
+      "notEnoughDataDetail": "Only {{share}} of what you logged in this window carries a figure for this one, so there is no total worth showing.",
+      "why": "Only foods from the LowCarbCheck database carry vitamin and mineral figures. Plates estimated by AI and foods you typed in yourself don't, so they count towards what you ate but not towards what can be measured."
+    },
+    "hero": {
+      "addDetails": "Add your year of birth and biological sex, and reference amounts matched to you appear here. Until then nothing is assumed.",
+      "covered": "{{covered}} of {{total}} nutrients have enough data",
+      "empty": "Empty plate so far.",
+      "eyebrow": "Your log",
+      "forDay": "Showing one day: {{day}}.",
+      "loggedDays": "You logged food on {{logged}} of the last {{days}} days."
+    },
+    "limit": {
+      "badge": "Limit",
+      "over": "Above the reference limit. This one is a maximum to stay under, not an amount to reach.",
+      "under": "Below the reference limit. This one is a maximum to stay under, not an amount to reach."
+    },
+    "list": {
+      "empty": "Empty plate so far. Log a few meals and this fills in.",
+      "title": "Every nutrient"
+    },
+    "loading": "Reading your log…",
+    "name": {
+      "calcium": "Calcium",
+      "iron": "Iron",
+      "magnesium": "Magnesium",
+      "phosphorus": "Phosphorus",
+      "potassium": "Potassium",
+      "sodium": "Sodium",
+      "vitaminA": "Vitamin A",
+      "vitaminB1": "Vitamin B1 (thiamine)",
+      "vitaminB12": "Vitamin B12",
+      "vitaminB2": "Vitamin B2 (riboflavin)",
+      "vitaminB6": "Vitamin B6",
+      "vitaminB9": "Folate",
+      "vitaminC": "Vitamin C",
+      "vitaminD": "Vitamin D",
+      "vitaminE": "Vitamin E",
+      "zinc": "Zinc"
+    },
+    "range": {
+      "group": "Window",
+      "month": "30 days",
+      "twoWeeks": "14 days",
+      "week": "7 days"
+    },
+    "reference": {
+      "ageOutOfBands": "Published reference amounts start at age 14, so there is none to show for the year of birth you saved.",
+      "footnote": "{{segment}} · {{source}}",
+      "noBodyMetricsAction": "Add your details",
+      "notPublished": "No published reference amount for this one.",
+      "segmentLactation": "Breastfeeding",
+      "segmentPregnancy": "Pregnancy",
+      "segmentSexAge": "{{sex}}, {{band}}"
+    },
+    "snapshot": {
+      "coverageNone": "None of the food logged here carries vitamin or mineral figures. Plates estimated by AI and foods you typed in yourself have none.",
+      "coveragePartial": "Only {{share}} of the food logged here, by weight, carries vitamin and mineral figures. Totals show from {{bar}}.",
+      "gapsLeadDay": "Lightest in this day's log, as a share of the reference amount.",
+      "gapsLeadRange": "Lightest in your log, per logged day, as a share of the reference amount.",
+      "linkDay": "All vitamins and minerals for this day",
+      "linkRange": "All vitamins and minerals for the last {{days}} days",
+      "loading": "Loading reference amounts…",
+      "noBodyMetrics": "Gaps need a reference amount, and that depends on your year of birth and biological sex.",
+      "noGaps": "Nothing with enough data came in under {{share}} of its reference amount.",
+      "overLimit": "Above the limit",
+      "title": "Vitamins and minerals",
+      "unreachable": "Reference amounts could not be loaded, so there are no gaps to show right now."
+    },
+    "suggestions": {
+      "forNutrient": "Higher in {{nutrient}}",
+      "lead": "Your log was lightest on these in this window. The foods below carry more of them per 100 g.",
+      "per100g": "{{amount}} {{unit}} per 100 g",
+      "source": "Food figures from the LowCarbCheck database.",
+      "title": "Foods to look at"
+    },
+    "title": "Nutrients"
+  },
+  "oauth": {
+    "callback": {
+      "alreadyConnected": "This provider is already connected on this device, nothing else to do here.",
+      "connectedUnverified": "Saved, but couldn't verify the key right now. That's usually a transient provider hiccup, not a problem with the connection itself. You can still try scanning a photo.",
+      "connectedVerified": "Connected and working, you're all set.",
+      "description": "Finishing the connection you started in AI settings or the scan screen.",
+      "error": {
+        "denied": {
+          "body": "No problem, nothing was connected. Try again whenever you're ready.",
+          "title": "Connection cancelled"
+        },
+        "exchangeFailed": {
+          "body": "Something went wrong finishing the connection with OpenRouter. Try again in a moment.",
+          "title": "Couldn't finish connecting"
+        },
+        "expired": {
+          "body": "This connection attempt took too long and expired. Try connecting again.",
+          "title": "Took too long"
+        },
+        "missingVerifier": {
+          "body": "This device lost track of the connection attempt. This can happen if you switched apps while signing in. Try again and it should go straight through.",
+          "title": "Lost track of that connection"
+        },
+        "stateMismatch": {
+          "body": "This connection doesn't match the one this device started. Try connecting again.",
+          "title": "That connection doesn't match"
+        }
+      },
+      "goToScanning": "Go to scanning",
+      "manualInstead": "Paste a key manually instead",
+      "redirecting": "Redirecting…",
+      "title": "Connecting to OpenRouter",
+      "tryAgain": "Try again",
+      "working": "Finishing your connection to OpenRouter…"
+    },
+    "connect": {
+      "button": "Connect with OpenRouter",
+      "continue": "Continue to OpenRouter",
+      "dialogTitle": "Connect a paid AI provider?",
+      "leaveNote": "You'll leave openplate for a moment to sign in with OpenRouter, then come right back here.",
+      "notNow": "Not now",
+      "photoNote": "Each photo you scan afterward is analyzed by your chosen provider and is never stored by openplate.",
+      "redirecting": "Redirecting…",
+      "spendingCap": "OpenRouter's own approval screen lets you set a spending cap before you continue, worth using.",
+      "startFailed": "Couldn't start the connection. Check your connection and try again.",
+      "needsHttps": {
+        "title": "Connecting with OpenRouter requires a secure connection",
+        "body": "This page loaded over plain HTTP, so your browser turned off what this connection needs. Paste an API key instead, or open openplate at an https:// address or at localhost."
+      }
+    }
+  },
+  "offline": {
+    "heading": "当前没有网络连接",
+    "body": "你的日记以及你已记录的一切都保存在这台设备上，没有网络也能用。只是这一页还加载不了：要么它对这台设备来说是新的，要么它需要联网（比如扫描照片）。等你恢复联网后再试。",
+    "bodyManaged": "你的日记以及你已记录的一切都保存在这台设备上，没有网络也能用。服务器上也保存了一份加密副本。只是这一页还加载不了：要么它对这台设备来说是新的，要么它需要联网（比如扫描照片）。等你恢复联网后再试。",
+    "cta": "前往你的日记"
+  },
+  "onboarding": {
+    "actions": {
+      "continue": "继续",
+      "saving": "保存中…",
+      "skip": "暂时跳过",
+      "skipping": "跳过中…"
+    },
+    "carbPreset": {
+      "chipWithCeiling": "{{label}}，低于 {{ceiling}} 克",
+      "keto": {
+        "detail": "每天低于 20 克净碳水",
+        "label": "生酮"
+      },
+      "later": {
+        "detail": "随时选一个目标都可以",
+        "label": "以后再定"
+      },
+      "legend": "每天多少碳水？",
+      "lowCarb": {
+        "detail": "每天低于 50 克净碳水",
+        "label": "低碳水"
+      },
+      "moderate": {
+        "detail": "每天低于 100 克净碳水",
+        "label": "适中"
+      },
+      "errors": {
+        "required": "为这种风格选一个碳水上限。"
+      }
+    },
+    "firstFood": {
+      "finishing": "完成中…",
+      "keyNote": "照片扫描是可选的。它连接到你自己设置的 AI 服务，比如 OpenAI。这个连接和你的日记一样，也只保存在这台设备上。",
+      "keyNoteSynced": "照片扫描是可选的。它连接到你自己设置的 AI 服务，比如 OpenAI。这个连接只保存在这台设备上，不会与你的账号同步。",
+      "keyNoteLink": "随时在设置中配置它。",
+      "later": "我以后再弄",
+      "opening": "打开中…",
+      "managedNote": "照片估计已包含在内。拍一张餐盘的照片，碳水就会为你算出来。"
+    },
+    "focus": {
+      "calories": {
+        "description": "你在营养标签上会看到的同一种热量计数。设置一个每日目标。",
+        "label": "热量"
+      },
+      "habit": {
+        "description": "没有要达成的目标，只记录你吃的东西，你的连续记录会出现在洞察里。",
+        "label": "只养习惯"
+      },
+      "netCarbs": {
+        "label": "净碳水"
+      },
+      "recommended": "推荐"
+    },
+    "kcal": {
+      "hint": "留空以后再定。你随时可以在设置中设置它。",
+      "label": "每日热量目标（可选）",
+      "placeholder": "例如 2000",
+      "errors": {
+        "required": "这种风格需要一个每日热量目标。"
+      },
+      "requiredLabel": "每日热量目标"
+    },
+    "loading": "加载中…",
+    "localFirst": "你的数据保存在<strong>这台设备</strong>上。我们永远看不到它。你即将开始的日记始终是本地的。",
+    "localFirstManaged": "你的日记保存在<strong>这台设备</strong>上，并以加密形式同步到服务器。运营方保管着一把备份密钥，在你忘记密码时恢复你的日记。那把密钥也能让运营方读取你的日记。运营方运行着 AI，所以你发送去估计的照片会经过它的服务器。",
+    "localFirstSynced": "你的日记保存在<strong>这台设备</strong>上，你的账号在服务器上保存一份加密副本。运行那台服务器的人保管着一把备份密钥，让你能重置忘记的密码，而那把密钥也能让他们读取你的日记。",
+    "mainGoal": {
+      "label": "哪个数字最重要？"
+    },
+    "step": {
+      "body": {
+        "description": "可选。这些能让我们调整营养素参考量并建议一个热量数字，而且和一切其他东西一样，它们只保存在这台设备上。",
+        "descriptionSynced": "可选。这些能让我们调整营养素参考量并建议一个热量数字。和你日记的其他部分一样，它们保存在这台设备上，你的账号在服务器上保存一份加密副本。运行那台服务器的人保管着一把备份密钥，让你能重置忘记的密码，而那把密钥也能让他们读取你的日记。",
+        "title": "简单说说你自己？"
+      },
+      "firstFood": {
+        "description": "你都设置好了。有三种方法把食物放进你的日记。选一种开始。",
+        "title": "记录你的第一种食物"
+      },
+      "focus": {
+        "description": "选一个或两个，或者只记录你吃的东西。你随时可以在设置中改。",
+        "title": "你记录什么？"
+      },
+      "weight": {
+        "description": "可选。记录今天的体重，如果愿意也可以加一个目标。它以后会驱动你的趋势。",
+        "title": "记录你的体重？"
+      },
+      "style": {
+        "description": "选择你的饮食方式。日记上的每个数字都由此而来。"
+      }
+    },
+    "stepOf": "第 {{current}} 步，共 {{total}} 步",
+    "style": {
+      "caution": "怀孕和哺乳会提高你对能量和碳水化合物的需求。在限制任何一项之前，先和你的助产士或医生谈谈。高蛋白质或只记录可能更适合你。阅读<sourceLink>DGE 的建议</sourceLink>。",
+      "highProtein": {
+        "detail": "每公斤体重 1.6 克蛋白质",
+        "label": "高蛋白质"
+      },
+      "hint": "大多数人从这里开始",
+      "justTrack": {
+        "detail": "没有目标，只有数字",
+        "label": "只记录"
+      },
+      "lowCarb": {
+        "detail": "把碳水控制在每日上限之下",
+        "label": "低碳水"
+      },
+      "lowCarbLowKcal": {
+        "detail": "一个碳水上限和一个热量目标",
+        "label": "低碳水加热量"
+      },
+      "lowKcal": {
+        "detail": "每天一个热量目标",
+        "label": "热量"
+      },
+      "needsWeight": "记录你的体重，我们才能算出这个目标。在那之前，你的蛋白质目标保持在参考值。",
+      "sourceLabel": "德国营养学会 (DGE)，在新标签页中打开",
+      "title": "你怎么吃？",
+      "errors": {
+        "required": "选一种风格才能继续。"
+      }
+    },
+    "waysToLog": {
+      "photo": {
+        "title": "拍下来",
+        "description": "一整盘、一件食物，或包装上印的营养成分表。对准相机，openplate 会算出剩下的。"
+      },
+      "type": {
+        "title": "写下来",
+        "description": "一行写下整餐，比如 3 个鸡蛋和 2 片吐司。AI 从你的文字中解析，和从照片中一样。搜索食物数据库也还在，用于找某一种确切的食物。"
+      },
+      "speak": {
+        "title": "说出来",
+        "description": "说出你吃了什么，在保存前核对记录。手忙的时候很方便。"
+      },
+      "speechPrivacyNote": "openplate 自己没有麦克风。点按键盘上的麦克风键，它会用 Google 或 Apple 把你的语音变成文字。只有文字会到达 openplate 和你的 AI 服务商。"
+    },
+    "weight": {
+      "current": "当前体重",
+      "errors": {
+        "notANumber": "输入一个像 72.5 或 72,5 这样的数字"
+      },
+      "fieldLabel": "{{label}}（{{unit}}）",
+      "hint": "没有压力，留空这些，什么时候想加都可以。",
+      "placeholder": "例如 {{value}}",
+      "target": "目标体重",
+      "unitToggleLabel": "体重单位",
+      "units": "单位"
+    }
+  },
+  "preferences": {
+    "cardDescription": "主题和语言，保存在这台设备上。",
+    "language": {
+      "description": "openplate 在这台设备上使用的语言。",
+      "reloadNote": "切换后会重新加载页面，让一切同时改变。",
+      "title": "显示语言"
+    },
+    "open": "打开偏好设置",
+    "theme": {
+      "dark": "深色",
+      "description": "浅色、深色，或跟随你的设备设置。",
+      "light": "浅色",
+      "system": "跟随系统",
+      "title": "主题"
+    },
+    "title": "偏好设置",
+    "analytics": {
+      "label": "统计我的访问",
+      "description": "本 openplate 使用自有的 Matomo 统计页面访问。它不使用 cookie，也从不记录你吃的东西。关掉它，这个浏览器就不会发送任何数据。",
+      "browserSignal": "你的浏览器要求网站不要跟踪你，所以这个浏览器不会发送任何数据。"
+    },
+    "whatsNew": {
+      "label": "显示更新内容",
+      "description": "更新之后，会有一张卡片列出变化内容，“关于”页也会链接到发布说明。保存在这台设备上。"
+    }
+  },
+  "portions": {
+    "unit": {
+      "apple_one": "{{count}} 个苹果",
+      "apple_other": "{{count}} 个苹果",
+      "banana_one": "{{count}} 根香蕉",
+      "banana_other": "{{count}} 根香蕉",
+      "cup_one": "{{count}} 杯",
+      "cup_other": "{{count}} 杯",
+      "egg_one": "{{count}} 个鸡蛋",
+      "egg_other": "{{count}} 个鸡蛋",
+      "serving_one": "{{count}} 份",
+      "serving_other": "{{count}} 份",
+      "slice_one": "{{count}} 片面包",
+      "slice_other": "{{count}} 片面包",
+      "tablespoon_one": "{{count}} 汤匙",
+      "tablespoon_other": "{{count}} 汤匙"
+    }
+  },
+  "pulse": {
+    "fasting": {
+      "others_one": "{{count}} other person is fasting right now",
+      "others_other": "{{count}} others are fasting right now"
+    },
+    "tile": {
+      "kcal": "Calories tracked",
+      "meals": "Meals logged",
+      "photos": "Photos parsed",
+      "protein": "Protein tracked",
+      "title": "Today, everyone here"
+    }
+  },
+  "recover": {
+    "firstDataAt": "This device first stored data on {{date}}.",
+    "lead": "This device has stored openplate data before, but the copy in this browser is empty right now. openplate keeps everything on your device and sends nothing to a server, so there is no other copy for us to fetch.",
+    "leadManaged": "This device has stored openplate data before, but the copy in this browser is empty right now. Your diary is also held on the server for this instance, encrypted on your device before it was uploaded. Sign in again and this device brings it back.",
+    "noBackupBody": "Then there is nothing left to bring back, and we're sorry, that is the honest answer. You can start a fresh diary from here, and if a backup does turn up later you can still restore it on top.",
+    "noBackupHeading": "If you have no backup",
+    "restoreBody": "If you have downloaded an openplate backup (a .json file), open it here. Everything in it comes back onto this device.",
+    "restoreButton": "Choose a backup file",
+    "restoreError": "That file couldn't be read as an openplate backup. Check you picked the right file, then try again.",
+    "restoreHeading": "Restore from a backup file",
+    "restoring": "Restoring…",
+    "startFresh": "Start a fresh diary",
+    "title": "We can't find your diary on this device"
+  },
+  "research": {
+    "title": "Research studies",
+    "intro": "Studies you contribute to, what each one receives, and how to leave.",
+    "unavailable": "This core server has no research lane. Nothing can be sent or withdrawn here.",
+    "needsSession": "Research contributions need your account password. Sign in on this device first.",
+    "needsSessionCta": "Go to account",
+    "loadFailed": "Your studies could not be loaded.",
+    "caveats": {
+      "pseudonymised": "What a study receives is pseudonymised, never your name: it sees one stable pseudonym for you and your daily totals.",
+      "auxiliaryJoin": "A stable pseudonym is not the same as being unidentifiable. Anyone holding another dataset about the same people may be able to re-identify you by joining it to this one.",
+      "unknownMacro": "A macro that was unknown for an entry adds nothing to that day’s total, so a low total can mean unknown rather than little eaten. The study is told to read the entry count beside every total."
+    },
+    "enrolments": {
+      "title": "Studies you contribute to",
+      "empty": "You are not contributing to a study. Joining one needs a fingerprint printed in its consent materials.",
+      "unnamed": "Study {{studyAccountId}}",
+      "tier": "Receives: {{tier}}",
+      "window": "Whole calendar days inside the window you send, one row per day, and never a time, a food name or a photo.",
+      "sentWindow": "Sent {{from}} to {{to}}, whole calendar days, one row per day, and never a time, a food name or a photo.",
+      "fields": "Each day carries energy, protein, carbohydrate, fat, fibre, and how many entries that day held.",
+      "joined": "Joined {{at}}",
+      "lastSent": "Last sent {{at}} · version {{version}}",
+      "neverSent": "Nothing has been sent to this study yet.",
+      "pseudonymLabel": "Your pseudonym for this study",
+      "pseudonymHint": "This is what the study sees of you. Quote it if you ask a researcher to confirm your withdrawal was honoured.",
+      "pseudonymUnknown": "This device cannot work out your pseudonym: its research key is missing."
+    },
+    "withdrawal": {
+      "open": "Withdraw",
+      "confirmTitle": "Withdraw from {{name}}?",
+      "instructedToDelete": "The study is instructed to delete your contribution, and openplate’s study tools drop it on every pull.",
+      "alreadyDownloaded": "A copy the study already downloaded cannot be taken back. Honouring the instruction is an obligation this system states and cannot enforce.",
+      "noNewData": "No new data will be sent to this study.",
+      "samePseudonymOnRejoin": "Leaving does not give you a new identity. If you join this study again you present the same pseudonym, so anyone who kept an old copy could link the two.",
+      "rejoinNeedsCeremony": "This device forgets the study, so joining again means typing its fingerprint from the consent materials once more.",
+      "confirmCta": "Withdraw",
+      "cancel": "Cancel",
+      "done": "Withdrawn. The study is instructed to delete what it holds.",
+      "failed": "The withdrawal did not go through. You are still contributing, so you can try again.",
+      "unavailable": "This server has no research lane, so nothing was withdrawn. You are still contributing here."
+    },
+    "export": {
+      "pseudonymisedNotice": "This data is PSEUDONYMISED, not anonymous: each participant is a stable pseudonym rather than a name, and anyone holding a second dataset about the same people may be able to re-identify them by joining on it.",
+      "tier": "Schema tier: {{tier}}",
+      "window": "Window: {{from}} to {{to}} (inclusive)",
+      "participants": "Participants in this file: {{participants}}",
+      "withdrawn": "Withdrawn and purged before this export: {{withdrawn}}. Their rows are not in this file and must not be recovered from an earlier one.",
+      "unopenable": "Sealed to a key this device does not hold: {{unopenable}} of {{total}} contributions. They are not in this file. This is a key problem, not a data problem.",
+      "malformed": "Not readable by this version: {{malformed}} contributions. A non-zero number here is a bug worth reporting.",
+      "unknownMacroCaveat": "A macro that was unknown for an entry contributes nothing to that day total, so a low total may mean unknown rather than low intake. Read loggedEntryCount alongside every total, and treat a zero total with a non-zero count as unquantified."
+    },
+    "anomaly": {
+      "serverRetainedWithdrawn": "WARNING FOR THE OPERATOR: this server handed over {{retained}} contribution(s) it had already been instructed to delete. They were purged here, and this deployment needs investigating."
+    },
+    "join": {
+      "title": "Join a study",
+      "description": "A study sent you a link. Joining it needs the fingerprint printed in its consent materials.",
+      "reading": "Reading the link…",
+      "backToResearch": "Back to your studies",
+      "failed": "Joining did not go through. Nothing was saved, so you can try again.",
+      "mismatch": "That is not this key’s fingerprint. Nothing was saved. Check the characters in the consent materials and type them again.",
+      "claimed": {
+        "named": "The link says this is {{name}}.",
+        "unnamed": "The link does not say which study this is.",
+        "account": "Study account number {{studyAccountId}}",
+        "unverified": "Anyone who can write the link can write that name. What proves it is the study is the fingerprint below."
+      },
+      "labelLabel": "Your name for this study",
+      "labelHint": "Only for you, on this device. The study never sees it.",
+      "fingerprintLabel": "Fingerprint from the consent document",
+      "fingerprintHint": "Type the twelve characters printed in the study’s consent materials. Do not take them off this screen or out of the link.",
+      "fingerprintPlaceholder": "AB12-CD34-EF56",
+      "fingerprintWhy": "The link brought the key; the printed page proves the key belongs to this study. Two separate ways of reaching you, and that is what makes the check worth anything.",
+      "submit": "Join this study",
+      "enrolled": {
+        "title": "You have joined.",
+        "body": "Nothing has been sent yet. You choose which days go, and when, on your studies page.",
+        "cta": "Go to your studies"
+      },
+      "compartmentMissing": {
+        "title": "This account cannot join a study yet",
+        "body": "Joining needs a stable identity for this account, and this device does not have one yet. Setting a new password creates it.",
+        "why": "A study would read you as a different person each time, and your earlier days would stand alone. Set up a recovery code, then open the link again.",
+        "cta": "Set a new password"
+      },
+      "invalidLink": {
+        "title": "This link does not look right",
+        "body": "Part of it is missing or was cut off. Ask the study to send it again."
+      },
+      "queryString": {
+        "title": "This link is not safe to use",
+        "body": "The study’s key came in the part of the address that gets sent to servers, so it did not stay between you and the study. That usually means an email or chat app rewrote the link on the way.",
+        "parameters": "Sent in the address: {{parameters}}.",
+        "askAgain": "Ask the study to send the link again, or open it from the consent materials."
+      },
+      "noSync": {
+        "title": "This openplate has no sync",
+        "body": "Contributing to a study goes through sync, and whoever runs this openplate has not set it up."
+      },
+      "signedOut": {
+        "body": "Open your sync session first. Joining a study writes a key that only exists once you are signed in."
+      }
+    },
+    "submit": {
+      "title": "Send days to this study",
+      "description": "Choose the first and last day yourself. Nothing leaves this device until you press send.",
+      "fromLabel": "First day",
+      "toLabel": "Last day",
+      "cta": "Send these days",
+      "failed": "Nothing was sent. You can try again.",
+      "outcome": {
+        "submitted": "Sent {{from}} to {{to}} · version {{version}}.",
+        "conflict": "Another of your devices sent to this study first. Choose the days again and send.",
+        "tooLarge": "That window is wider than this study accepts. Try a shorter one, you can send the rest afterwards.",
+        "unknownStudy": "This server does not know that study, so nothing was sent.",
+        "unavailable": "This server has no research lane, so nothing was sent."
+      }
+    },
+    "console": {
+      "title": "Study console",
+      "description": "The researcher's side: this study's own account, its key, and the cohort that account can open.",
+      "separateAccount": "This is the study's account, not your own openplate account. Sign in with the study's address and password, never with yours. Nothing on this screen reads or sends this device's diary.",
+      "noSync": {
+        "title": "This openplate has no sync",
+        "body": "A study reads contributions through sync, and whoever runs this openplate has not set it up."
+      },
+      "signIn": {
+        "title": "Open the study's account",
+        "passphraseLabel": "Study account's password",
+        "signIn": "Open the console",
+        "create": "Create a new study account",
+        "failed": "The study account could not be opened. Nothing was changed."
+      },
+      "identity": {
+        "title": "This study's key",
+        "account": "Study account number {{accountId}}",
+        "noKey": "This study holds no key yet. Mint one before its consent materials are printed.",
+        "unopened": "This console could not open this study's keys, so it can show none of them and open no contribution. Most often they were sealed with a different password: sign in with the one they were made with. Nothing has been lost: the keys are still on the server, unread by it.",
+        "fingerprintLabel": "Fingerprint of the current key",
+        "fingerprintHint": "Print these twelve characters in the study's consent document. A contributor types them from that page when joining. This console sends them nowhere and there is nothing here to publish them with.",
+        "generations": "Key generations held: {{generations}}. Every one of them is tried when a contribution is opened, so nothing sealed to an older key is lost.",
+        "generate": "Mint a new key generation",
+        "generating": "Minting…",
+        "generateHint": "A new generation is added beside the ones already held, never in place of them. Only the newest belongs in a consent document being printed now.",
+        "failed": "The key could not be minted. Nothing was changed."
+      },
+      "cohort": {
+        "title": "Pull the cohort",
+        "description": "What this study can open, with every withdrawal already purged.",
+        "fromLabel": "First day of the window you asked for",
+        "toLabel": "Last day of the window you asked for",
+        "pull": "Pull the cohort",
+        "pulling": "Pulling…",
+        "unavailable": "This server has no research lane, so there is no cohort to pull.",
+        "failed": "The cohort could not be pulled.",
+        "empty": "Nothing has been contributed to this study yet.",
+        "summaryTitle": "What the file will say",
+        "export": "Download the cohort as CSV",
+        "exportHint": "The file carries the lines above, word for word, before the table."
+      },
+      "created": {
+        "title": "Account created",
+        "body": "You are signed in. Generate a key below to publish one for your consent document."
+      }
+    }
+  },
+  "scan": {
+    "analyzing": {
+      "analyzing": "正在分析你的餐盘…",
+      "analyzingText": "正在解析食物…",
+      "starting": "正在开始分析…",
+      "stillWorking": "还在处理中，可能需要一会儿…",
+      "uploading": "正在上传照片…",
+      "sendingText": "正在发送你的文字…"
+    },
+    "capture": {
+      "addWithoutPhoto": "不用照片添加食物",
+      "analyze": "分析",
+      "cancel": "取消",
+      "chooseLibrary": "从相册选择",
+      "description": "你的照片会直接发送给你自己的 AI 服务商，识别你餐盘里有什么。之后它只保存在这台设备上（不在 openplate 的服务器上），方便你在记录里再次查看，你随时可以在设置的“数据与备份”中关闭或清除它。",
+      "emptyHint": "由你自己的 AI 服务商分析，然后只保存在这台设备上。",
+      "emptyTitle": "拍下你的餐盘，或选择一张图片",
+      "photoLabel": "餐盘照片",
+      "preparing": "正在准备你的照片…",
+      "previewAlt": "所选的餐盘照片",
+      "takePhoto": "拍下你的餐盘",
+      "title": "从餐盘照片识别食物",
+      "managedDescription": "你的照片会发送到这个 openplate 的服务器，服务器把它转给运营方的 AI 服务商，解析你餐盘里有什么。服务器不会保留副本。之后照片只保存在这台设备上，方便你在记录里再次查看。你随时可以在设置的“数据与备份”中关闭或删除它。",
+      "trialScansUsed": "已使用 {{used}} / {{granted}} 次免费 AI 扫描。",
+      "managedDescriptionModel": "你的照片会发送到这个 openplate 的服务器，服务器把它转给运营方的 AI 服务商，由模型 {{model}} 解析你餐盘里有什么。服务器不会保留副本。之后照片只保存在这台设备上，方便你在记录里再次查看。你随时可以在设置的“数据与备份”中关闭或删除它。"
+    },
+    "errors": {
+      "attemptCost": "这次尝试用掉了你 API 额度中的 {{amount}}。它已记入你的用量。",
+      "attemptRecorded": "这次尝试已记入你的用量。",
+      "connectProvider": "先在设置中连接你的 AI 服务商，它才能为你识别食物。",
+      "endpointUnreachable": "浏览器无法访问那个端点，可能是内容安全策略拦截了非 localhost 的基础 URL，或者端点不允许浏览器请求（CORS）。详情见 AI 设置。",
+      "identifyFailed": "从照片识别食物失败。",
+      "identifyFailedText": "从你的描述识别食物失败。",
+      "missingBaseUrl": "这个连接缺少基础 URL。打开 AI 设置填一个，或切换到 OpenRouter。",
+      "noFoods": "那张照片里没能识别出任何食物。试试拍得更清楚一点。",
+      "noFoodsText": "那段描述里没能识别出任何食物。试着写出每种食物的名称和数量。",
+      "openrouterRateLimit": "你达到了服务商的速率上限。免费层级的扫描每天重置，或者在 OpenRouter 充值以获得更多。你的充值直接进入 OpenRouter（不是 openplate），完全可选，而且是余额消耗制，不是订阅。",
+      "photo": {
+        "empty": "请选择一张要上传的照片。",
+        "tooLarge": "照片太大（最大 8MB）。",
+        "notPrepared": "那张照片无法在这台设备上准备。请拍成 JPEG，或换一张照片。",
+        "undecodableFormat": "这个格式在这个浏览器里用不了，JPEG 或 PNG 可以。",
+        "unsupportedType": "不支持的图片类型。请使用 JPEG、PNG、WEBP 或 HEIC。",
+        "unreadable": "那张照片读不出来。在光线更好、距离更近的地方再试，并保持手机稳定。",
+        "unreadableWithReason": "那张照片读不出来（{{reason}}）。在光线更好、距离更近的地方再试，并保持手机稳定。"
+      },
+      "photoQualityBody": "再试一张好吗？光线好、俯拍角度会有帮助。",
+      "provider": {
+        "auth": "你的 API 密钥被服务商拒绝了。在 AI 设置中检查它，然后重试。",
+        "credit": "你的服务商账号额度不足。在服务商处充值，然后重试。",
+        "modelNotFound": "服务商不认识那个模型。在 AI 设置中换一个模型，然后重试。",
+        "rateLimit": "服务商正在限制请求速率。稍等片刻再重试。",
+        "photoTooLarge": "照片对这台服务器来说太大了。试试小一点的。",
+        "aiNotAllowed": "你的账号没有开启 AI 估计。请询问你的管理员。",
+        "accountSuspended": "你的账号已被停用。请询问你的管理员。",
+        "rateLimitMinute": "刚才短时间内请求了好几次。一分钟后再试。",
+        "allowanceSpent": "你今天的 AI 估计次数已用完。明天再试。",
+        "allowanceExpired": "你照片估计的额度已经结束。openplate 的其他功能一切照常。",
+        "trialScansSpent": "选一个套餐以继续使用 AI 记录。搜索食物数据库仍然可用。",
+        "allowanceExpiredOn": "你照片估计的额度已于 {{date}} 结束。openplate 的其他功能一切照常。",
+        "instanceCeiling": "这个实例今天已经读完了它能读的所有照片。明天再试。你的账号没有任何问题。",
+        "managedUpstream": "这个实例的 AI 服务商拒绝了请求。请让运行它的人检查服务商设置。",
+        "allowanceSpentPlans": "你今天的 AI 扫描次数已用完。明天再试，或查看套餐。",
+        "allowanceSpentWeek": "你本周的 AI 扫描次数已用完。它们会在 {{weekday}} {{time}} 恢复。",
+        "allowanceSpentWeekPlans": "你本周的 AI 扫描次数已用完。它们会在 {{weekday}} {{time}} 恢复，或查看套餐。",
+        "allowanceSpentWeekUndated": "你本周的 AI 扫描次数已用完。它们会在下周开始时恢复。"
+      },
+      "readPhoto": "读取那张照片失败。换一张试试。",
+      "titles": {
+        "auth": "你的 AI 密钥不能用了",
+        "credit": "你的 AI 服务商额度不足",
+        "invalidRequest": "服务商无法处理那个请求",
+        "modelNotFound": "那个模型不可用",
+        "noLuck": "这张照片没成功",
+        "rateLimit": "现在请求太多了",
+        "transient": "服务商响应时遇到困难",
+        "photoTooLarge": "那张照片太大了",
+        "aiNotAllowed": "AI 估计已关闭",
+        "accountSuspended": "你的账号已被停用",
+        "allowanceExpired": "你的照片估计已经结束",
+        "trialScansSpent_one": "你已用完 {{count}} 次免费 AI 扫描",
+        "trialScansSpent_other": "你已用完 {{count}} 次免费 AI 扫描",
+        "trialScansSpentUncounted": "你已用完免费 AI 扫描",
+        "trialDaysOver": "你的免费天数已结束",
+        "instanceCeiling": "这个实例今天的容量已用完",
+        "quotaSpent": "你的 AI 扫描次数已用完",
+        "managedUpstream": "AI 服务商拒绝了请求"
+      },
+      "text": {
+        "empty": "先写下你吃了什么。",
+        "title": "这段描述没成功",
+        "qualityBody": "我们没能把那段话变成食物。试着写出每种食物和数量，比如 3 个鸡蛋、2 片吐司。"
+      },
+      "managedNoModel": "这个实例没有设置 AI 模型，所以还不能读照片。请让运行它的人设置一个。"
+    },
+    "loading": "正在加载扫描…",
+    "offline": "你已离线。餐盘扫描需要网络连接。现在可以搜索你最近的食物来记录。",
+    "review": {
+      "addingSummary_one": "正在添加 {{count}} 种食物 · 约 {{netCarbs}} 克净碳水",
+      "addingSummary_other": "正在添加 {{count}} 种食物 · 约 {{netCarbs}} 克净碳水",
+      "confirmAndLog": "确认并记录",
+      "costLine": "这次扫描的估计成本：{{cost}}（输入 {{inputTokens}} / 输出 {{outputTokens}} 个 token）",
+      "doubleCheck": "再仔细核对这一项",
+      "errors": {
+        "carbsRequired": "碳水化合物必填",
+        "gramsPositive": "克数必须大于 0",
+        "invalidBatchId": "批次 ID 无效",
+        "invalidDate": "日期无效",
+        "nameRequired": "名称必填",
+        "selectAtLeastOne": "至少选择一种食物来记录。"
+      },
+      "fineTune": "微调份量和营养",
+      "foodLabel": "食物",
+      "gramsLabel": "克",
+      "heading": "这是你的餐盘。如果看起来没问题，直接确认就好。",
+      "include": "包括",
+      "macroLabels": {
+        "carbs": "碳水化合物（必填）",
+        "fat": "脂肪",
+        "fiber": "膳食纤维",
+        "kcal": "热量",
+        "polyols": "糖醇（多元醇）",
+        "protein": "蛋白质",
+        "sugars": "糖"
+      },
+      "macrosPer100gNote": "营养素以每 100 克计。",
+      "macrosUnknown": "营养素未知，只按名称记录。",
+      "match": {
+        "applied": "已应用",
+        "calories": "{{value}} 千卡",
+        "carbs": "{{value}} 克碳水化合物",
+        "dismiss": "关闭建议",
+        "estimate": "估计值",
+        "fiber": "{{value}} 克膳食纤维",
+        "foundIn": "在 LowCarbCheck 中找到",
+        "netCarbs": "{{value}} 克净碳水",
+        "per100g": "每 100 克：{{summary}}",
+        "useThisData": "使用这份数据",
+        "viewOnLcc": "在 lowcarbcheck.org 上查看"
+      },
+      "matchTier": {
+        "likely": "可能匹配",
+        "strong": "强匹配",
+        "weak": "粗略匹配"
+      },
+      "netCarbsForPortion": "{{value}} 克净碳水",
+      "noneSelected": "没有选择食物。至少包括一种来记录。",
+      "plateFallbackName": "餐盘",
+      "portionGrams": "约 {{grams}} 克",
+      "portionScale": {
+        "asShown": "如图所示",
+        "bigger": "大一点",
+        "double": "双倍",
+        "smaller": "小一点"
+      },
+      "portionWithHint": "{{hint}} · 约 {{grams}} 克",
+      "preview": {
+        "calories": "{{value}} 千卡",
+        "fat": "脂肪 {{value}} 克",
+        "protein": "蛋白质 {{value}} 克"
+      },
+      "sanity": {
+        "componentOverTotal": "{{component}}每 100 克有 {{componentValue}} 克，比{{total}}总量 {{totalValue}} 克还多，记录前请仔细核对。",
+        "componentSumOverTotal": "{{firstComponent}}和{{secondComponent}}加起来每 100 克有 {{componentValue}} 克，比{{total}}总量 {{totalValue}} 克还多，记录前请仔细核对。",
+        "kcalMismatch": "这些数字看起来对不上（标称 {{stated}} 千卡 vs 按营养素算出的约 {{computed}} 千卡），记录前请仔细核对。",
+        "labelColumnsDisagree": "标签的两列在{{label}}上对不上（每 100 克印着 {{printed}}，而按每份那列算出的是 {{converted}}），其中一列大概是看错了。",
+        "macro": {
+          "carbs": "碳水化合物",
+          "fat": "脂肪",
+          "fiber": "膳食纤维",
+          "kcal": "热量",
+          "polyols": "糖醇",
+          "protein": "蛋白质",
+          "sugars": "糖"
+        },
+        "macroSumOver100": "碳水化合物、蛋白质和脂肪加起来每 100 克有 {{sum}} 克，记录前请仔细核对。",
+        "singleMacroOver100": "{{label}}每 100 克有 {{value}} 克，这不可能是对的，记录前请仔细核对。"
+      },
+      "saving": "保存中…",
+      "seeOtherMatches": "不对？查看其他匹配",
+      "subheading": "点按份量来调整，或在下面微调任何内容。",
+      "unnamedFood": "未命名食物",
+      "fromLabel": "来自标签",
+      "foodDbUnavailable": "食物数据库不可用，所以这些数字是 AI 估计的，可能不太准确。"
+    },
+    "setup": {
+      "connectOpenRouter": "用 OpenRouter 连接",
+      "crisp": {
+        "selfHosted": "连接一个 AI 来读你的照片。你的照片只会发给那个 AI。",
+        "managedWhat": "拍一张你餐盘的照片，AI 为你算出碳水。",
+        "managedWho": "你的照片会发给 {{host}}，一台由这个 openplate 的运营方运行的服务器。"
+      },
+      "description": "拍一张你餐盘的照片，AI 服务为你估计碳水。",
+      "manualSetup": "或在设置中手动配置一个服务商",
+      "sharedPhotoAlt": "你分享的照片",
+      "sharedPhotoNote": "我们收到了你分享的照片，但还不能识别里面的食物。那需要先连接一个 AI 服务商。在下面连接一个，然后再次分享或选择这张照片。",
+      "title": "拍张照片，省去打字",
+      "managedMissing": {
+        "body": "这个账号没有开启照片估计。",
+        "askAdmin": "请你的管理员开启它。与此同时，你可以不用照片添加食物。",
+        "expired": "这个账号的照片估计已于 {{date}} 结束。你仍然可以不用照片添加食物。"
+      },
+      "managed": {
+        "description": "拍一张你餐盘的照片，碳水就会为你算出来。"
+      }
+    },
+    "title": "扫描餐盘",
+    "textIntake": {
+      "title": "正在读取你写的内容",
+      "label": "你输入的内容",
+      "description": "你的话会直接发给你自己的 AI 服务商，它会把它们变成记录，在保存任何内容之前由你核对。",
+      "managedDescription": "你的话会发给这个 openplate 的服务器，服务器把它转给运营方的 AI 服务商。它会把它们变成记录，在保存任何内容之前由你核对。"
+    }
+  },
+  "settings": {
+    "about": {
+      "legalHeading": "法律"
+    },
+    "data": {
+      "description": "你的日记保存在这台设备上：随时下载完整副本，没有锁定，不用申请再等待。",
+      "descriptionManaged": "你的日记保存在这台设备上，服务器保存一份上传前加密的副本。运营方保管着一把恢复密钥，可以解密那份副本，重置密码时就是靠它把你的日记找回来的。随时下载完整副本，没有锁定，不用申请再等待。",
+      "downloadCsv": "下载日记 (CSV)",
+      "downloadJson": "下载全部 (JSON)",
+      "exportTitle": "你的数据",
+      "importButton": "导入备份 (JSON)",
+      "importDescription": "把从 openplate 导出的备份 (JSON) 恢复到这台设备上，这是没有同步时把数据从另一台设备带过来的办法。",
+      "importError": "无法导入那个文件。确认它是 openplate 备份 (JSON)。",
+      "importHeading": "导入备份",
+      "importSuccess": "备份已导入。你的日记现在包含导入的数据。",
+      "importing": "导入中…",
+      "photosNote": "餐盘照片不包含在这次下载里：它们只保存在这台设备上（见下面的“这台设备上的照片”），从不打包进备份或导出。你的下载里只有你记录的数字。",
+      "keysNote": "你的 JSON 下载包含有人与你分享日记时用到的私钥，以及你的研究假名种子。像保管你的日记一样保管好这个文件。",
+      "preparing": "准备中…",
+      "title": "数据与备份",
+      "yazio": {
+        "heading": "从 YAZIO 导入",
+        "description": "把你的 YAZIO 日记带过来。用开源工具 yazio-exporter 导出它，然后同时选择它的 days.json 和 products.json。再加上它的 weight.json，把你的体重记录也带过来。",
+        "guideLink": "如何从 YAZIO 导出",
+        "pickButton": "选择 YAZIO 文件",
+        "error": {
+          "unreadable": "其中一个文件不是有效的 JSON。选择导出工具写出的 days.json 和 products.json。",
+          "unrecognised": "其中一个文件不是 YAZIO 导出。只选 days.json、products.json，如果想要体重记录，再选 weight.json。",
+          "duplicate": "你选了两个同种文件。选一个 days.json 和一个 products.json。",
+          "missingDays": "缺少 days.json。把它和 products.json 一起选。",
+          "missingProducts": "缺少 products.json。把它和 days.json 一起选。"
+        },
+        "preview": {
+          "entries": "要添加的记录",
+          "days": "覆盖的天数",
+          "firstDay": "第一天",
+          "lastDay": "最后一天",
+          "weighIns": "要添加的体重记录",
+          "weightRange": "第一次和最后一次体重记录",
+          "weightRangeValue": "{{first}} 到 {{last}}",
+          "nothing": "这些文件里没有可以导入的内容。"
+        },
+        "overlap_one": "这些天里有 {{count}} 天在你的日记里已经有记录。导入后，那天会同时显示你的记录和导入的记录。不会合并或替换任何东西。",
+        "overlap_other": "这些天里有 {{count}} 天在你的日记里已经有记录。导入后，那些天会同时显示你的记录和导入的记录。不会合并或替换任何东西。",
+        "skipped": {
+          "missingProduct_one": "跳过了 {{count}} 种食物：它不在 products.json 里。",
+          "missingProduct_other": "跳过了 {{count}} 种食物：它们不在 products.json 里。",
+          "missingRecipe_one": "跳过了 {{count}} 个食谱：它不在 products.json 里。",
+          "missingRecipe_other": "跳过了 {{count}} 个食谱：它们不在 products.json 里。",
+          "recipeWithoutWeight_one": "跳过了 {{count}} 份食谱：它的食谱没有食材重量。",
+          "recipeWithoutWeight_other": "跳过了 {{count}} 份食谱：它们的食谱没有食材重量。",
+          "quickEntry_one": "跳过了 {{count}} 条快速记录：快速记录不导入。",
+          "quickEntry_other": "跳过了 {{count}} 条快速记录：快速记录不导入。",
+          "invalidItem_one": "跳过了 {{count}} 条记录：文件没有清楚地描述它。",
+          "invalidItem_other": "跳过了 {{count}} 条记录：文件没有清楚地描述它们。",
+          "implausibleWeight_one": "跳过了 {{count}} 条体重记录：它的值不是 20 到 350 公斤之间的体重。",
+          "implausibleWeight_other": "跳过了 {{count}} 条体重记录：它们的值不是 20 到 350 公斤之间的体重。",
+          "weightAlreadyLogged_one": "跳过了 {{count}} 条体重记录：那一天在你的 openplate 体重日志里已经有记录了。",
+          "weightAlreadyLogged_other": "跳过了 {{count}} 条体重记录：那些天在你的 openplate 体重日志里已经有记录了。"
+        },
+        "confirm": "添加到我的日记",
+        "cancel": "取消",
+        "success_one": "已从 YAZIO 导入 {{count}} 条记录。",
+        "success_other": "已从 YAZIO 导入 {{count}} 条记录。",
+        "successWeighIns_one": "已从 YAZIO 导入 {{count}} 条体重记录。",
+        "successWeighIns_other": "已从 YAZIO 导入 {{count}} 条体重记录。",
+        "writeError": "导入中途停下了。再试一次：已经保存的记录不会重复添加。",
+        "remove": {
+          "heading": "从 YAZIO 导入的记录",
+          "description": "删除 YAZIO 导入添加的每一条日记记录和体重记录。你自己在 openplate 里记录的会保留。",
+          "entries": "来自 YAZIO 的日记记录",
+          "weighIns": "来自 YAZIO 的体重记录",
+          "button": "删除 YAZIO 记录",
+          "confirmTitle": "删除所有从 YAZIO 导入的记录？",
+          "confirmDescription": "这会从这台设备上删除这里计数的日记记录和体重记录，如果你使用同步，也会从你的其他设备上删除。你自己在 openplate 里记录的会保留。",
+          "confirm": "删除 YAZIO 记录",
+          "cancel": "保留 YAZIO 记录",
+          "removing": "正在删除 YAZIO 记录…",
+          "success": "已删除从 YAZIO 导入的记录。",
+          "error": "删除中途停下了。再试一次，删除剩下的。"
+        }
+      }
+    },
+    "groups": {
+      "profile": "关于你",
+      "nutrition": "饮食与目标",
+      "scanning": "扫描与 AI",
+      "appearance": "外观与语言",
+      "account": "账号与套餐",
+      "lists": "我的清单与数据",
+      "about": "关于 openplate"
+    },
+    "photos": {
+      "cancel": "取消",
+      "clearAll": "全部清除",
+      "clearConfirmDescription": "这会删除缓存在这台设备上的每一张餐盘照片。你记录的条目和它们的数字会保留。删除的只是设备上的图片。这无法撤销。",
+      "clearConfirmTitle": "清除这台设备上的所有照片？",
+      "description": "当你扫描一盘食物时，它的照片只保存在这台设备上，方便你在记录里再看到它。它从不上传，也从不同步。较旧的照片会在 {{days}} 天后自动清除；关掉这个开关可以停止保存新的照片。",
+      "switchLabel": "在这台设备上保存餐盘照片",
+      "title": "这台设备上的照片",
+      "usageEmpty": "这台设备上没有保存照片。",
+      "usage_one": "{{count}} 张照片 · {{size}}",
+      "usage_other": "{{count}} 张照片 · {{size}}"
+    },
+    "rows": {
+      "about": {
+        "status": "版本 {{version}} · MIT 许可证",
+        "title": "关于 openplate"
+      },
+      "ai": {
+        "connected": "{{provider}} · {{model}}",
+        "notConnected": "未连接",
+        "title": "AI 服务商"
+      },
+      "data": {
+        "status": "下载、导入、这台设备上的照片",
+        "title": "数据与备份"
+      },
+      "foods": {
+        "title": "你的食物"
+      },
+      "goals": {
+        "calories": "每天 {{kcal}} 千卡",
+        "carbs": "每天 {{grams}} 克净碳水"
+      },
+      "meals": {
+        "title": "已保存的餐食"
+      },
+      "preferences": {
+        "title": "偏好设置"
+      },
+      "sharing": {
+        "title": "分享",
+        "status": "把你的日记分享给营养师"
+      },
+      "sync": {
+        "notSetUp": "未设置",
+        "title": "账号"
+      },
+      "research": {
+        "title": "研究",
+        "status": "你参与的研究"
+      },
+      "account": {
+        "title": "账号与同步",
+        "signedOut": "已退出登录"
+      },
+      "admin": {
+        "title": "管理",
+        "status": "邀请与账号"
+      },
+      "profile": {
+        "status": "身高、体重、出生年份"
+      },
+      "nutrition": {
+        "status": "饮食风格与目标"
+      },
+      "plan": {
+        "title": "套餐",
+        "status": "你的套餐与付款"
+      }
+    },
+    "style": {
+      "lead": "你的风格决定这一天按哪个目标评级。",
+      "save": "保存风格",
+      "saved": "风格已保存",
+      "title": "饮食风格"
+    },
+    "title": "设置",
+    "fasting": {
+      "title": "断食",
+      "lead": "你平时的断食。计时器会预选它，一个平时的开始时间让你在那个整点一键开始。",
+      "routine": {
+        "label": "你平时的断食",
+        "none": "无",
+        "customHours": "{{hours}} 小时"
+      },
+      "startTime": {
+        "label": "平时开始时间",
+        "help": "可选。留空则总是手动开始。",
+        "invalid": "输入 00:00 到 23:59 之间的时间。"
+      },
+      "care": {
+        "title": "在长时间断食之前",
+        "pending": "针对 24 小时或更长断食的提示会出现一次，在你第一次长时间断食之前。",
+        "acknowledged": "你已读过针对 24 小时或更长断食的提示。",
+        "reset": "下次再显示给我",
+        "resetSaved": "提示会在你下一次长时间断食之前再次出现。"
+      },
+      "save": "保存断食设置",
+      "saved": "断食设置已保存。"
+    },
+    "hub": {
+      "fasting": {
+        "label": "断食",
+        "description": "{{routine}}，{{time}} 开始",
+        "none": "没有平时的断食"
+      },
+      "notifications": {
+        "label": "通知",
+        "off": "关闭",
+        "catchUp": "每天 {{time}} 汇总",
+        "fastTarget": "仅断食目标",
+        "both": "每天 {{time}} 汇总和断食目标"
+      }
+    },
+    "notifications": {
+      "title": "通知",
+      "lead": "早晨一句轻声提醒，断食达到目标时再一句。",
+      "master": "给我发送通知",
+      "cap": "每天最多两条。",
+      "save": "保存",
+      "saving": "保存中…",
+      "state": {
+        "unsupported": "这个浏览器无法接收通知。",
+        "needsInstall": "在 iPhone 上，先把 openplate 添加到主屏幕。",
+        "blocked": "你的浏览器设置拦截了这个站点的通知。允许它们，然后回来。",
+        "serverOff": "这个实例不发送通知。",
+        "dismissed": "问题被关掉了，或你的浏览器根本没有询问。再次点按开关。",
+        "dismissedAgain": "你的浏览器不再询问了。在浏览器的站点设置中允许通知。",
+        "signedOut": "你在这台设备上已退出登录。登录，然后开启通知。",
+        "ready": "你的浏览器可以接收通知。在下面开启它们。"
+      },
+      "catchUp": {
+        "label": "每日汇总",
+        "time": "时间",
+        "preview": "明天早晨它会这样说：",
+        "previewEmpty": "还没有可显示的。无事可报的早晨不会收到通知。"
+      },
+      "fastTarget": {
+        "label": "当断食达到目标时"
+      },
+      "toast": {
+        "on": "通知已开启。",
+        "off": "通知已关闭。",
+        "saved": "已保存。",
+        "failed": "没有成功。再试一次。"
+      }
+    },
+    "mainGoal": {
+      "lead": "你的日记最先显示的数字。",
+      "noTargetHint": "你还没有热量目标。在下面设置一个，就能看到进度条。",
+      "save": "保存主要目标",
+      "saved": "主要目标已保存",
+      "title": "主要目标"
+    }
+  },
+  "settingsAi": {
+    "advanced": {
+      "anthropicOption": "Anthropic 直连",
+      "backToRecommended": "← 改用 {{provider}}（推荐）",
+      "openaiCompatibleOption": "自托管 / 本地端点 (Ollama、vLLM、LM Studio……)，在托管实例上仅限 localhost",
+      "toggle": "高级：使用其他服务商"
+    },
+    "apiKey": {
+      "label": {
+        "anthropic": "Anthropic API 密钥",
+        "mistral": "Mistral API 密钥",
+        "openaiCompatible": "API 密钥（用于你的端点）",
+        "openrouter": "OpenRouter API 密钥"
+      },
+      "noKeyYet": "还没有配置密钥，只保存在这台设备上。",
+      "sentToBaseUrl": "发送到上面配置的基础 URL。"
+    },
+    "baseUrl": {
+      "help": "在托管实例上，只有 localhost/127.0.0.1 端点可达：内容安全策略按设计拦截其他主机，以防这个页面被攻破时保护你的密钥。自托管？设置 CSP_CONNECT_EXTRA 以允许你自己的远程端点（见 README）。api.openai.com 直连在两种情况下都不可达。OpenAI 模型请使用 OpenRouter。"
+    },
+    "capabilities": {
+      "lead": "这台服务器有限制。",
+      "tasks": "这台服务器不做{{tasks, list}}。",
+      "task": {
+        "plateImage": "餐盘照片",
+        "describe": "打字的餐食",
+        "pantryImage": "食品柜照片",
+        "pantryText": "打字的食品柜清单",
+        "recipes": "食谱"
+      },
+      "flagsPartial": "它的过敏和怀孕检查是部分的。",
+      "flagsNone": "它不做过敏和怀孕检查。",
+      "translationsRequestLanguage": "它每次扫描把食物名称翻译成一种语言。",
+      "translationsNone": "它不翻译食物名称。",
+      "labelsNone": "它不读取营养标签。"
+    },
+    "connectCard": {
+      "description": "餐盘照片会直接发给你选择的服务商来读取。openplate 只在这台设备上保留一份副本，方便你以后查看，从不在我们的服务器上。你随时可以在设置的“数据与备份”中管理或清除副本。你的密钥从不离开这台设备，除了发给你在下面选择的服务商。",
+      "title": "连接你的 AI 服务商"
+    },
+    "connected": {
+      "status": "已连接到 <strong>{{provider}}</strong>，{{model}}"
+    },
+    "cost": {
+      "approxCents": "每张照片约 {{cents}} 美分",
+      "underCent": "每张照片不到一美分"
+    },
+    "disconnect": {
+      "button": "断开连接",
+      "notRevoked": "这只会从<strong>这台设备</strong>上删除密钥。它<strong>不会</strong>在 {{provider}} 处吊销它。",
+      "oauthKeyStillThere": "密钥仍会出现在你的 <keyLink>{{provider}} 密钥设置</keyLink>里（标着“openplate”，或在服务商还没见过来自它的流量的实例上标着“An app”），在那里一直有效，直到你自己吊销它。",
+      "stops": "在你重新连接一个服务商之前，照片识别将停止工作。",
+      "title": "断开 AI 服务商？"
+    },
+    "errors": {
+      "apiKeyRequired": "需要 API 密钥。",
+      "apiKeyRequiredFirstTime": "初次设置需要 API 密钥。",
+      "baseUrlRequired": "自托管 / 本地端点需要基础 URL。",
+      "baseUrlScheme": "基础 URL 必须以 http:// 或 https:// 开头",
+      "disconnectToSwitch": "先断开连接，再切换服务商。",
+      "keyRejected": "密钥被服务商拒绝了。检查它，然后重试。",
+      "modelRequired": "模型必填"
+    },
+    "explainer": {
+      "byok": "还有兴趣？是这样的：openplate 不运行自己的 AI，所以它无法提供免费的照片扫描。取而代之，你从一家 AI 公司带来<strong>你自己的密钥</strong>，openplate 用它来读取你的餐盘照片：你的密钥、你的服务商、你的数据。密钥只保存在这台设备上：openplate 从不把它发到任何地方，除了你在下面选择的服务商，也从不在自己的服务器上存储或看到它。",
+      "notRequired": "<strong>这一页上的任何东西都不是必需的。</strong>没有它，你的日记、目标和趋势都照常工作。如果注册付费 AI 服务并粘贴密钥不适合你，关掉这一页，继续手动记录，你不会失去任何其他东西。",
+      "photosAndCost": "每张照片都会直接发给那个服务商，停留的时间只够读取你的餐盘。openplate 本身从不在自己的服务器上保留副本，但默认情况下，它之后会在<strong>这台设备</strong>上保留一份副本（在你的浏览器存储里）约 90 天，方便你以后在那条记录里再看到它。你随时可以在设置的<dataLink>数据与备份</dataLink>中关闭或清除它。它要花钱，但不多：通常每张照片不到一美分，由服务商直接向你收费。即使扫描每一餐，大多数人每月也花不到 5 美元。你只为你真正扫描的东西付费。",
+      "setup": "设置意味着先去服务商自己的网站：在那里创建一个免费账号，并添加一种付款方式（是他们的结账，不是我们的：openplate 从不见你的卡）。最简单的路径是来自 <providerLink>{{provider}}</providerLink> 的密钥：那是我们在下面放在第一位的标签页，一个密钥涵盖它下面列出的每个模型。",
+      "setupOpenAiNote": "有一个例外值得知道：OpenAI 自己的服务不会回应直接从浏览器发出的请求，所以<strong>OpenAI 模型在这里只能通过 OpenRouter 到达</strong>，OpenRouter 的一个密钥也涵盖 Google 的模型。",
+      "title": "拍张照片，得到营养素"
+    },
+    "field": {
+      "baseUrl": "基础 URL",
+      "model": "模型"
+    },
+    "foodDb": {
+      "description": "当你保存一种 AI 命名的食物时，它在每种应用语言中的名称和它的营养值会发给 LowCarbCheck，就是这个应用查询食物的食物数据库。关于你的任何东西都不会随之发出：没有账号、没有照片、没有日记记录。你自己输入或更改的名称从不发送。",
+      "label": "帮助食物数据库",
+      "title": "食物数据库"
+    },
+    "loading": "正在加载你的 AI 设置…",
+    "manualEntry": {
+      "enterKey": "输入你的 API 密钥",
+      "orPasteKey": "或手动粘贴一个 API 密钥"
+    },
+    "model": {
+      "blurb": {
+        "claude-haiku-4-5": "快速且对食物细节准确",
+        "claude-sonnet-5": "对难辨认的餐盘有更高的准确度",
+        "google-gemini-3-1-flash-lite": "便宜又能干，是餐盘照片的很好的默认选择",
+        "google-gemini-3-5-flash-lite": "连接 OpenRouter 后的默认选择，为隐私而非价格而选：不会用你的照片训练",
+        "ministral-14b-2512": "还不错的预算底线，菜名说得有点笨拙",
+        "ministral-3b-2512": "这个家族里最便宜的，适合简单、分隔清楚的餐盘",
+        "ministral-8b-2512": "预算层级，余量稍多一点",
+        "mistral-large-2512": "旗舰价格，这个家族里餐盘解析最弱的",
+        "mistral-medium-2604": "对真实餐盘最准确，就选它",
+        "mistral-small-2603": "输入便宜，但它误读了我们三张测试餐盘中的两张",
+        "openai-gpt-5-4-mini": "快速、便宜的全能选手",
+        "openai-gpt-5-5": "高级选项",
+        "openai-gpt-5-6-luna": "这里最便宜的选项，很新，还没在真实餐盘上比较过"
+      },
+      "createKeyLink": "从 {{provider}} 获取密钥",
+      "customHint": "填写后会覆盖上面选择的模型。",
+      "customPlaceholder": "例如 {{example}}",
+      "customPlaceholderGeneric": "你的端点提供的模型 ID",
+      "customToggle": "改用自定义模型 ID",
+      "pickIntro": "选一个模型。",
+      "recommended": "推荐"
+    },
+    "oauth": {
+      "noCardNote": "开始不需要信用卡，你以后可以在 OpenRouter 上添加。"
+    },
+    "preset": {
+      "badge": "由这个 openplate 提供",
+      "body": "设置这个 openplate 的人同时运行着一个读餐盘的 AI。一键连接它，哪里都不需要账号，不用取密钥，不用付任何费用。你的照片直接从这台设备发到那个端点，不去任何其他地方。",
+      "byokStillAvailable": "更想用你自己的 AI 服务商？你仍然可以在下面设置一个，它随时可以取代这个。",
+      "connect": "使用这个 openplate 的 AI",
+      "connected": "已连接到这个 openplate 自己的 AI。",
+      "connectedUnverified": "已连接，但这个 openplate 的 AI 刚才没有回应。试一次扫描。如果失败，运行这个实例的人需要检查一下。",
+      "connecting": "连接中…",
+      "disconnectNote": "哪里都不会吊销任何东西：这不涉及你的任何账号或密钥。这个 openplate 会继续提供它的 AI，所以你随时可以一键重新连接。",
+      "explainerNote": "这些你都不需要：这个 openplate 提供它自己的 AI，就在上面一键连接。这一页的其余部分是用来改为带来你自己的服务商的。",
+      "failed": "无法保存连接。再试一次。",
+      "title": "这个 openplate 提供它自己的 AI"
+    },
+    "provider": {
+      "anthropic": "Anthropic",
+      "mistral": "Mistral",
+      "openaiCompatible": "自托管 / 本地端点",
+      "openrouter": "OpenRouter",
+      "managed": "本实例",
+      "deepseekServer": "DeepSeek（本应用服务器）"
+    },
+    "providerBlurb": {
+      "mistral": "Mistral 是一家法国公司，在欧盟的服务器上运行它的模型。它的免费层级要求一个电话号码，但不需要信用卡。",
+      "openrouter": "一个密钥用所有模型，包括 OpenAI 和 Google 的。一键连接，开始不需要信用卡。"
+    },
+    "providerRow": {
+      "connectedHint": "要切换服务商，先断开连接。",
+      "label": "服务商：",
+      "switchHint": "在下面选一个，或打开高级选项用自托管端点。"
+    },
+    "providerTabs": {
+      "legend": "选择一个 AI 服务商"
+    },
+    "quickstart": {
+      "step1": "在下面选一个服务商。{{provider}} 是推荐的那个。",
+      "step2": "在 <providerLink>{{provider}} 控制台</providerLink>中创建一个 API 密钥。",
+      "step3": "把它粘贴到下面，扫描你的第一盘食物。",
+      "title": "三步，约两分钟"
+    },
+    "save": {
+      "model": "保存模型",
+      "savingModel": "保存中…",
+      "settings": "保存设置",
+      "verifyingAndSaving": "验证并保存中…"
+    },
+    "title": "AI 设置",
+    "toast": {
+      "disconnected": "AI 服务商已断开连接。",
+      "nothingToDisconnect": "没有什么可断开的。",
+      "saved": "设置已验证并保存。",
+      "unverified": "已保存，现在无法验证密钥。",
+      "unverifiedOpenaiCompatible": "已保存，现在无法验证密钥（通常是内容安全策略拦截了非 localhost 端点，或端点不允许浏览器 CORS 请求，见上面的基础 URL 帮助文字）。"
+    },
+    "troubleshooting": {
+      "credit": "你在服务商处的账号需要先添加付款方式或一些额度，它才会回应请求。",
+      "intro": "通常是这几件事之一：",
+      "keyTypo": "密钥复制时多了一个空格或少了一个字符。再复制粘贴一次试试。",
+      "providerDown": "服务商暂时繁忙或宕机。等一分钟再试。",
+      "reassurance": "这些都不影响 openplate 的其他功能，你随时可以改为手动记录食物。",
+      "title": "如果扫描不工作"
+    },
+    "usage": {
+      "scanCount_one": "{{count}} 次扫描",
+      "scanCount_other": "{{count}} 次扫描",
+      "thisMonth": "本月：{{cost}} · {{scans}}",
+      "thisMonthUnknown": "本月：{{scans}} · 成本未知",
+      "failed_one": "{{count}} 次失败",
+      "failed_other": "{{count}} 次失败"
+    }
+  },
+  "sharing": {
+    "cancel": "Cancel",
+    "pulse": {
+      "help": "Sends small rounded numbers: one meal, its calories rounded to 50 and protein rounded to 5 g, one photo, and a short 'still fasting' signal while you fast. Never the food, the time, the photo or your goals. The fasting signal is tied to your account for 30 minutes, then deleted.",
+      "label": "Share a pulse"
+    },
+    "title": "Sharing",
+    "intro": "Let a dietician or doctor read your diary. It stays encrypted on the way: they get a copy of your key sealed to theirs, and sharing gives the server nothing new to read.",
+    "unavailable": "This core server does not offer sharing. Nothing here is switched on, and nothing was sent.",
+    "needsSession": "Sharing needs your account password. Sign in on this device first.",
+    "needsSessionCta": "Go to account",
+    "identity": {
+      "title": "Your sharing key",
+      "description": "The key other people seal their diary to. It is made on this device and travels with your account.",
+      "none": "This device has not made a sharing key yet.",
+      "generate": "Make my sharing key",
+      "failed": "Could not make a sharing key.",
+      "fingerprintLabel": "Your fingerprint",
+      "readAloud": "Read these twelve characters out to the person sharing with you, and they type them in. This app worked them out here, from your own key.",
+      "publicKeyLabel": "Your public key",
+      "publicKeyHint": "Safe to send by email or show as a code. On its own it can decrypt nothing.",
+      "recoveryNote": "Keep your recovery code safe. It protects your patients’ access as well as your own. Lose it and your password, and every diary shared with you stops opening."
+    },
+    "grant": {
+      "title": "Share with someone",
+      "description": "Do this with them, in the room, or on a call. You need their account number, their key, and the fingerprint they read out.",
+      "accountLabel": "Their account number",
+      "accountHint": "They can see it on their own sharing page.",
+      "keyLabel": "Their public key",
+      "keyHint": "Paste the key from their invitation. It is public: it can seal data to them, and nothing else.",
+      "labelLabel": "What to call them",
+      "labelHint": "Kept on your devices only. The server never sees it.",
+      "fingerprintLabel": "The fingerprint they read out",
+      "fingerprintHint": "Ask them to read the twelve characters from their screen. Type what you hear.",
+      "fingerprintPlaceholder": "AB12-CD34-EF56",
+      "fingerprintWhy": "Typing it is the check. If someone swapped their key on the way to you, what you hear will not match, and nothing is shared.",
+      "submit": "Share my diary",
+      "badAccount": "That account number does not look right.",
+      "mismatch": "That is not this key’s fingerprint. Nothing was shared. Check the characters with them and try again.",
+      "keyChanged": "This person’s key changed. You verified {{pinned}}; this invitation carries {{offered}}. Nothing was shared. Do the fingerprint check again, with them, before you continue.",
+      "unknownGrantee": "No account with that number on this server. Nothing was shared.",
+      "conflict": "Another of your devices changed this share a moment ago. Try again.",
+      "failed": "Could not share. Nothing was changed.",
+      "done": "Shared. You verified {{fingerprint}}."
+    },
+    "grants": {
+      "title": "People you share with",
+      "empty": "You are not sharing your diary with anyone.",
+      "unnamed": "Account {{accountId}}",
+      "verified": "Verified on this device · {{fingerprint}}",
+      "verifiedHelp": "You checked this fingerprint together. Every later update is sealed to that same key.",
+      "unpinned": "Not verified on this device",
+      "unpinnedHelp": "This device has no record of the key this share was made to, so it cannot show you a fingerprint. The share still works. Do the fingerprint check with them again to bring it back here.",
+      "keyChanged": "Their key changed",
+      "keyChangedHelp": "The key on file is not the one you verified. Nothing new is sealed to it until you do the fingerprint check again.",
+      "revoke": "Stop sharing",
+      "revokeConfirmTitle": "Stop sharing with {{name}}?",
+      "revokeConfirmCutoff": "{{name}} can no longer access your diary through openplate.",
+      "revokeConfirmResidue": "Anything they already viewed may remain on their device.",
+      "revokeConfirmCta": "Stop sharing",
+      "revokeFailed": "Could not stop sharing. Nothing was changed."
+    },
+    "rotate": {
+      "title": "Replace your data key",
+      "description": "Seals your diary again, from now on, with a brand new key.",
+      "future": "Everything from now on is sealed with a key that anyone you stopped sharing with never had.",
+      "notThePast": "It cannot undo the past. Anything already viewed may remain on their device.",
+      "willDrop": "{{shares}} of your shares cannot be re-sealed from this device and will end.",
+      "open": "Replace my data key",
+      "confirmTitle": "Replace your data key?",
+      "confirmBody": "Everything you have logged is sealed again with a new key, and everyone you still share with gets a fresh sealed copy. You will get a new recovery code, and the old one stops working. Every other device where you are signed in is signed out, and you must sign in again on it.",
+      "passphraseLabel": "Confirm with your password",
+      "passphraseHint": "We ask because the new key has to be sealed to your password, and a wrong one would lock you out of your own diary.",
+      "confirmCta": "Replace the key",
+      "failed": "Could not replace the key. Nothing was changed.",
+      "doneTitle": "Your data key was replaced.",
+      "doneBody": "{{kept}} share(s) kept, {{revoked}} ended."
+    },
+    "clinician": {
+      "title": "Shared with you",
+      "description": "Diaries people have shared with you. Each one is decrypted here, on this device.",
+      "empty": "Nobody has shared a diary with you yet.",
+      "patientTitle": "Account {{accountId}}",
+      "sharedSince": "Shared since {{at}}",
+      "open": "Open",
+      "drop": "Remove",
+      "dropFailed": "Could not remove this share.",
+      "back": "Back to the list",
+      "readOnly": "Read only. You cannot change anything here.",
+      "lastUpdated": "Their last update: {{at}}",
+      "noEntries": "No entries in this diary yet.",
+      "dayNetCarbs": "{{grams}} g net carbs",
+      "entryGrams": "{{grams}} g",
+      "gone": "This diary is not available. The share may have been stopped, or nothing has been synced yet."
+    }
+  },
+  "signIn": {
+    "title": "Sign in",
+    "body": "Your email address and your password.",
+    "pulling": "Getting your diary…",
+    "pullFailedTitle": "Your diary did not arrive",
+    "pullFailedBody": "You are signed in, but your diary has not arrived yet.",
+    "unavailable": "Accounts are turned off on this server.",
+    "forgot": "Forgot password?"
+  },
+  "signUp": {
+    "title": "Create an account",
+    "body": "Type your email address. We send you an email, and the link in it creates your account.",
+    "emailRequired": "Type your email address.",
+    "submit": "Send the email",
+    "sent": "Check your inbox. The link in the email creates your account.",
+    "wait_one": "Too many requests from this network. Try again in {{count}} minute.",
+    "wait_other": "Too many requests from this network. Try again in {{count}} minutes.",
+    "waitLater": "Too many requests from this network. Try again later.",
+    "captchaFailed": "The check did not pass. Wait for a new check, then send the email again.",
+    "captchaUnavailable": "The check could not load. Reload the page, or turn off a blocker for this page.",
+    "domainBlocked": "We cannot take sign-ups from this email domain. Use another address.",
+    "failed": "The request did not go through. Try again in a moment.",
+    "legal": "Read the <terms>terms</terms> and the <privacy>privacy notice</privacy> before you sign up.",
+    "whatHappens": {
+      "title": "What happens to your data",
+      "photo": "Our server does not save your photo. It passes the photo to OpenRouter (USA), which passes it to Google. Our server drops it when the answer comes back. Your phone keeps a copy until you clear it.",
+      "providers": "For OpenRouter and Google we can say what we ask them to do, and we cannot check it.",
+      "report": "If you report a wrong estimate, we keep that one photo for up to 37 days.",
+      "diary": "Your diary is encrypted on your device. We also hold a recovery key, so we can read your diary. We do not read diaries in normal operation.",
+      "deletion": "When you delete your account, your account and your diary are removed from our server at once. Some records stay for a time, such as invoices and backups.",
+      "notice": "The <privacy>privacy notice</privacy> lists what stays and for how long.",
+      "proof": "The code that handles the photo is public: <proxy>read the proxy</proxy>."
+    }
+  },
+  "signupOffer": {
+    "scans_one": "{{count}} free AI scan. No card needed.",
+    "scans_other": "{{count}} free AI scans. No card needed.",
+    "scansOrDays_one": "{{count}} free AI scan or {{days}}, whichever comes first. No card needed.",
+    "scansOrDays_other": "{{count}} free AI scans or {{days}}, whichever comes first. No card needed.",
+    "days_one": "{{count}} day",
+    "days_other": "{{count}} days",
+    "prices": "When they are used up, openplate costs {{monthly}} a month or {{yearly}} a year. Prices include VAT.",
+    "noPrices": "When they are used up, you need a paid plan to keep using openplate.",
+    "pricesAfter": "After that, openplate costs {{monthly}} a month or {{yearly}} a year. Prices include VAT.",
+    "noPricesAfter": "After that, you need a paid plan to keep using openplate.",
+    "chosenMonthly": "You chose the monthly plan. You can pay for it right after you create your account, or use your free scans first.",
+    "chosenYearly": "You chose the yearly plan. You can pay for it right after you create your account, or use your free scans first."
+  },
+  "accountDoor": {
+    "inviteOnly": "Invitation only",
+    "siteLine": "What openplate is, and what it costs: <site>{{site}}</site>"
+  },
+  "signOut": {
+    "menuItem": "Sign out",
+    "title": "Sign out",
+    "body": "You stay signed out until you sign in again. Your diary stays on this device.",
+    "bodyManaged": "Your diary stays in your account. This device hides it until you sign in again.",
+    "confirm": "Sign out",
+    "erase": {
+      "label": "Also erase the diary from this device"
+    },
+    "unsent": {
+      "checking": "Checking what has not reached the server yet.",
+      "unchecked": "This device could not check what has reached the server. If you erase, you may lose changes that exist only here.",
+      "allSent": "Your food logs, foods, weigh-ins, goals, fasts and pantry have all reached the server.",
+      "changes_one": "One change on this device has not reached the server yet. If you erase, you will lose it.",
+      "changes_other": "{{count}} changes on this device have not reached the server yet. If you erase, you will lose them.",
+      "reports_one": "One report about a wrong estimate has not been sent yet. If you erase, you will lose it.",
+      "reports_other": "{{count}} reports about wrong estimates have not been sent yet. If you erase, you will lose them.",
+      "savedMealsUnsent": "Some saved meals have not reached the server yet. If you erase, you may lose them.",
+      "keysNotCovered": "Your sharing and research keys are not part of this check. If you erase, you may lose them, so export a backup file first: it includes them."
+    },
+    "eraseFailed": "You are signed out, but the diary is still on this device, because openplate is open in another tab. Close that tab, then press Sign out again."
+  },
+  "accountSwitch": {
+    "title": "This device holds another account's diary",
+    "body": "{{email}} signed out on this device, and that diary is still here. To use another account, erase it from this device first.",
+    "bodyUnknown": "An account signed out on this device, and its diary is still here. To use another account, erase it from this device first.",
+    "yours": "If this diary is yours, sign in with the account that signed out instead.",
+    "erase": "Erase it and continue",
+    "eraseFailed": "The diary could not be erased, because openplate is open in another tab. Close that tab, then try again.",
+    "resetSpent": "This reset link is used up, and your old password still works. After the erase, ask for a new link."
+  },
+  "strangerNote": {
+    "device": "You are not signed in. This setting applies to this device.",
+    "home": "Home",
+    "needsSignIn": "This page needs a sign-in."
+  },
+  "sync": {
+    "cancel": "Cancel",
+    "changePassphrase": {
+      "currentLabel": "Current password",
+      "description": "Sets a new password and signs your other devices out. Your synced data stays exactly where it is.",
+      "done": "Password changed. Your other devices will ask for the new one.",
+      "failed": "Couldn’t change the password. Nothing was changed.",
+      "newLabel": "New password",
+      "open": "Change password",
+      "recoveryNote": "Your recovery code keeps working, it is not tied to the password you are replacing.",
+      "submit": "Save new password",
+      "title": "Change password"
+    },
+    "connected": {
+      "description": "Signed in as {{handle}}.",
+      "photosStayHere": "Plate photos stay on the device that took them, they’re never part of a sync, so you won’t see them on your other devices.",
+      "title": "Account"
+    },
+    "create": {
+      "cta": "Create an account",
+      "inviteLabel": "Invite code",
+      "inviteHint": "Paste the code you were sent, or open the invite link.",
+      "inviteRequired": "That invite is not valid. It may have been used already, or expired. Ask for a new one.",
+      "inviteMissing": "Paste your invite code, or open the invite link you were sent.",
+      "inviteMalformed": "That does not look like an invite code. They start with {{prefix}}.",
+      "accountExists": "That address already has an account here. Sign in instead."
+    },
+    "danger": {
+      "description": "Both options leave the diary on this device untouched.",
+      "title": "Sign out or delete account"
+    },
+    "delete": {
+      "confirmBody": "This removes the account {{handle}} and every encrypted copy the server holds. There is no undo and no grace period. Your diary on this device is not touched.",
+      "confirmCta": "Delete permanently",
+      "confirmTitle": "Delete this account?",
+      "cta": "Delete account",
+      "failed": "Couldn’t delete the account. Nothing was changed.",
+      "note": "We ask for your password again because a session left open on a shared device shouldn’t be enough to delete an account.",
+      "passphraseLabel": "Confirm with your password"
+    },
+    "intro": "Optional. Keep your diary in step across your devices, encrypted on this device before it leaves it.",
+    "notice": {
+      "dismiss": "Dismiss this message from the server operator",
+      "readMore": "Read more"
+    },
+    "passphrase": {
+      "strength": {
+        "fair": "Decent. A few more words would make it much harder to guess.",
+        "strong": "Good, long enough to be genuinely hard to guess.",
+        "weak": "Short passwords are the weak point here, length helps more than symbols do."
+      }
+    },
+    "passphraseLabel": "Password",
+    "photosStayHere": "Plate photos stay on the device that took them. They are never uploaded.",
+    "profileCard": {
+      "manage": "Account",
+      "setUp": "Create account"
+    },
+    "promise": "The server stores your diary encrypted, exactly as received from your device.",
+    "setup": {
+      "complete": "Your account is set up on this device.",
+      "confirmLabel": "Confirm password",
+      "continue": "Continue",
+      "generating": "Setting up your account…",
+      "passphraseIntro": "Choose a password for your account.",
+      "passphraseLabel": "Password",
+      "passphraseMismatch": "Those two passwords don't match.",
+      "passphraseTooShort": "Use at least {{min}} characters.",
+      "retry": "Try again",
+      "setupFailed": "Something went wrong setting up your account. Nothing was saved, you're safe to try again."
+    },
+    "signIn": {
+      "cta": "Sign in",
+      "emailHint": "The address your account was created with. Capital letters make no difference.",
+      "failed": "That did not work. Check the email address and the password, then try again.",
+      "finishSetup": "This account was created, but its keys were never set up. We set them up now. Then you can sign in with your password on every device.",
+      "forgot": "I have forgotten my password",
+      "intro": "Enter your password once to sign in on this device. You stay signed in until you sign out.",
+      "submit": "Sign in",
+      "working": "Signing in…",
+      "passphraseRequired": "Enter your password.",
+      "notYou": "Not you?"
+    },
+    "status": {
+      "error": {
+        "failed": "Sync didn’t finish. Your diary on this device is unaffected.",
+        "incompatible": "This app and the core server don’t speak the same version yet, so syncing is paused on purpose.",
+        "offline": "Couldn’t reach the core server. Your diary is safe on this device and will catch up later.",
+        "reauth-required": "Your session ended. Sign in again to keep syncing. Nothing has been lost.",
+        "reauthRequiredManaged": "Your session ended, so this device hid your diary. Sign in again to see it. Nothing has been lost."
+      },
+      "lastSynced": "Last synced {{when}}",
+      "never": "Not synced from this device yet",
+      "pending": "Changes waiting to sync",
+      "restored": {
+        "title": "This device lost its local copy",
+        "body": "Your entries were restored from your account. Nothing was deleted."
+      },
+      "shortError": "Sync error",
+      "syncNow": "Sync now",
+      "syncedAgo": "Synced · {{when}}",
+      "syncing": "Syncing…"
+    },
+    "title": "Account",
+    "managed": {
+      "inviteOnly": "Accounts here are created with an invite link. If you have one, open it to get started."
+    },
+    "emailLabel": "Email address",
+    "email": {
+      "required": "Enter the email address you were invited at.",
+      "invalid": "That does not look like an email address.",
+      "tooLong": "That address is longer than {{max}} characters."
+    },
+    "displayNameLabel": "Your name (optional)",
+    "suspended": "An administrator has suspended this account. Ask them to reactivate it."
+  },
+  "trends": {
+    "chart": {
+      "bar": {
+        "atLeast": " at least",
+        "calories": "{{date}}:{{atLeast}} {{value}} calories{{estimate}}",
+        "empty": "{{date}}: nothing logged",
+        "estimate": ", partly estimated",
+        "incomputable": "{{date}}: logged, but calories couldn't be worked out",
+        "netCarbs": "{{date}}:{{atLeast}} {{value}} g net carbs{{estimate}}{{overGoal}}",
+        "overGoal": ", over your goal",
+        "protein": "{{date}}:{{atLeast}} {{value}} g protein{{estimate}}{{underGoal}}",
+        "fat": "{{date}}:{{atLeast}} {{value}} g fat{{estimate}}",
+        "fiber": "{{date}}:{{atLeast}} {{value}} g fiber{{estimate}}",
+        "underGoal": ", below your goal",
+        "totalCarbs": ", {{value}} g total carbs",
+        "week": "Week of {{date}}",
+        "weekAverage": "Week of {{date}}, daily average"
+      },
+      "goalTagPrefix": "Your goal: ",
+      "slotOnly": "Showing {{meal}} only.",
+      "sparseHint": "A few more days and this becomes a chart.",
+      "tapHint": "Tap a day to see what you logged.",
+      "titleCalories": "Daily calories",
+      "titleNetCarbs": "Daily net carbs",
+      "titleProtein": "Daily protein",
+      "titleFat": "Daily fat",
+      "titleFiber": "Daily fiber",
+      "titleWeekly": {
+        "netCarbs": "Net carbs per week, daily average",
+        "calories": "Calories per week, daily average",
+        "protein": "Protein per week, daily average",
+        "fat": "Fat per week, daily average",
+        "fiber": "Fiber per week, daily average"
+      }
+    },
+    "controls": {
+      "metricGroup": "Metric",
+      "rangeGroup": "Time span",
+      "slotGroup": "Meal"
+    },
+    "empty": {
+      "body": "Once you’ve logged some meals, this page shows the days you hit your goals, recaps your week, and charts your weight, honestly, gaps and all.",
+      "cta": "Add your first food",
+      "description": "Log a few days and your progress appears here."
+    },
+    "grid": {
+      "a11yLabel": "Goals met per day, last 13 weeks",
+      "a11yLabelActivity": "Days logged, last 13 weeks",
+      "against": {
+        "of": "of {{goal}}",
+        "over": "over {{goal}}",
+        "under": "under {{goal}}"
+      },
+      "aria": {
+        "day": "{{date}}: {{headline}}. {{detail}}"
+      },
+      "captionIdle": "Pick a day to see how it went.",
+      "cell": {
+        "level": "Goals met: level {{level}} of 4.",
+        "logged": "You logged something.",
+        "metCount": "{{met}} of {{total}} goals met",
+        "today": "Today, still going.",
+        "unrated": "Logged, but there wasn't enough detail to check your goals."
+      },
+      "description": "The last 13 weeks. The darker a square, the more of your goals you hit that day.",
+      "descriptionActivity": "The last 13 weeks. A filled square is a day you logged something.",
+      "empty": "Nothing logged in the last 13 weeks yet. Every day you log fills in a square.",
+      "goal": {
+        "calories": "calories",
+        "netCarbs": "net carbs",
+        "protein": "protein"
+      },
+      "legendLess": "Fewer",
+      "legendLogged": "You logged",
+      "legendMore": "More",
+      "legendRamp": "Goals met",
+      "legendUnrated": "Not enough detail",
+      "noGoalsCta": "Set your goals",
+      "summary": "You hit every goal on {{days}} of the {{logged}} days you logged.",
+      "summaryActivity": "You logged on {{days}} of the last {{total}} days.",
+      "title": "Goal days",
+      "titleActivity": "Days you logged",
+      "verdict": {
+        "met": "met",
+        "missed": "not met"
+      }
+    },
+    "legend": {
+      "goal": "Your goal",
+      "incomplete": "Might be incomplete, the bar is a minimum",
+      "noEntry": "No entry",
+      "overGoal": "Over your goal",
+      "average": "7-day average",
+      "totalCarbs": "Outline: total carbs, the gap is fiber and sugar alcohols"
+    },
+    "loading": "Loading your progress…",
+    "metric": {
+      "calories": "Calories",
+      "netCarbs": "Net carbs",
+      "protein": "Protein",
+      "fat": "Fat",
+      "fiber": "Fiber"
+    },
+    "range": {
+      "month": "月",
+      "twoWeeks": "2 周",
+      "week": "周",
+      "threeMonths": "3 个月"
+    },
+    "recap": {
+      "averageDay": "An average day",
+      "averaged": "You averaged <strong>{{value}}</strong> net carbs a day",
+      "eatingWindow": "Median eating window ~{{duration}} across {{days}} days",
+      "estimateShare": "~{{percent}}% of this week’s calories are AI-estimated",
+      "macro": {
+        "carbs": "Carbs",
+        "fat": "Fat",
+        "fiber": "Fiber",
+        "protein": "Protein"
+      },
+      "metProtein": "{{days}} of {{total}} logged days met your {{goal}} g protein goal",
+      "noChange": "no change",
+      "noEntries": "No entries logged this week yet.",
+      "title": "This week",
+      "underGoal": "{{days}} of {{total}} logged days were under your {{goal}} g net-carbs goal",
+      "vsLastWeek": "({{delta}} vs last week)",
+      "weight": "Weight {{first}} → {{last}} kg ({{delta}})",
+      "weightNoisy": "Day-to-day weight is noisy"
+    },
+    "slot": {
+      "all": "All meals"
+    },
+    "sparse": {
+      "body": "At {{days}} logged days the chart shows up here. Nothing is lost in the meantime, every day you log is already in your diary.",
+      "countNone": "none in this stretch",
+      "headline": "Trends need a few more days to mean anything, you’ve got {{logged}}."
+    },
+    "streak": {
+      "active_one": "{{count}} day in a row.",
+      "active_other": "{{count}} days in a row.",
+      "empty": "Use the app today to start a streak.",
+      "title": "Your streak"
+    },
+    "title": "Insights",
+    "weight": {
+      "caption": "The line is your smoothed trend; the dots are what the scale actually said.",
+      "chartEmpty": "Log your first weigh-in to see your trend.",
+      "chartLabel": "Weight trend over the last 13 weeks, in {{unit}}",
+      "deleteConfirm": "Delete",
+      "deleteDescription": "This removes the entry from your weight history. You can log it again anytime.",
+      "deleteLabel": "Delete weigh-in from {{date}}",
+      "deleteTitle": "Delete this weigh-in?",
+      "description": "Your smoothed trend against your target. One weigh-in a day is plenty.",
+      "empty": "No weigh-ins yet.",
+      "point": {
+        "raw": "on the scale",
+        "trend": "trend"
+      },
+      "pointCaptionIdle": "Move across the chart to read a day.",
+      "singleEntry": "One weigh-in so far, a trend needs a couple more.",
+      "stat": {
+        "atTarget": "At your target",
+        "change": "Last 13 weeks",
+        "latest": "Latest",
+        "latestOn": "Weighed {{date}}",
+        "noTarget": "No target set",
+        "setTarget": "Set a target weight",
+        "toTarget": "To target"
+      },
+      "target": "target {{value}} {{unit}}",
+      "title": "Weight",
+      "unitKilograms": "kilograms",
+      "unitPounds": "pounds"
+    },
+    "tabs": {
+      "goals": "Goals",
+      "meals": "Meals",
+      "nutrition": "Nutrition",
+      "overview": "Overview"
+    },
+    "split": {
+      "title": "Where your calories come from",
+      "note": "Worked out from protein, carbs and fat, so it can differ a little from your calorie total.",
+      "noteGrams": "Each share is that macro's weight in grams out of the three together.",
+      "titleGrams": "Your macros by weight",
+      "average": "Average",
+      "share": "{{macro}} {{percent}}%",
+      "row": "{{date}}: {{ratio}}",
+      "partial": "{{date}}: some macros are missing, so there is no split"
+    },
+    "meals": {
+      "averages": {
+        "title": "Average by meal",
+        "loggedDays": "Logged on {{days}} of {{total}} days"
+      },
+      "noMealSet": "No meal set",
+      "share": {
+        "title": "Meals across the day",
+        "descriptionCalories": "Each day’s calories, split by meal.",
+        "descriptionNetCarbs": "Each day’s net carbs, split by meal.",
+        "row": "{{date}}: {{ratio}}",
+        "segment": "{{meal}} {{percent}}%"
+      },
+      "snack": {
+        "title": "Snack share",
+        "description": "The weekly share of your calories that came from snacks.",
+        "sparse": "Keep logging. This needs two weeks of data to mean anything.",
+        "row": "{{date}}: {{percent}}% from snacks"
+      },
+      "usual": {
+        "empty": "Nothing logged at this meal yet in this range.",
+        "timesLogged_one": "Logged {{count}} time",
+        "timesLogged_other": "Logged {{count}} times"
+      }
+    },
+    "goals": {
+      "invite": "Set a daily goal and this tab shows how often you reach it.",
+      "honesty": "Measured against your current goals.",
+      "goalMax": "Your goal: up to {{goal}}",
+      "goalMin": "Your goal: at least {{goal}}",
+      "hitRate": "Met on {{met}} of {{rated}} days",
+      "noRatedDays": "No finished day to check against this goal yet.",
+      "unknownDays_one": "{{count}} day without enough detail is left out.",
+      "unknownDays_other": "{{count}} days without enough detail are left out.",
+      "distance": {
+        "under": "On average {{amount}} under your goal.",
+        "over": "On average {{amount}} over your goal.",
+        "at": "On average right at your goal."
+      },
+      "run": {
+        "current_one": "{{count}} day in a row, up to yesterday.",
+        "current_other": "{{count}} days in a row, up to yesterday.",
+        "best_one": "Longest run: {{count}} day.",
+        "best_other": "Longest run: {{count}} days.",
+        "none": "No run of met days yet."
+      },
+      "fasting": {
+        "title": "Fasts",
+        "description": "Fasts that ended in the last 13 weeks, each measured against its own target.",
+        "reached": "{{reached}} of {{finished}} reached their target"
+      }
+    },
+    "overview": {
+      "openInsights": "Open {{name}}",
+      "summary": {
+        "title": "Last {{days}} days",
+        "change": "{{change}} compared with the {{days}} days before"
+      }
+    }
+  },
+  "ui": {
+    "sidebar": {
+      "title": "侧边栏",
+      "description": "显示移动端侧边栏。",
+      "toggle": "切换侧边栏"
+    },
+    "sheet": {
+      "close": "关闭"
+    }
+  },
+  "welcome": {
+    "body": "This device has no diary on it yet. Start a new one, or sign in to your account.",
+    "haveAccount": "I already have an account",
+    "managed": {
+      "body": "Sign in to your account, or open the invite link you were sent.",
+      "bodyOpen": "Sign in to your account, or create one with your email address.",
+      "haveInvite": "I have an invite link",
+      "pasteTitle": "Paste your invite link",
+      "pasteLabel": "Invite link",
+      "pasteHint": "Paste the whole link, exactly as you received it.",
+      "pasteContinue": "Continue",
+      "pasteInvalid": "That does not look like an invite link. Paste the whole link, exactly as you received it.",
+      "signUp": "Create an account"
+    },
+    "returning": "This device was signed in to an account before.",
+    "signIn": "Sign in",
+    "signInAs": "Sign in as {{name}}",
+    "start": "Start",
+    "startFresh": "Start fresh",
+    "title": "Welcome to openplate"
+  },
+  "forgot": {
+    "title": "Forgot your password?",
+    "body": "Type your email address and we will send you a link to set a new one.",
+    "submit": "Send the link",
+    "sent": "If there is an account for that address, the link is on its way.",
+    "sentHint": "The link works for one hour. Check the spam folder if it does not arrive.",
+    "backToSignIn": "Back to sign in",
+    "noMail": "This server cannot send email. It cannot send you a reset link.",
+    "noMailHint": "Ask the person who runs this openplate for a reset link. They can make one in Administration, under People.",
+    "unreachable": "The server could not be reached. Check your connection and try again.",
+    "failed": "The request did not go through. Try again in a few minutes."
+  },
+  "reset": {
+    "title": "Set a new password",
+    "body": "Choose a new password. Your diary stays as it is.",
+    "newPasswordLabel": "New password",
+    "submit": "Set the password",
+    "working": "Setting your password",
+    "failed": "The password could not be set. Try the link again in a moment.",
+    "invalid": {
+      "title": "This link no longer works",
+      "body": "It may have been used already, or it may have run out. Ask for a new one.",
+      "otherApp": "This link belongs to another openplate. Open it there instead.",
+      "askAgain": "Send me a new link"
+    }
+  },
+  "account": {
+    "title": "Account",
+    "name": {
+      "label": "Your name",
+      "hint": "Optional. Shown to you, and to an administrator.",
+      "save": "Save",
+      "saved": "Saved.",
+      "failed": "The name could not be saved."
+    },
+    "allowance": {
+      "title": "Photo estimates",
+      "body": "{{used}} of {{limit}} used today.",
+      "none": "Photo estimates are not switched on for this account.",
+      "askAdmin": "Your administrator sets this.",
+      "today": "Photo estimates today: {{used}} of {{limit}}",
+      "thisWeek": "Photo estimates this week: {{used}} of {{limit}}",
+      "bodyWeek": "{{used}} of {{limit}} used this week.",
+      "limitWeek_one": "Up to {{count}} AI scan a week.",
+      "limitWeek_other": "Up to {{count}} AI scans a week.",
+      "resetsWeek": "Resets {{weekday}} at {{time}}.",
+      "resetsDay": "Resets at {{time}}.",
+      "trialScans": "{{left}} of {{granted}} free AI scans left.",
+      "trialDaysLeft_one": "{{count}} day left in your free trial",
+      "trialDaysLeft_other": "{{count}} days left in your free trial",
+      "expires": "Photo estimates for this account run until {{date}}.",
+      "expired": "Photo estimates for this account ended on {{date}}.",
+      "planLink": "See your plan"
+    },
+    "devices": {
+      "title": "Your devices",
+      "body": "Your diary is kept in step across every device you sign in on.",
+      "photosStayHere": "Photos stay on the device that took them. They are never copied to another device."
+    },
+    "operatorSees": {
+      "title": "What your administrator can see",
+      "intro": "An organization runs this instance for you. Whoever administers it can open your account and see all of this:",
+      "email": "Your email address.",
+      "displayName": "The name you chose, if you chose one.",
+      "createdAt": "The day your account was created.",
+      "lastSeenAt": "When you last signed in, or last had a photo read.",
+      "aiUsedToday": "How many photos were read for you today.",
+      "aiUsedThisWeek": "How many photos were read for you this week.",
+      "dailyAiLimit": "How many photos may be read for you, counted per day or per week.",
+      "role": "Whether you may administer this instance yourself.",
+      "suspendedAt": "Whether your account is suspended.",
+      "activity": "They can also see how many photos were read for you on each of the last {{days}} days. Older daily counts are deleted.",
+      "notTheDiary": "What you eat is not on these pages. Your diary is encrypted on this device before a copy leaves it. The operator keeps a backup key for password resets, and that key lets the operator read your diary.",
+      "allowanceExpiresAt": "The date your allowance ends.",
+      "invitesLeft": "How many invitations you have left.",
+      "trialScans": "How many free AI scans you were given, and how many are left.",
+      "label": "Any label an administrator gave your account, such as Beta supporter."
+    },
+    "password": {
+      "title": "Password",
+      "body": "Change the password you sign in with.",
+      "open": "Change password",
+      "currentLabel": "Current password",
+      "newLabel": "New password",
+      "submit": "Change password",
+      "done": "Password changed.",
+      "failed": "The password could not be changed."
+    },
+    "danger": {
+      "title": "Sign out and delete",
+      "body": "Signing out ends the session on this device only. Deleting the account ends it on every device."
+    },
+    "signOut": {
+      "cta": "Sign out",
+      "note": "Signs this device out of your account. Your diary stays on this device.",
+      "noteManaged": "Signs this device out of your account. Your diary stays in your account, and this device shows it again after you sign in."
+    },
+    "delete": {
+      "cta": "Delete account",
+      "confirmTitle": "Delete this account?",
+      "confirmBody": "The account for {{email}} and the copy of your diary on the server are deleted now and cannot be brought back. The diary on this device stays.",
+      "stays": "Some records can stay for a time, for example backups, copies of mails sent to you, and records the operator must keep by law.",
+      "staysWithNotice": "Some records can stay for a time, for example backups, copies of mails sent to you, and records the operator must keep by law. The <privacy>privacy notice</privacy> lists them.",
+      "subscription": "If you have a paid subscription, it ends now. There is no refund for the time left.",
+      "passwordLabel": "Your password",
+      "confirmCta": "Delete it",
+      "failed": "The account could not be deleted.",
+      "note": "Type your password to confirm. This cannot be undone."
+    },
+    "signedOut": {
+      "title": "You are signed out",
+      "body": "Sign in to see your account.",
+      "signIn": "Sign in"
+    },
+    "invites": {
+      "title": "Invite somebody",
+      "body": "Send an invitation by email. Whoever you invite gets their own account on this instance, with its own diary.",
+      "label": "Email address",
+      "left": "Invitations you have left: {{left}}",
+      "none": "You have used all of your invitations.",
+      "send": "Send invitation",
+      "sent": "If that address can be invited, the invitation is on its way. We answer the same way every time, so nobody can use this to find out who is already here.",
+      "failed": "The invitation could not be sent. Try again in a moment.",
+      "needsPlan": "Invitations open once you have a plan. A free trial cannot invite anybody.",
+      "needsPlanLink": "See plans"
+    }
+  },
+  "admin": {
+    "title": "Administration",
+    "subtitle": "Invite people, set how many photos they may read a day, and look after their accounts.",
+    "notAdmin": {
+      "title": "You do not run this instance",
+      "body": "This page belongs to the people who do. Ask one of them if you need something changed about your account.",
+      "back": "Back to settings"
+    },
+    "stats": {
+      "people": "People",
+      "admins": "Administrators",
+      "pending": "Open invitations",
+      "photosToday": "Photos read today"
+    },
+    "aiBudget": {
+      "title": "AI budget",
+      "body": "What the provider key has left, and how much of today's AI capacity is used.",
+      "keyHeading": "Provider key",
+      "capacityHeading": "Today's capacity",
+      "left": "{{remaining}} left of {{limit}}",
+      "noLimit": "No spending limit",
+      "resetDaily": "Resets every day",
+      "resetWeekly": "Resets every week",
+      "resetMonthly": "Resets every month",
+      "resetNever": "Never resets",
+      "spent": "Spent today {{today}}, this month {{month}}",
+      "failed": "Could not read the AI budget.",
+      "noAi": "This instance offers no AI.",
+      "unavailable": "The provider did not answer. Try again in a minute.",
+      "paid": "Paid",
+      "trial": "Trials",
+      "units": "{{used}} of {{limit}} units",
+      "unitsNoLimit": "{{used}} units, no limit"
+    },
+    "people": {
+      "title": "People",
+      "empty": "Nobody has an account here yet.",
+      "loading": "Loading",
+      "failed": "The list could not be loaded.",
+      "retry": "Try again"
+    },
+    "columns": {
+      "person": "Person",
+      "role": "Role",
+      "allowance": "Photos per day",
+      "usedToday": "Used today",
+      "trialScans": "Free AI scans",
+      "standing": "Standing",
+      "lastSeen": "Last sign-in",
+      "recentDays": "Last {{days}} days",
+      "photosRead": "Photos read",
+      "joined": "Joined",
+      "actions": "Actions"
+    },
+    "usage": "{{used}} of {{limit}}",
+    "usageWeek": "{{used}} of {{limit}} this week",
+    "usageNone": "No photos",
+    "trialScansUsed": "{{used}} of {{granted}} used",
+    "lastSeen": {
+      "never": "Never signed in",
+      "neverShort": "Never"
+    },
+    "person": {
+      "back": "Back to the list",
+      "activityTitle": "Photos read per day",
+      "activityWindow": "The last {{days}} days, {{from}} to {{to}}.",
+      "activityTotal": "Photos read in this window: {{photos}}",
+      "activityQuiet": "Nothing has been read in this window.",
+      "activityLegend": "One square is one day. An empty square is a day with nothing read. Days before this window are not kept.",
+      "day": "{{day}}: {{photos}}",
+      "activityLoading": "Loading",
+      "activityFailed": "The daily counts could not be loaded.",
+      "activityRetry": "Try again",
+      "noDiary": "This is everything kept here about how this person uses the instance. Their diary is encrypted on their own device and cannot be read here.",
+      "selfNote": "This is your own account. Suspending and deleting it are not offered here, so that the last person who can administer this instance cannot lock themselves out.",
+      "notFound": "There is nobody at this address."
+    },
+    "role": {
+      "label": "Role",
+      "admin": "Administrator",
+      "standard": "Standard"
+    },
+    "standing": {
+      "active": "Active",
+      "suspended": "Suspended"
+    },
+    "you": "You",
+    "noName": "No name",
+    "edit": {
+      "open": "Change",
+      "save": "Save",
+      "cancel": "Cancel",
+      "allowanceLabel": "Photos per day",
+      "allowanceLabelWeek": "Photos per week",
+      "allowanceHint": "Applies while a paid plan or free AI scans run. Setting this to 0 turns those off. Daily free photos stay.",
+      "freeAllowanceLabel": "Free photos per day",
+      "freeAllowanceHint": "These stay when no paid plan runs, and they never end. 0 takes them away.",
+      "trialScansLabel": "Free AI scans",
+      "trialScansHint": "How many free AI scans this person is given. Scans already used stay used.",
+      "labelLabel": "Label",
+      "labelHint": "A short note that only administrators see, such as Beta supporter. At most {{max}} characters. Leave empty to remove it.",
+      "saved": "Saved.",
+      "failed": "That change did not go through."
+    },
+    "suspend": {
+      "cta": "Suspend",
+      "confirmTitle": "Suspend {{email}}?",
+      "confirmBody": "They are signed out on every device and cannot sign in again until you bring them back. Their diary is kept.",
+      "confirmCta": "Suspend"
+    },
+    "reactivate": {
+      "cta": "Bring back"
+    },
+    "resetMail": {
+      "cta": "Send a reset link",
+      "sent": "Reset link sent to {{email}}.",
+      "noMail": "This instance sends no mail, so pass the link to {{email}} yourself.",
+      "failed": "The reset link could not be sent."
+    },
+    "delete": {
+      "cta": "Delete",
+      "confirmTitle": "Delete {{email}}?",
+      "confirmBody": "The account and everything stored here for it are removed. This cannot be undone.",
+      "typeLabel": "Type the address to confirm",
+      "confirmCta": "Delete for good",
+      "failed": "The account could not be deleted."
+    },
+    "invites": {
+      "empty": "No invitation is waiting.",
+      "emptyFor": {
+        "expired": "No invitation has expired.",
+        "revoked": "No invitation has been revoked.",
+        "redeemed": "Nobody has accepted an invitation yet.",
+        "all": "No invitation has been sent yet."
+      },
+      "resend": "Send again",
+      "resent": "A new invitation went to {{email}}.",
+      "revoke": "Withdraw",
+      "revokeConfirmTitle": "Withdraw the invitation for {{email}}?",
+      "revokeConfirmBody": "Their link stops working. You can invite them again whenever you like.",
+      "revokeConfirmCta": "Withdraw",
+      "failed": "That did not go through.",
+      "loadFailed": "The invitations could not be loaded.",
+      "statusLabel": "Status",
+      "status": {
+        "pending": "Pending",
+        "expired": "Expired",
+        "revoked": "Revoked",
+        "redeemed": "Accepted",
+        "all": "All"
+      },
+      "result_one": "{{count}} invitation, newest first",
+      "result_other": "{{count}} invitations, newest first",
+      "sentToday": "Sent today",
+      "sentYesterday": "Sent yesterday",
+      "sentDaysAgo": "Sent {{days}} days ago",
+      "sentOn": "Sent {{date}}",
+      "perDay_one": "{{count}} photo a day",
+      "perDay_other": "{{count}} photos a day",
+      "expiresIn_one": "Expires in {{count}} day",
+      "expiresIn_other": "Expires in {{count}} days",
+      "expiresToday": "Expires today",
+      "expiredOn": "Expired {{date}}",
+      "addressErased": "Address removed"
+    },
+    "invite": {
+      "cta": "Invite someone",
+      "title": "Invite someone",
+      "body": "They get a mail with a link. It asks for a password and puts them straight into the app.",
+      "bodyNoMail": "This instance sends no mail, so you get the link to pass on. It asks for a password and puts them straight into the app.",
+      "bodyUnknown": "They get a link, by mail if this instance sends mail, or from you if it does not. It asks for a password and puts them straight into the app.",
+      "emailLabel": "Email address",
+      "emailRequired": "An email address is needed.",
+      "nameLabel": "Name",
+      "nameHint": "Optional. Shown to them, and to you in the list.",
+      "grantLabel": "What the account gets",
+      "grantTrial_one": "Free trial ({{count}} scan)",
+      "grantTrial_other": "Free trial ({{count}} scans)",
+      "grantStanding": "Standing allowance",
+      "allowanceLabel": "Photos per day",
+      "allowanceHint": "How many plate photos they may have read each day. 0 turns it off.",
+      "expiryLabel": "The link stays valid for",
+      "expiryHint": "In days. 30 at most.",
+      "submit": "Send the invitation",
+      "sending": "Sending",
+      "sentTitle": "Invitation sent to {{email}}",
+      "sentBody": "They can set a password and start straight away.",
+      "linkTitle": "Invitation ready for {{email}}",
+      "linkBody": "This instance sends no mail, so pass the link to them yourself. Anyone who has it can open the account, so send it the way you would send a password.",
+      "linkCopy": "Copy the link",
+      "linkCopied": "Copied",
+      "again": "Invite somebody else",
+      "failed": "The invitation could not be created.",
+      "exists": "{{email}} already has an account here.",
+      "back": "Back to the list"
+    },
+    "link": {
+      "otherAddress": "This link opens {{origin}}, not the address you are using now. It may not open for them. Set PUBLIC_APP_URL and PUBLIC_SYNC_URL on the server to the addresses your family uses.",
+      "syncAddress": "This link opens the right page, but points the app to the server at {{server}}. Their device cannot reach it. Set PUBLIC_SYNC_URL on the server to the https address your family uses."
+    },
+    "settings": {
+      "title": "Reference values",
+      "body": "Choose which reference values this instance shows for vitamins, minerals, and the protein reference. This choice applies to all users on this instance, in every language.",
+      "basisLegend": "Published by",
+      "basis": {
+        "dge": "German Nutrition Society (DGE)",
+        "efsa": "European Food Safety Authority (EFSA)",
+        "us": "US National Academies (NASEM)"
+      },
+      "reloadNotice": "Anyone with the app already open keeps seeing the old values until they reload the page, and that includes you. Each device reads this setting once when it opens a tab.",
+      "submit": "Save",
+      "saving": "Saving",
+      "saved": "Saved. Reload the page to see the new values.",
+      "failed": "That change did not go through.",
+      "invalid": "Pick one of the three.",
+      "unavailable": "This server publishes no reference values setting, so there is nothing to change here."
+    },
+    "tabs": {
+      "label": "Console sections",
+      "people": "People",
+      "invitations": "Invitations",
+      "activity": "Activity",
+      "feedback": "Reports",
+      "settings": "Settings"
+    },
+    "filter": {
+      "searchLabel": "Search",
+      "searchPlaceholder": "Name, address or label",
+      "viewLabel": "View",
+      "views": {
+        "all": "All",
+        "new": "New this week",
+        "seen": "Seen this week",
+        "quiet": "Gone quiet",
+        "never": "Never signed in",
+        "suspended": "Suspended",
+        "administrators": "Administrators"
+      },
+      "labelLabel": "Label",
+      "labelAny": "Any label",
+      "labelNone": "No label",
+      "labelPart": "label \"{{label}}\"",
+      "labelPartNone": "no label",
+      "sortLabel": "Sort",
+      "sorts": {
+        "newest": "Newest first",
+        "oldest": "Oldest first",
+        "seen": "Last seen",
+        "usage": "Most scans today",
+        "name": "Name, A to Z"
+      },
+      "result": "{{shown}} of {{total}} people",
+      "clear": "Clear filters",
+      "noneQuery": "Nobody here matches \"{{query}}\".",
+      "noneGroup": "Nobody here is in \"{{group}}\".",
+      "noneBoth": "Nobody in \"{{group}}\" matches \"{{query}}\".",
+      "noneLabel": "Nobody here has the label \"{{label}}\".",
+      "noneNoLabel": "Everybody here has a label.",
+      "noneSeveral": "Nobody here matches {{filters}}."
+    },
+    "activity": {
+      "title": "Who is still using it",
+      "body": "One line per person, most recently here first.",
+      "windowLabel": "Window",
+      "windowDays": "{{days}} days",
+      "failed": "The daily counts could not be loaded. The people are still listed."
+    },
+    "feedback": {
+      "title": "Reported estimates",
+      "body": "What people sent in when a measurement looked wrong. Each report deletes itself {{days}} days after it arrives.",
+      "empty": "Nothing has been reported.",
+      "loading": "Loading",
+      "failed": "The reports could not be loaded.",
+      "retry": "Try again",
+      "reportTitle": "Report {{id}}",
+      "person": "Account {{id}}",
+      "reportedAt": "Reported {{date}}",
+      "deletesAt": "Deletes itself on {{date}}",
+      "hasPhoto": "With a photo",
+      "noPhoto": "No photo, typed meal",
+      "photoAlt": "The photo sent with report {{id}}",
+      "photoLoading": "Loading the photo",
+      "photoGone": "The photo has already been deleted.",
+      "photoFailed": "The photo could not be loaded.",
+      "back": "Back to the reports",
+      "notFound": "There is nothing at this address.",
+      "noName": "This entry had no name.",
+      "grams": "{{value}} g",
+      "calories": "{{value}} kcal",
+      "figureNone": "None given",
+      "aiEstimated": "Estimated by the model",
+      "notAiEstimated": "Not estimated by the model",
+      "source": "Entered from {{source}}",
+      "consentTitle": "What was agreed to",
+      "consentAgreed": "Agreed on {{date}}",
+      "consentWording": "Wording {{version}}",
+      "deleteCta": "Delete now",
+      "deleteConfirmTitle": "Delete report {{id}}?",
+      "deleteConfirmBody": "The figures and the photo go now, rather than when the window runs out. This cannot be undone.",
+      "deleteConfirmCta": "Delete for good",
+      "deleteFailed": "The report could not be deleted."
+    },
+    "badge": {
+      "new": "New"
+    },
+    "dayAge": {
+      "today": "Today",
+      "yesterday": "Yesterday",
+      "daysAgo": "{{days}} days ago"
+    },
+    "bands": {
+      "week": "This week",
+      "month": "This month",
+      "earlier": "Earlier"
+    },
+    "activityMail": {
+      "title": "Reminder emails",
+      "stats": {
+        "optedIn_one": "{{count}} person asked for reminders.",
+        "optedIn_other": "{{count}} people asked for reminders.",
+        "kind": "Sent: {{sent}}, came back: {{cameBack}}"
+      },
+      "firstScan": {
+        "title": "First photo reminder",
+        "hint": "Sent once, a set number of days after sign-up, to people who have not tried a plate photo."
+      },
+      "quiet": {
+        "title": "Away reminder",
+        "hint": "Sent once each time someone has not opened the app for a set number of days."
+      },
+      "daysLabel": "Days",
+      "daysRange": "Enter a whole number from {{min}} to {{max}}.",
+      "test": {
+        "button": "Send a test to me",
+        "sending": "Sending the test.",
+        "sent": "Test sent. Check your inbox.",
+        "throttled": "Too many tests just now. Try again in a few minutes.",
+        "failed": "The test did not go out."
+      },
+      "save": "Save",
+      "saving": "Saving",
+      "saved": "Saved.",
+      "failed": "That change did not go through."
+    }
+  },
+  "aiIntake": {
+    "noAllowance": "这个账号没有开启 AI 记录。请你的管理员开启它。没有它，搜索食物数据库也能用。",
+    "allowanceEnded": "这个账号的 AI 记录已于 {{date}} 结束。搜索食物数据库仍然可用。",
+    "notSwitchedOn": "这个账号没有开启 AI 记录。搜索食物数据库不需要它们也能用。",
+    "plansEnded": "你的试用已于 {{date}} 结束。选一个套餐以继续使用 AI 记录。搜索食物数据库仍然可用。",
+    "plansNotSwitchedOn": "这个账号还没有开启 AI 记录。选一个套餐来开启它们。搜索食物数据库不需要它们也能用。",
+    "plansLink": "查看套餐"
+  },
+  "intakeUnsupported": {
+    "title": "这个 AI 服务器做不到这一点",
+    "pantry": "你连接的 AI 服务器不读取食品柜，无论是照片还是文字。",
+    "recipes": "你连接的 AI 服务器不推荐食谱。",
+    "choose": "换一个服务商"
+  },
+  "plan": {
+    "title": "Your plan",
+    "loading": "Reading your plan.",
+    "unknown": "Your plan has not been read yet.",
+    "signedOut": "Sign in to see your plan.",
+    "absent": "There are no plans on this instance.",
+    "failed": "Your plan could not be read. Try again in a moment.",
+    "actionFailed": "That could not be opened. Try again in a moment.",
+    "status": {
+      "none": "You are on the free part of openplate.",
+      "trialing": "Your trial is running.",
+      "active": "Your plan is paid and running.",
+      "pastDue": "Your last payment did not go through.",
+      "canceled": "Your plan has ended.",
+      "paidUntil": "Your plan is paid until {{date}} and does not renew.",
+      "doesNotRenew": "Your plan is paid and does not renew."
+    },
+    "renewsOn": "It renews on {{date}} until you cancel.",
+    "endsOn": "You cancelled. Your access runs to {{date}} and then stops.",
+    "vatNote": "Prices include German VAT.",
+    "start": "Start a plan",
+    "manage": "Manage your plan",
+    "returned": {
+      "success": "Thank you. Your payment went through. It can take a moment to show here.",
+      "cancelled": "You closed the payment page. Nothing was charged."
+    },
+    "choice": {
+      "legend": "Pick a plan",
+      "interval": {
+        "month": "Monthly",
+        "year": "Yearly"
+      },
+      "pricePerMonth": "{{price}} a month",
+      "pricePerYear": "{{price}} a year",
+      "monthlyEquivalent": "Works out at {{price}} a month.",
+      "saving": "{{saving}} less than twelve monthly payments.",
+      "pickFirst": "Pick a plan to go on."
+    },
+    "card": {
+      "name": {
+        "month": "Monthly plan",
+        "year": "Yearly plan"
+      },
+      "yearThenMonthly": "Your paid year runs to {{date}}. After that the plan continues monthly, and you can cancel it every month.",
+      "orderYearly": "Order the yearly plan",
+      "switchBooked": "Your yearly plan starts on {{date}}."
+    },
+    "pending": {
+      "line": "Switches to {{tier}} on {{date}}.",
+      "keep": "Keep {{tier}}",
+      "keepFailed": "The change could not be cancelled. Try again in a moment."
+    },
+    "order": {
+      "confirmFirst": "Tick both boxes to order.",
+      "failed": "The order did not go through. Try again.",
+      "stale": "This page changed. Read it again and tick both boxes.",
+      "alreadySubscribed": "Your account already has a plan, or a change to it is booked.",
+      "unavailable": "The order page could not be loaded. Try again later.",
+      "withdrawalLink": "Withdrawal instruction and form",
+      "privacyLink": "Read the privacy notice",
+      "whatHappensLabel": "What happens to your data",
+      "moveRefused": "This change is not possible right now. Your plan has not changed.",
+      "paymentFailed": "Your card was declined. Your plan has not changed.",
+      "planUnavailable": "That plan is not on sale any more. The page shows the plans on sale now."
+    },
+    "countdown": {
+      "daysLeft_one": "{{count}} day of AI scans left in your trial.",
+      "daysLeft_other": "{{count}} days of AI scans left in your trial.",
+      "lastDay": "Your trial's AI scans end today.",
+      "scansLeft_one": "{{count}} free AI scan left.",
+      "scansLeft_other": "{{count}} free AI scans left.",
+      "action": "See plans",
+      "scansUsed": "Free AI scans used."
+    },
+    "offer": {
+      "from": "Plans from {{price}} a month."
+    },
+    "recap": {
+      "meals_one": "In your trial you logged {{count}} meal with AI.",
+      "meals_other": "In your trial you logged {{count}} meals with AI.",
+      "mealsSoFar_one": "You logged {{count}} meal with AI so far.",
+      "mealsSoFar_other": "You logged {{count}} meals with AI so far."
+    },
+    "selfHost": {
+      "title": "Run openplate yourself",
+      "price": "Free",
+      "body": "Every feature, on a server you run. Nothing to order here.",
+      "link": "How to self-host"
+    },
+    "tiers": {
+      "legend": "What each plan includes",
+      "dailyLimit_one": "{{count}} AI scan a day",
+      "dailyLimit_other": "{{count}} AI scans a day",
+      "weeklyLimit_one": "{{count}} AI scan a week",
+      "weeklyLimit_other": "{{count}} AI scans a week",
+      "noScans": "No AI scans",
+      "pricePerMonth": "{{price}} a month",
+      "pricePerYear": "{{price}} a year",
+      "current": "Your plan",
+      "switchTo": "Switch to {{name}}",
+      "switchYearly": "Pay yearly instead",
+      "recommended": "Recommended",
+      "multiple": "{{multiple}}x the free scans",
+      "saving": "Save {{percent}}% over 12 monthly payments",
+      "choose": "Choose {{name}}",
+      "chosen": "{{name}} chosen",
+      "scanFigure": {
+        "week_one": "AI scan a week",
+        "week_other": "AI scans a week",
+        "day_one": "AI scan a day",
+        "day_other": "AI scans a day"
+      }
+    },
+    "hero": {
+      "heading": {
+        "trial": "Keep logging your meals with AI",
+        "free": "Log more of your meals with AI",
+        "choose": "Choose the plan that fits you"
+      },
+      "body": {
+        "trial": "Your free AI scans are still here. Choose a plan now, or use them first and decide later.",
+        "free": "Each plan gives you more AI scans.",
+        "choose": "Each plan gives you more AI scans."
+      }
+    },
+    "meter": {
+      "scans_one": "{{used}} of {{count}} free AI scan used",
+      "scans_other": "{{used}} of {{count}} free AI scans used",
+      "week_one": "{{used}} of {{count}} AI scan used this week",
+      "week_other": "{{used}} of {{count}} AI scans used this week",
+      "day_one": "{{used}} of {{count}} AI scan used today",
+      "day_other": "{{used}} of {{count}} AI scans used today"
+    },
+    "limitRibbon": {
+      "usedWeek_one": "You have used your {{count}} AI scan this week.",
+      "usedWeek_other": "You have used all {{count}} AI scans this week.",
+      "usedDay_one": "You have used your {{count}} AI scan today.",
+      "usedDay_other": "You have used all {{count}} AI scans today."
+    },
+    "move": {
+      "effectNow": "This change takes effect now. The price is settled pro rata against what you already paid.",
+      "effectPeriodEnd": "This change takes effect at the end of your paid period. You keep your current plan until then.",
+      "doneNow": "Your plan has changed. The price is settled pro rata.",
+      "donePeriodEnd": "Your plan changes on {{date}}. You keep your current plan until then."
+    }
+  },
+  "featureGate": {
+    "names": {
+      "fasting": "fasting timer",
+      "pantry": "pantry scan",
+      "voice": "voice entry",
+      "chat": "chat entry"
+    },
+    "closed": {
+      "title": "Not in your plan: {{feature}}",
+      "titleGeneric": "Not in your plan",
+      "body": "What you already recorded stays here. You can still read it and export it.",
+      "plans": "See plans"
+    }
+  },
+  "usual": {
+    "title": {
+      "breakfast": "你平时的早餐",
+      "lunch": "你平时的午餐",
+      "dinner": "你平时的晚餐",
+      "snack": "你平时的加餐"
+    },
+    "itemCount_one": "{{count}} 种食物",
+    "itemCount_other": "{{count}} 种食物",
+    "confirm": {
+      "description": "确认份量，然后添加到你的日记。",
+      "portionLabel": "份量",
+      "percent": "{{percent}}%",
+      "decrease": "减少份量",
+      "increase": "增加份量",
+      "cancel": "取消",
+      "add": "添加"
+    },
+    "toast": {
+      "logged_one": "已记录 {{name}}。",
+      "logged_other": "已记录 {{name}}，{{count}} 种食物。"
+    }
+  },
+  "pantry": {
+    "title": "Pantry",
+    "lead": "What you have at home. Photograph a shelf, or write the list.",
+    "leadPhoto": "What you have at home. Photograph a shelf.",
+    "leadWords": "What you have at home. Write the list.",
+    "leadClosed": "What you have at home. Keep the list by hand.",
+    "empty": "Nothing here yet. Photograph your fridge, or write what you have.",
+    "emptyPhoto": "Nothing here yet. Photograph your fridge.",
+    "emptyWords": "Nothing here yet. Write what you have.",
+    "composerLabel": "What do you have?",
+    "reading": "Reading your items...",
+    "door": {
+      "title": "What is in the fridge?",
+      "line": "Photograph a shelf and keep the list on this device."
+    },
+    "units": {
+      "g": "g",
+      "ml": "ml",
+      "piece": "pieces",
+      "pack": "packs"
+    },
+    "review": {
+      "title": "Check the list",
+      "lead": "Correct anything that is wrong, then save it.",
+      "nameLabel": "Item",
+      "amountLabel": "Amount",
+      "unitLabel": "Unit",
+      "unitNone": "No amount",
+      "removeAria": "Remove {{name}}",
+      "addLine": "Add an item",
+      "confirm": "Save this list",
+      "discard": "Discard",
+      "saveList": "Save the list",
+      "saving": "Saving..."
+    },
+    "recipes": {
+      "link": "Suggest a meal"
+    },
+    "errors": {
+      "title": "That did not work",
+      "failed": "We could not read that. Try again in a moment.",
+      "nothingFound": "No food found in that picture. Take a closer shot, or write the list.",
+      "saveFailed": "We could not save your list. It is still on this screen, so try again."
+    }
+  },
+  "recipes": {
+    "title": "Recipes",
+    "lead": "Meals you can cook from your pantry, sized to what is left in your day.",
+    "slotLabel": "Meal",
+    "asking": "Checking what fits...",
+    "prepMinutes": "{{minutes}} min",
+    "ingredients": "Ingredients",
+    "notInPantry": "not in your pantry",
+    "steps": "Steps",
+    "logging": "Saving...",
+    "servingWeight": "About {{grams}} g",
+    "servingsEaten": {
+      "label": "Servings eaten",
+      "decrease": "Reduce servings",
+      "increase": "Add servings",
+      "logOne": "Log {{count}} serving",
+      "logOf": "Log {{count}} of {{servings}} servings"
+    },
+    "macros": {
+      "kcal": "Calories",
+      "protein": "Protein",
+      "netCarbs": "Net carbs",
+      "fiber": "Fibre",
+      "fat": "Fat",
+      "ofLeft": "of {{left}} left"
+    },
+    "errors": {
+      "title": "That did not work",
+      "failed": "We could not build a meal. Try again in a moment.",
+      "noModel": "This instance has no AI model right now, so no meal can be built. Try again later.",
+      "logFailed": "We could not log that. Try again in a moment."
+    }
+  },
+  "awards": {
+    "title": "Your record",
+    "description": "What you have done with the app so far. Nothing here is a score.",
+    "earnedOn": "Earned {{date}}",
+    "notYet": "Not yet",
+    "empty": "Use the app for a day and the first of these arrives.",
+    "section": {
+      "explorer": "Things you have tried",
+      "streak": "Days in a row",
+      "onplan": "Days under your carb goal"
+    },
+    "hide": "Hide streaks and awards",
+    "hideDescription": "The app keeps the record either way, it just stops showing it.",
+    "note": "{{title}}, that one is yours now.",
+    "explorer": {
+      "log": {
+        "food": {
+          "title": "First food",
+          "note": "You logged your first food."
+        },
+        "scan": {
+          "title": "First plate",
+          "note": "You had a plate identified from a photo."
+        }
+      },
+      "fast": {
+        "run": {
+          "title": "First fast",
+          "note": "You ran a fast with the timer."
+        }
+      },
+      "weight": {
+        "log": {
+          "title": "First weigh-in",
+          "note": "You recorded a weight."
+        }
+      },
+      "meal": {
+        "repeat": {
+          "title": "Second helping",
+          "note": "You logged a meal again without typing it out."
+        }
+      },
+      "pantry": {
+        "edit": {
+          "title": "Stocked pantry",
+          "note": "You put something in the pantry."
+        }
+      },
+      "backup": {
+        "export": {
+          "title": "Backed up",
+          "note": "You saved a copy of your diary to your device."
+        }
+      }
+    },
+    "streak": {
+      "active": {
+        "3": {
+          "title": "Three days",
+          "note": "Three days in a row with the app."
+        },
+        "7": {
+          "title": "A week",
+          "note": "Seven days in a row."
+        },
+        "14": {
+          "title": "A fortnight",
+          "note": "Fourteen days in a row."
+        },
+        "30": {
+          "title": "A month",
+          "note": "Thirty days in a row."
+        },
+        "100": {
+          "title": "A hundred days",
+          "note": "A hundred days in a row."
+        }
+      }
+    },
+    "onplan": {
+      "7": {
+        "title": "A week under",
+        "note": "Seven days running at or under your carb goal."
+      },
+      "14": {
+        "title": "A fortnight under",
+        "note": "Fourteen days running at or under your carb goal."
+      },
+      "30": {
+        "title": "A month under",
+        "note": "Thirty days running at or under your carb goal."
+      },
+      "100": {
+        "title": "Hundred days under",
+        "note": "A hundred days running at or under your carb goal."
+      }
+    }
+  },
+  "paywall": {
+    "heading": {
+      "scansUsed_one": "Your {{count}} free AI scan is used up",
+      "scansUsed_other": "Your {{count}} free AI scans are used up",
+      "daysOver_one": "Your {{count}} free day is over",
+      "daysOver_other": "Your {{count}} free days are over",
+      "choose": "Choose a plan to keep using openplate",
+      "lapsed": "Your plan has ended"
+    },
+    "body": "Pick a plan to open your diary again. Everything you logged is still here.",
+    "data": "Your data stays yours. You can <exportLink>export your diary</exportLink> or <deleteLink>delete your account</deleteLink> at any time, with or without a plan.",
+    "freeScansFirst": "Use your free AI scans first",
+    "returned": {
+      "active": "Your plan is active.",
+      "openDiary": "Open your diary",
+      "setUp": "Set up your diary",
+      "slow": "Your payment went through. It can take a minute to show here.",
+      "checkAgain": "Check again"
+    }
+  },
+  "whatsNew": {
+    "title": "What's new",
+    "card": {
+      "title": "What's new in {{version}}",
+      "more_one": "And {{count}} more change.",
+      "more_other": "And {{count}} more changes.",
+      "open": "See what's new",
+      "dismiss": "Dismiss"
+    },
+    "groups": {
+      "added": "Added",
+      "changed": "Changed",
+      "fixed": "Fixed"
+    },
+    "new": "New",
+    "allReleases": "All releases on GitHub"
+  },
+  "mainGoal": {
+    "option": {
+      "calories": "热量",
+      "netCarbs": "净碳水",
+      "protein": "蛋白质"
+    }
+  },
+  "content": {
+    "lastUpdated": "Last updated: {{date}}"
+  },
+  "declarations": {
+    "cancel": {
+      "terminationTypeLabel": "Type of cancellation",
+      "terminationTypeOrdentlich": "Ordinary cancellation",
+      "terminationTypeAusserordentlich": "Extraordinary cancellation",
+      "reasonLabel": "Reason for the extraordinary cancellation",
+      "nameLabel": "Name",
+      "emailLabel": "Email address",
+      "contractReferenceLabel": "Customer number or contract (optional)",
+      "timingLabel": "When the cancellation should take effect",
+      "timingEarliest": "At the earliest possible date",
+      "timingOnDate": "On a specific date",
+      "requestedDateLabel": "Requested date (optional)",
+      "submit": "jetzt kündigen",
+      "subtitle": "Cancel a contract"
+    },
+    "withdraw": {
+      "nameLabel": "Name",
+      "emailLabel": "Email address",
+      "contractReferenceLabel": "Customer number or contract (optional)",
+      "requestedDateLabel": "Date the contract was made (optional)",
+      "submit": "Widerruf bestätigen",
+      "subtitle": "Withdraw from a contract"
+    },
+    "confirmed": {
+      "receiptIdLabel": "Receipt no.: {{receiptId}}",
+      "kindCancel": "Type: Cancellation",
+      "kindWithdraw": "Type: Withdrawal",
+      "addressLabel": "Sent to: {{email}}",
+      "receivedAtLabel": "Received at: {{instant}}",
+      "print": "Print confirmation"
+    },
+    "errors": {
+      "nameRequired": "Enter your name.",
+      "emailInvalid": "That does not look like an email address.",
+      "reasonRequired": "Name the reason for the extraordinary cancellation.",
+      "invalid": "One of the fields could not be processed. Check your entries and try again.",
+      "rateLimited": "Too many requests. Try again in a few minutes."
+    }
+  },
+  "secureContext": {
+    "title": "Accounts need a secure connection",
+    "body": "This page loaded over plain HTTP. Your browser turned off the encryption accounts need. Open openplate at an https:// address, or at localhost on the computer that runs it.",
+    "guide": "How to set up HTTPS"
+  },
+  "healthConsent": {
+    "title": "Your consent",
+    "checkbox": "I agree that openplate processes my health data, such as what I eat, my weight and my fasting times, to run my account and sync my diary. A photo or text I send for analysis goes through this server to the AI service it uses. On app.openplate.de that is OpenRouter in the USA, which passes it to Google. The operator of this server holds a recovery key and can read my diary. The <privacy>privacy notice</privacy> explains how. I can withdraw my consent at any time by deleting my account.",
+    "requiredToCreate": "Please tick the box to create your account.",
+    "requiredToContinue": "Please tick the box to continue.",
+    "heading": "One more step: your consent",
+    "body": "Your diary holds health data. We need your explicit consent to keep an encrypted copy of it on our server, as the privacy notice explains.",
+    "agree": "Agree and continue",
+    "saving": "Saving…",
+    "failed": "Your consent was not saved. Check your connection and try again.",
+    "exportDiary": "Export my diary",
+    "deleteAccount": "Delete my account"
+  },
+  "moved": {
+    "title": "openplate moved",
+    "body": "openplate is now at {{host}}. Your account and your diary moved with you. Sign in with the same email address and password.",
+    "signIn": "Sign in at {{host}}",
+    "homeScreen": "If you added openplate to your home screen, remove this icon and add {{host}} instead.",
+    "iphone": "iPhone (Safari): tap Share, then Add to Home Screen.",
+    "android": "Android (Chrome): open the menu, then tap Install app or Add to Home screen."
+  },
+  "activityMail": {
+    "signup": {
+      "label": "Email me a reminder if I don't use openplate for a while",
+      "hint": "Two kinds at most: one if you haven't tried a plate photo, one if you've been away. You can turn them off anytime."
+    },
+    "settings": {
+      "title": "Reminder emails",
+      "description": "A short email if you haven't tried a plate photo, or if you've been away for a while.",
+      "toast": {
+        "on": "Reminder emails are on.",
+        "off": "Reminder emails are off.",
+        "failed": "That change did not save. Try again."
+      }
+    }
+  }
+}

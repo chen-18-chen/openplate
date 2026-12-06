@@ -33,7 +33,7 @@ export const LANGUAGE_STORAGE_KEY = 'openplate-language';
  * with `satisfies`, so a seventh entry here is a typecheck failure in each place that names a
  * language until it has been given one.
  */
-export const SUPPORTED_LANGUAGES = ['en', 'de', 'fr', 'it', 'es', 'tr'] as const;
+export const SUPPORTED_LANGUAGES = ['en', 'de', 'fr', 'it', 'es', 'tr', 'zh'] as const;
 
 export type LanguageCode = (typeof SUPPORTED_LANGUAGES)[number];
 
@@ -57,6 +57,7 @@ export const LANGUAGE_LABELS = {
   it: 'Italiano',
   es: 'Español',
   tr: 'Türkçe',
+  zh: '中文',
 } satisfies Record<LanguageCode, string>;
 
 /**

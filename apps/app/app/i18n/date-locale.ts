@@ -37,6 +37,7 @@ const DATE_LABEL_LOCALES = {
   it: 'it-IT',
   es: 'es-ES',
   tr: 'tr-TR',
+  zh: 'zh-CN',
 } satisfies Record<LanguageCode, string>;
 
 /** Tag used for wall-clock times — see the module doc for why English is `en-US`. */
@@ -47,6 +48,7 @@ const CLOCK_LOCALES = {
   it: 'it-IT',
   es: 'es-ES',
   tr: 'tr-TR',
+  zh: 'zh-CN',
 } satisfies Record<LanguageCode, string>;
 
 /** Tag used for plain numbers (thousands separators): `1,467` in English, `1.467` in German. */
@@ -57,6 +59,7 @@ const NUMBER_LOCALES = {
   it: 'it-IT',
   es: 'es-ES',
   tr: 'tr-TR',
+  zh: 'zh-CN',
 } satisfies Record<LanguageCode, string>;
 
 /**
@@ -72,6 +75,7 @@ const OPEN_GRAPH_LOCALES = {
   it: 'it_IT',
   es: 'es_ES',
   tr: 'tr_TR',
+  zh: 'zh_CN',
 } satisfies Record<LanguageCode, string>;
 
 /**

@@ -93,6 +93,9 @@ const PROJECT_SITE_PREFIXES = {
   it: '/it',
   es: '/es',
   tr: '/tr',
+  // The site has no Chinese section yet, so a Chinese reader lands on the
+  // English site rather than on a prefix that names no page at all.
+  zh: '/en',
 } satisfies Record<LanguageCode, string>;
 
 /**

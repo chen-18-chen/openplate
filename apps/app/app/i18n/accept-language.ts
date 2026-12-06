@@ -1,5 +1,5 @@
 /**
- * The browser's own language list (`Accept-Language`), read for the app's six languages.
+ * The browser's own language list (`Accept-Language`), read for the app's seven languages.
  *
  * ONE CALLER, ON PURPOSE. The app itself never reads this header: `<html lang>` and every string
  * come from the language cookie and then `DEFAULT_UI_LANGUAGE` (`language-prefs.ts` says why the
@@ -45,7 +45,7 @@ function readRange(entry: string, position: number): WeightedRange | null {
  * wildcard `*` names no language, so it never picks one.
  *
  * @param header - the request's `Accept-Language` header, or `null` when it sent none.
- * @returns the language, or `null` when the header names none of the six.
+ * @returns the language, or `null` when the header names none of the seven.
  */
 export function pickAcceptedLanguage(header: string | null): LanguageCode | null {
   if (header === null) return null;

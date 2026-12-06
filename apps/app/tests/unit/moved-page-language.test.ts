@@ -33,7 +33,8 @@ describe('pickAcceptedLanguage', () => {
     { header: '*', expected: null, why: 'the wildcard names no language' },
     { header: 'de;q=banana, fr;q=0.2', expected: 'fr', why: 'an entry whose weight does not parse is dropped' },
     { header: 'de;q=5, es;q=0.3', expected: 'es', why: 'a weight above 1 does not parse either' },
-    { header: 'ja, zh-CN;q=0.8', expected: null, why: 'none of the six' },
+    { header: 'ja, ko-KR;q=0.8', expected: null, why: 'none of the seven' },
+    { header: 'ja, zh-CN;q=0.8', expected: 'zh', why: 'Chinese is one of the seven now, so it is picked over one the app lacks' },
   ];
 
   for (const testCase of cases) {
@@ -62,7 +63,7 @@ describe('resolveMovedPageLanguage', () => {
     );
   });
 
-  it('falls back to the instance default when neither names one of the six', () => {
+  it('falls back to the instance default when neither names one of the seven', () => {
     assert.equal(resolveMovedPageLanguage({ cookieHeader: null, acceptLanguage: 'ja', instanceDefault: 'es' }), 'es');
     assert.equal(resolveMovedPageLanguage({ cookieHeader: null, acceptLanguage: null, instanceDefault: 'de' }), 'de');
   });
